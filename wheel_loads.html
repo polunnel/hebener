@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hebener Cranes — EOT Crane Wheel Load &amp; Runway Reaction Datasheet</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono for crisp UI & numeric alignment -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Base Industrial Engineering Light Theme */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        }
+
+        /* Soft Lighter Pastel Yellow Highlight for "Load with Impact Factor" */
+        .impact-cell {
+            background-color: #FEF9C3 !important;
+            color: #111827 !important;
+            font-weight: 800 !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        /* Pure Solid White Schematic Canvas — Zero Grid, Zero Checks */
+        .schematic-canvas {
+            background-color: #FFFFFF !important;
+            background-image: none !important;
+        }
+
+        /* Screen vs Print Helpers */
+        .print-only {
+            display: none;
+        }
+
+        /* Compact Input Styling */
+        .inp-sm {
+            height: 30px;
+            padding: 0 8px;
+            font-size: 11.5px;
+            border-radius: 6px;
+            border: 1px solid #CBD5E1;
+            background-color: #FFFFFF;
+            color: #0F172A;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .inp-sm:focus {
+            border-color: #1B56B0;
+            box-shadow: 0 0 0 2px rgba(27, 86, 176, 0.15);
+        }
+
+        /* Sidebar Scrollbar */
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background-color: #CBD5E1;
+            border-radius: 9999px;
+        }
+
+        /* Accordion Chevron */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] > summary .chev {
+            transform: rotate(180deg);
+        }
+
+        /* ==================== SINGLE-PAGE A4 LANDSCAPE PDF PRINT LAYOUT ==================== */
+        @page {
+            size: A4 landscape;
+            margin: 7mm;
+        }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+
+            html, body {
+                width: 283mm !important;
+                height: 196mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #FFFFFF !important;
+                overflow: hidden !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-only {
+                display: flex !important;
+            }
+
+            .impact-cell {
+                background-color: #FEFCE8 !important;
+                border-left: 0.75pt solid #FDE68A !important;
+                border-right: 0.75pt solid #FDE68A !important;
+                color: #111827 !important;
+            }
+
+            #appShell {
+                display: block !important;
+                width: 100% !important;
+                height: 196mm !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: none !important;
+            }
+
+            #datasheetPanel {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                height: 196mm !important;
+                gap: 1.8mm !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            /* 1. Top Print Header */
+            #printHeader {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                border-bottom: 1.5pt solid #1B56B0 !important;
+                padding-bottom: 1.4mm !important;
+                flex: 0 0 auto !important;
+            }
+
+            /* 2. Customer & Project Metadata Strip */
+            #printProjectStrip {
+                display: grid !important;
+                grid-template-columns: 1.3fr 1.3fr 0.9fr 0.8fr 0.7fr 1.0fr !important;
+                gap: 1.5mm !important;
+                background: #F8FAFC !important;
+                border: 0.75pt solid #CBD5E1 !important;
+                border-radius: 3px !important;
+                padding: 1.1mm 2mm !important;
+                font-size: 6.3pt !important;
+                line-height: 1.2 !important;
+                flex: 0 0 auto !important;
+            }
+
+            /* 3. Crane Specs & Dynamic Factors Strip */
+            #printSpecsStrip {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 2mm !important;
+                background: #EFF6FF !important;
+                border: 0.75pt solid #BFDBFE !important;
+                border-radius: 3px !important;
+                padding: 1mm 2mm !important;
+                font-size: 6.1pt !important;
+                line-height: 1.2 !important;
+                flex: 0 0 auto !important;
+            }
+
+            /* 4. Main 2-Column Body: 48% Left Unified SVG / 52% Right Table & Notes */
+            #printMainGrid {
+                display: grid !important;
+                grid-template-columns: 48% 52% !important;
+                gap: 2.6mm !important;
+                flex: 1 1 auto !important;
+                min-height: 0 !important;
+                align-items: stretch !important;
+                overflow: hidden !important;
+            }
+
+            /* Left Schematic Card */
+            #schematicCard {
+                display: flex !important;
+                flex-direction: column !important;
+                border: 0.75pt solid #CBD5E1 !important;
+                border-radius: 4px !important;
+                box-shadow: none !important;
+                overflow: hidden !important;
+                height: 100% !important;
+                background: #FFFFFF !important;
+                margin: 0 !important;
+            }
+
+            #schematicCardHeader {
+                padding: 0.9mm 2mm !important;
+                background: #F8FAFC !important;
+                border-bottom: 0.5pt solid #CBD5E1 !important;
+            }
+            #schematicCardHeader h2 {
+                font-size: 7.4pt !important;
+            }
+            #schematicCardHeader p {
+                font-size: 5.9pt !important;
+            }
+
+            #schematicBody {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                flex: 1 1 auto !important;
+                padding: 1mm !important;
+                min-height: 0 !important;
+                overflow: hidden !important;
+            }
+
+            #svgUnified {
+                width: 100% !important;
+                height: 100% !important;
+                max-height: 135mm !important;
+                object-fit: contain !important;
+            }
+
+            #schematicLegend {
+                padding: 0.8mm 2mm !important;
+                font-size: 5.5pt !important;
+                gap: 1.5mm !important;
+            }
+
+            /* Right Data Column */
+            #rightDataCol {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 1.6mm !important;
+                height: 100% !important;
+                min-height: 0 !important;
+                overflow: hidden !important;
+                margin: 0 !important;
+            }
+
+            #tableCard {
+                border: 0.75pt solid #CBD5E1 !important;
+                border-radius: 4px !important;
+                box-shadow: none !important;
+                display: flex !important;
+                flex-direction: column !important;
+                flex: 1 1 auto !important;
+                min-height: 0 !important;
+                overflow: hidden !important;
+                margin: 0 !important;
+            }
+
+            #tableCardHeader {
+                padding: 0.9mm 2mm !important;
+                background: #F8FAFC !important;
+            }
+            #tableCardHeader h2 {
+                font-size: 7.4pt !important;
+            }
+            #tableCardHeader p {
+                font-size: 5.8pt !important;
+            }
+
+            #loadsTable th {
+                font-size: 5.8pt !important;
+                padding: 1.1mm 1.5mm !important;
+            }
+            #loadsTable td {
+                font-size: 6.2pt !important;
+                padding: 1.05mm 1.5mm !important;
+                line-height: 1.15 !important;
+            }
+            #loadsTable .sub-desc {
+                font-size: 5.3pt !important;
+            }
+
+            #tableNoteBar {
+                padding: 1mm 1.8mm !important;
+                font-size: 5.7pt !important;
+                line-height: 1.18 !important;
+            }
+
+            #notesCard {
+                border: 0.75pt solid #CBD5E1 !important;
+                border-radius: 4px !important;
+                box-shadow: none !important;
+                padding: 1.2mm 2mm !important;
+                flex: 0 0 auto !important;
+                font-size: 5.75pt !important;
+                line-height: 1.22 !important;
+            }
+            #notesCard h3 {
+                font-size: 6.4pt !important;
+                margin-bottom: 0.5mm !important;
+            }
+
+            /* 5. Pinned Footer */
+            #printFooter {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                border-top: 1pt solid #94A3B8 !important;
+                padding-top: 1.1mm !important;
+                font-size: 6.8pt !important;
+                color: #334155 !important;
+                flex: 0 0 auto !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== TOP NAVIGATION BAR (SCREEN ONLY) ==================== -->
+    <header class="no-print sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-[1680px] mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo + Title -->
+            <div class="flex items-center gap-3.5">
+                <div id="headerLogoSlot" class="shrink-0 flex items-center"></div>
+                <div class="hidden sm:block border-l-2 border-slate-200 pl-3.5">
+                    <h1 class="text-sm md:text-base font-extrabold text-slate-900 leading-tight tracking-tight">
+                        EOT Crane Wheel Load &amp; Runway Reaction Datasheet
+                    </h1>
+                    <p class="text-[11px] font-semibold text-[#1B56B0]">
+                        Hebener Lifting Equipment LLC &bull; EN 13001-2 / EN 1991-3
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Controls: Unit Switcher (kN / kgf) & Print Landscape PDF -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Unit Toggle: kN / kgf ONLY -->
+                <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200" role="group" aria-label="Force Unit Selector">
+                    <button id="btnUnitKN" type="button" onclick="setUnit('kN')"
+                        class="px-3.5 py-1.5 text-xs font-extrabold rounded-md transition-all bg-[#1B56B0] text-white shadow-sm cursor-pointer">
+                        kN
+                    </button>
+                    <button id="btnUnitKGF" type="button" onclick="setUnit('kgf')"
+                        class="px-3.5 py-1.5 text-xs font-extrabold rounded-md transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
+                        kgf
+                    </button>
+                </div>
+
+                <!-- Print / Save Landscape PDF -->
+                <button type="button" onclick="window.print()"
+                    class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+                    </svg>
+                    <span>Print / Save Landscape PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+    <div id="appShell" class="flex-1 w-full max-w-[1680px] mx-auto p-3 flex flex-col lg:flex-row gap-3.5 items-start">
+
+        <!-- ==================== COMPACT HIGH-DENSITY LEFT INPUT SIDEBAR (~345px) ==================== -->
+        <aside class="no-print w-full lg:w-[345px] lg:shrink-0 lg:sticky lg:top-[60px] lg:max-h-[calc(100vh-74px)] lg:overflow-y-auto sidebar-scroll space-y-2.5 pr-0.5">
+
+            <!-- TOP QUICK TOOLBAR: Auto-Fill Defaults + Re-Fill -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-2.5 flex items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input id="chkAutoFill" type="checkbox" checked onchange="onAutoFillToggle()"
+                        class="w-4 h-4 rounded border-slate-300 text-[#1B56B0] focus:ring-[#1B56B0]">
+                    <div>
+                        <span class="block text-[11px] font-extrabold text-slate-900 leading-none">Auto-Fill Defaults</span>
+                        <span class="block text-[9.5px] text-slate-500 mt-0.5">Auto-sizes precision inputs</span>
+                    </div>
+                </label>
+                <button type="button" onclick="applyAutoFill(true)"
+                    class="px-2.5 py-1 text-[10.5px] font-bold rounded-md bg-blue-50 hover:bg-blue-100 text-[#1B56B0] border border-blue-200 transition-colors cursor-pointer">
+                    Re-Fill
+                </button>
+            </div>
+
+            <!-- SECTION 1: CUSTOMER & PROJECT METADATA (COMPACT 2-COL GRID) -->
+            <details open class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <summary class="px-3 py-1.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between cursor-pointer select-none">
+                    <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-800">1. Customer &amp; Project Metadata</span>
+                    <svg class="chev w-3.5 h-3.5 text-slate-500 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="p-2.5 grid grid-cols-2 gap-1.5">
+                    <div>
+                        <label for="customerInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Customer / Client</label>
+                        <input id="customerInput" type="text" value="Customer" oninput="recalculate()" class="inp-sm w-full font-medium">
+                    </div>
+                    <div>
+                        <label for="projectInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Project / Facility</label>
+                        <input id="projectInput" type="text" value="New workshop" oninput="recalculate()" class="inp-sm w-full font-medium">
+                    </div>
+                    <div>
+                        <label for="quoteRefInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Quote / Ref No.</label>
+                        <input id="quoteRefInput" type="text" value="HEB-2026-WL-01" oninput="recalculate()" class="inp-sm w-full font-mono font-semibold">
+                    </div>
+                    <div>
+                        <label for="craneTagInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Crane Tag / Bay</label>
+                        <input id="craneTagInput" type="text" value="EOT-01 / Bay A" oninput="recalculate()" class="inp-sm w-full font-mono font-semibold">
+                    </div>
+                    <div>
+                        <label for="dateInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Date</label>
+                        <input id="dateInput" type="date" oninput="recalculate()" class="inp-sm w-full font-mono">
+                    </div>
+                    <div>
+                        <label for="preparedByInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Prepared By</label>
+                        <input id="preparedByInput" type="text" value="sales" oninput="recalculate()" class="inp-sm w-full font-semibold">
+                    </div>
+                </div>
+            </details>
+
+            <!-- SECTION 2: PRIMARY CRANE PARAMETERS -->
+            <details open class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <summary class="px-3 py-1.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between cursor-pointer select-none">
+                    <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-800">2. Primary Crane Parameters</span>
+                    <svg class="chev w-3.5 h-3.5 text-slate-500 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="p-2.5 space-y-2">
+                    <!-- Crane Type Toggle -->
+                    <div class="grid grid-cols-2 gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                        <button id="btnTypeDouble" type="button" onclick="setCraneType('double')"
+                            class="py-1 text-[11px] font-bold rounded-md transition-all bg-[#1B56B0] text-white shadow-sm cursor-pointer">
+                            Double Girder
+                        </button>
+                        <button id="btnTypeSingle" type="button" onclick="setCraneType('single')"
+                            class="py-1 text-[11px] font-bold rounded-md transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
+                            Single Girder
+                        </button>
+                    </div>
+
+                    <!-- 3-Col Micro Grid: SWL, Span, Duty/HC -->
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <div>
+                            <label for="swl1Input" class="block text-[10px] font-semibold text-slate-600 mb-0.5">SWL (t)</label>
+                            <input id="swl1Input" type="number" min="0.5" max="250" step="0.5" value="20" oninput="onPrimarySpecChange()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                        <div>
+                            <label for="spanInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Span L (m)</label>
+                            <input id="spanInput" type="number" min="3" max="50" step="0.1" value="22.5" oninput="onPrimarySpecChange()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                        <div>
+                            <label for="hoistClassSelect" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Duty / Class</label>
+                            <select id="hoistClassSelect" onchange="recalculate()" class="inp-sm w-full font-bold px-1">
+                                <option value="HC1">HC1 / M4</option>
+                                <option value="HC2" selected>HC2 / M5</option>
+                                <option value="HC3">HC3 / M6</option>
+                                <option value="HC4">HC4 / M7</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Environment Toggle -->
+                    <div class="grid grid-cols-2 gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                        <button id="btnEnvIndoor" type="button" onclick="setEnvironment('indoor')"
+                            class="py-1 text-[11px] font-bold rounded-md transition-all bg-[#1B56B0] text-white shadow-sm cursor-pointer">
+                            Indoor
+                        </button>
+                        <button id="btnEnvOutdoor" type="button" onclick="setEnvironment('outdoor')"
+                            class="py-1 text-[11px] font-bold rounded-md transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
+                            Outdoor (125 N/m&sup2;)
+                        </button>
+                    </div>
+
+                    <!-- Maintenance Platform (STRICTLY DOUBLE GIRDER ONLY) -->
+                    <div id="platformRow">
+                        <label class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:bg-blue-50/40">
+                            <span class="flex items-center gap-2">
+                                <input id="chkPlatform" type="checkbox" checked onchange="onPrimarySpecChange()"
+                                    class="w-3.5 h-3.5 rounded border-slate-300 text-[#1B56B0] focus:ring-[#1B56B0]">
+                                <span class="text-[11px] font-bold text-slate-800">Platform (75 kg/m)</span>
+                            </span>
+                            <span id="platformWeightHint" class="text-[10px] font-mono font-semibold text-slate-500">+1,688 kg</span>
+                        </label>
+                    </div>
+
+                    <!-- 2nd Crab / Trolley Toggle & Compact Sub-Fields -->
+                    <div class="space-y-1.5">
+                        <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:bg-blue-50/40">
+                            <input id="chkSecondCrab" type="checkbox" onchange="onSecondCrabToggle()"
+                                class="w-3.5 h-3.5 rounded border-slate-300 text-[#1B56B0] focus:ring-[#1B56B0]">
+                            <span class="text-[11px] font-bold text-slate-800">2nd Crab / Trolley (Auxiliary)</span>
+                        </label>
+                        <div id="secondCrabFields" class="hidden space-y-1.5 pl-2 border-l-2 border-[#1B56B0]/40">
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <div>
+                                    <label for="swl2Input" class="block text-[9.5px] font-semibold text-slate-600 mb-0.5">2nd SWL(t)</label>
+                                    <input id="swl2Input" type="number" min="0.5" max="200" step="0.5" value="5" oninput="onPrimarySpecChange()" class="inp-sm w-full font-mono font-bold">
+                                </div>
+                                <div>
+                                    <label for="crab2WeightInput" class="block text-[9.5px] font-semibold text-slate-600 mb-0.5">2nd Wt(kg)</label>
+                                    <input id="crab2WeightInput" type="number" min="50" max="40000" step="50" value="800" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                                </div>
+                                <div>
+                                    <label for="cMinInput" class="block text-[9.5px] font-semibold text-slate-600 mb-0.5">c<sub>min</sub> (m)</label>
+                                    <input id="cMinInput" type="number" min="0.8" max="15" step="0.1" value="2.5" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                    <input id="chkLimitSwl" type="checkbox" onchange="onLimitSwlToggle()"
+                                        class="w-3.5 h-3.5 rounded border-slate-300 text-[#1B56B0] focus:ring-[#1B56B0]">
+                                    <span class="text-[10.5px] font-bold text-slate-700">SWL Limiter</span>
+                                </label>
+                                <div id="limitSwlWrap" class="hidden flex items-center gap-1">
+                                    <span class="text-[10px] font-semibold text-slate-600">Max(t):</span>
+                                    <input id="maxCombinedSwlInput" type="number" min="0.5" max="300" step="0.5" value="20" oninput="recalculate()"
+                                        class="inp-sm w-16 font-mono font-bold bg-amber-50 border-amber-400">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wheel Config (4W vs 8W Bogies) & Driven Wheels (2 vs 4) -->
+                    <div class="pt-1 border-t border-slate-100 space-y-1.5">
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <div class="grid grid-cols-2 gap-0.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                                <button id="btnWheels4" type="button" onclick="setWheelConfig(4)"
+                                    class="py-1 text-[10.5px] font-bold rounded bg-[#1B56B0] text-white shadow-sm cursor-pointer">4W</button>
+                                <button id="btnWheels8" type="button" onclick="setWheelConfig(8)"
+                                    class="py-1 text-[10.5px] font-bold rounded text-slate-600 hover:text-slate-900 cursor-pointer">8W Bogie</button>
+                            </div>
+                            <div class="grid grid-cols-2 gap-0.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                                <button id="btnDrive2" type="button" onclick="setDrivenWheels(2)"
+                                    class="py-1 text-[10.5px] font-bold rounded bg-[#1B56B0] text-white shadow-sm cursor-pointer">2 Drv</button>
+                                <button id="btnDrive4" type="button" onclick="setDrivenWheels(4)"
+                                    class="py-1 text-[10.5px] font-bold rounded text-slate-600 hover:text-slate-900 cursor-pointer">4 Drv</button>
+                            </div>
+                        </div>
+
+                        <!-- 4-Wheel Single Wheelbase -->
+                        <div id="wheelbase4Wrap">
+                            <label for="wheelbaseInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">End Carriage Wheelbase a (mm)</label>
+                            <input id="wheelbaseInput" type="number" min="1200" max="10000" step="100" value="4250" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+
+                        <!-- 8-Wheel Bogie Inputs -->
+                        <div id="wheelbase8Wrap" class="hidden space-y-1.5">
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <div>
+                                    <label for="bogieAbInput" class="block text-[9.5px] font-semibold text-slate-600 mb-0.5">Bogie Spacing a<sub>b</sub> (mm)</label>
+                                    <input id="bogieAbInput" type="number" min="500" max="3000" step="50" value="1000" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                                </div>
+                                <div>
+                                    <label for="bogieAcInput" class="block text-[9.5px] font-semibold text-slate-600 mb-0.5">Bogie Centers a<sub>c</sub> (mm)</label>
+                                    <input id="bogieAcInput" type="number" min="1800" max="10000" step="100" value="4500" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                                </div>
+                            </div>
+                            <div id="bogieSummaryBadge" class="px-2 py-1 rounded bg-blue-50 border border-blue-200 text-[10px] font-mono font-semibold text-[#1B56B0] flex items-center justify-between">
+                                <span>Outer: 5,500 mm</span>
+                                <span>Inner: 3,500 mm</span>
+                            </div>
+                        </div>
+
+                        <!-- Span / Wheelbase Warning -->
+                        <div id="skewWarningBox" class="hidden px-2 py-1.5 rounded bg-amber-50 border border-amber-300 text-[10px] text-amber-900 leading-tight">
+                            <strong>Skewing Advisory (L/a<sub>eff</sub> &gt; 7):</strong> <span id="skewWarningText"></span>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- SECTION 3: PRECISION EN 13001-2 INPUTS (COLLAPSIBLE ACCORDION, AUTO-FILLED) -->
+            <details open class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <summary class="px-3 py-1.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between cursor-pointer select-none">
+                    <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-800">3. Precision EN 13001-2 Inputs</span>
+                    <svg class="chev w-3.5 h-3.5 text-slate-500 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="p-2.5 space-y-2">
+                    <!-- Weights: Bridge + Est. button, Primary Crab -->
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <div>
+                            <div class="flex items-center justify-between mb-0.5">
+                                <label for="bridgeWeightInput" class="text-[10px] font-semibold text-slate-600">Bridge Wt (kg)</label>
+                                <button type="button" onclick="autoEstimateBridgeWeight()"
+                                    class="text-[9.5px] font-bold px-1.5 py-0 rounded bg-blue-50 text-[#1B56B0] hover:bg-blue-100 border border-blue-200 cursor-pointer">
+                                    Est.
+                                </button>
+                            </div>
+                            <input id="bridgeWeightInput" type="number" min="200" max="150000" step="100" value="11100" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                        <div>
+                            <label for="crab1WeightInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Crab 1 Wt (kg)</label>
+                            <input id="crab1WeightInput" type="number" min="50" max="50000" step="50" value="2000" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                    </div>
+
+                    <!-- Hook Approaches -->
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <div>
+                            <label for="eMin1Input" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Rail 1 e<sub>min,1</sub> (m)</label>
+                            <input id="eMin1Input" type="number" min="0.3" max="8" step="0.05" value="1.05" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                        <div>
+                            <label for="eMin2Input" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Rail 2 e<sub>min,2</sub> (m)</label>
+                            <input id="eMin2Input" type="number" min="0.3" max="8" step="0.05" value="1.85" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                    </div>
+
+                    <!-- Eccentricities -->
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <div>
+                            <label for="cgOffsetInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Bridge CG Off (mm)</label>
+                            <input id="cgOffsetInput" type="number" min="0" max="1500" step="10" value="180" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                        <div>
+                            <label for="hookOffsetInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Hook Offset (mm)</label>
+                            <input id="hookOffsetInput" type="number" min="0" max="1200" step="10" value="100" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                    </div>
+
+                    <!-- Acceleration Mode -->
+                    <div>
+                        <label for="driveModeSelect" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Acceleration / Braking Mode</label>
+                        <select id="driveModeSelect" onchange="onDriveModeChange()" class="inp-sm w-full font-bold">
+                            <option value="vfd" selected>EN 13001-2 Motor / VFD</option>
+                            <option value="adhesion">EN 1991-3 Adhesion (Conservative)</option>
+                        </select>
+                    </div>
+
+                    <!-- Speeds & Drive Type (3-col) -->
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <div>
+                            <label for="vLtInput" class="block text-[9.5px] font-semibold text-slate-600 mb-0.5">v<sub>LT</sub> (m/m)</label>
+                            <input id="vLtInput" type="number" min="5" max="120" step="2" value="40" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                        <div>
+                            <label for="vHoistInput" class="block text-[9.5px] font-semibold text-slate-600 mb-0.5">v<sub>h</sub> (m/m)</label>
+                            <input id="vHoistInput" type="number" min="0.5" max="40" step="0.5" value="5.0" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                        <div>
+                            <label for="hoistDriveSelect" class="block text-[9.5px] font-semibold text-slate-600 mb-0.5">Drive</label>
+                            <select id="hoistDriveSelect" onchange="recalculate()" class="inp-sm w-full font-bold px-1">
+                                <option value="vfd" selected>VFD</option>
+                                <option value="dol">DOL</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- LT & CT Accelerations -->
+                    <div id="vfdAccelWrap" class="grid grid-cols-2 gap-1.5">
+                        <div>
+                            <label for="aLtInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">a<sub>LT</sub> (m/s&sup2;)</label>
+                            <input id="aLtInput" type="number" min="0.05" max="1.0" step="0.02" value="0.20" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                        <div>
+                            <label for="aCtInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">a<sub>CT</sub> (m/s&sup2;)</label>
+                            <input id="aCtInput" type="number" min="0.05" max="1.0" step="0.02" value="0.15" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                    </div>
+
+                    <!-- Rail & Wheel Groove Widths -->
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <div>
+                            <label for="railWidthInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Rail Head b<sub>r</sub> (mm)</label>
+                            <input id="railWidthInput" type="number" min="30" max="150" step="1" value="50" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                        <div>
+                            <label for="grooveWidthInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Groove b<sub>w</sub> (mm)</label>
+                            <input id="grooveWidthInput" type="number" min="36" max="180" step="1" value="69" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                    </div>
+                    <div id="clearanceBadge" class="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-[10px] font-mono font-semibold text-slate-700 flex items-center justify-between">
+                        <span>Clearance s<sub>g</sub> = 19 mm</span>
+                        <span>&alpha; = 5.4 mrad</span>
+                    </div>
+
+                    <!-- Buffer Type & Stroke -->
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <div>
+                            <label for="bufferTypeSelect" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Buffer Type</label>
+                            <select id="bufferTypeSelect" onchange="onBufferTypeChange()" class="inp-sm w-full font-bold px-1">
+                                <option value="polyurethane" selected>Polyurethane</option>
+                                <option value="hydraulic">Hydraulic</option>
+                                <option value="spring">Spring</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="bufferStrokeInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Stroke (mm)</label>
+                            <input id="bufferStrokeInput" type="number" min="30" max="400" step="10" value="120" oninput="recalculate()" class="inp-sm w-full font-mono font-bold">
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </aside>
+
+        <!-- ==================== RIGHT LIVE OUTPUT DATASHEET PANEL ==================== -->
+        <main id="datasheetPanel" class="flex-1 min-w-0 w-full space-y-3">
+
+            <!-- PRINT-ONLY 1: TOP HEADER BAR -->
+            <div id="printHeader" class="print-only">
+                <div id="printLogoSlot" class="flex items-center shrink-0"></div>
+                <div class="text-right">
+                    <div class="text-[10pt] font-extrabold text-slate-900 leading-tight tracking-tight">
+                        EOT CRANE RUNWAY WHEEL LOAD DATASHEET &mdash; EN 13001-2 / EN 1991-3
+                    </div>
+                    <div class="mt-0.5 flex items-center justify-end gap-2 text-[6.8pt] font-semibold text-slate-600">
+                        <span>Certified Engineering Submittal</span>
+                        <span class="px-1.5 py-0.5 rounded bg-blue-50 border border-blue-200 font-mono font-extrabold text-[#1B56B0]">
+                            UNITS: <span class="unit-label">kN</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRINT-ONLY 2: CUSTOMER & PROJECT METADATA STRIP -->
+            <div id="printProjectStrip" class="print-only">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- PRINT-ONLY 3: CRANE SPECS & DYNAMIC FACTORS STRIP -->
+            <div id="printSpecsStrip" class="print-only">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- SCREEN-ONLY KPI CARDS (Rmax, Max Side Load, Buffer Impact, Total Crane Mass) -->
+            <section class="no-print grid grid-cols-2 xl:grid-cols-4 gap-2.5">
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3 relative overflow-hidden">
+                    <div class="absolute inset-y-0 left-0 w-1.5 bg-red-600"></div>
+                    <div class="flex items-center justify-between pl-1.5 mb-0.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Max Wheel Load</span>
+                        <span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-[#FEF9C3] text-slate-900 border border-amber-200">R<sub>max</sub></span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5 pl-1.5">
+                        <span id="kpiRmax" class="text-2xl font-extrabold font-mono text-slate-900">0.0</span>
+                        <span class="unit-label text-xs font-bold text-slate-500">kN</span>
+                    </div>
+                    <p id="kpiRmaxSub" class="text-[10px] text-slate-500 pl-1.5 mt-0.5">Load with Impact Factor</p>
+                </div>
+
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3 relative overflow-hidden">
+                    <div class="absolute inset-y-0 left-0 w-1.5 bg-purple-600"></div>
+                    <div class="flex items-center justify-between pl-1.5 mb-0.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Max Side Load</span>
+                        <span id="kpiSideSym" class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-[#FEF9C3] text-slate-900 border border-amber-200">S</span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5 pl-1.5">
+                        <span id="kpiSideLoad" class="text-2xl font-extrabold font-mono text-slate-900">0.0</span>
+                        <span class="unit-label text-xs font-bold text-slate-500">kN</span>
+                    </div>
+                    <p id="kpiSideSub" class="text-[10px] text-slate-500 pl-1.5 mt-0.5">Governing lateral action</p>
+                </div>
+
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3 relative overflow-hidden">
+                    <div class="absolute inset-y-0 left-0 w-1.5 bg-slate-900"></div>
+                    <div class="flex items-center justify-between pl-1.5 mb-0.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Buffer Impact</span>
+                        <span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-[#FEF9C3] text-slate-900 border border-amber-200">H<sub>B</sub></span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5 pl-1.5">
+                        <span id="kpiBuffer" class="text-2xl font-extrabold font-mono text-slate-900">0.0</span>
+                        <span class="unit-label text-xs font-bold text-slate-500">kN</span>
+                    </div>
+                    <p class="text-[10px] text-slate-500 pl-1.5 mt-0.5">Load with Impact Factor / rail</p>
+                </div>
+
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3 relative overflow-hidden">
+                    <div class="absolute inset-y-0 left-0 w-1.5 bg-[#1B56B0]"></div>
+                    <div class="flex items-center justify-between pl-1.5 mb-0.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total Crane Mass</span>
+                        <span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-blue-50 text-[#1B56B0] border border-blue-200">M<sub>dead</sub></span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5 pl-1.5">
+                        <span id="kpiMass" class="text-2xl font-extrabold font-mono text-slate-900">0</span>
+                        <span class="text-xs font-bold text-slate-500">kg</span>
+                    </div>
+                    <p id="kpiMassSub" class="text-[10px] text-slate-500 pl-1.5 mt-0.5">Bridge + Crab + Platform</p>
+                </div>
+            </section>
+
+            <!-- SCREEN-ONLY DYNAMIC FACTORS STRIP -->
+            <section class="no-print bg-white rounded-xl border border-slate-200 shadow-sm px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-[11px] font-extrabold text-slate-700">
+                    <span>EN 13001-2 Factors:</span>
+                    <span id="screenProjectBadge" class="font-semibold text-slate-500 hidden md:inline"></span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono font-bold">
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800">&phi;<sub>1</sub>=<span id="pillPhi1">1.10</span></span>
+                    <span class="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#1B56B0]">&phi;<sub>2</sub>=<span id="pillPhi2">1.10</span></span>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800">&phi;<sub>5</sub>=<span id="pillPhi5">1.20</span></span>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800">&phi;<sub>6</sub>=<span id="pillPhi6">1.03</span></span>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800">&phi;<sub>7</sub>=<span id="pillPhi7">1.25</span></span>
+                    <span class="px-2 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-purple-800">s<sub>g</sub>=<span id="pillSg">19</span>mm</span>
+                </div>
+            </section>
+
+            <!-- MAIN CONTENT GRID (STACKED ON SCREEN, 48% LEFT / 52% RIGHT IN LANDSCAPE PRINT) -->
+            <div id="printMainGrid" class="space-y-3">
+
+                <!-- UNIFIED FRONT ELEVATION & TOP PLAN SCHEMATIC CARD -->
+                <section id="schematicCard" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div id="schematicCardHeader" class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">Crane Schematic &mdash; Front Elevation &amp; Top Plan View</h2>
+                            <p id="schematicSubtitle" class="text-[11px] text-slate-500">Double Girder EOT Crane &bull; 4-Wheel (2 Driven) &bull; Indoor</p>
+                        </div>
+                    </div>
+
+                    <!-- SINGLE UNIFIED SVG (viewBox="0 0 760 520", PURE SOLID WHITE, ZERO GRID) -->
+                    <div id="schematicBody" class="p-2.5 bg-white">
+                        <svg id="svgUnified" viewBox="0 0 760 520" class="w-full h-auto block schematic-canvas" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M0,1 L10,5 L0,9 z" fill="#DC2626"/>
+                                </marker>
+                                <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M0,1 L10,5 L0,9 z" fill="#1B56B0"/>
+                                </marker>
+                                <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M0,1 L10,5 L0,9 z" fill="#0F766E"/>
+                                </marker>
+                                <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M0,1 L10,5 L0,9 z" fill="#D97706"/>
+                                </marker>
+                                <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/>
+                                </marker>
+                                <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M0,1 L10,5 L0,9 z" fill="#0284C7"/>
+                                </marker>
+                                <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M0,1 L10,5 L0,9 z" fill="#0F172A"/>
+                                </marker>
+                                <marker id="arrDim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                                    <path d="M1,2 L9,5 L1,8 z" fill="#475569"/>
+                                </marker>
+                                <!-- Crisp grating hatch ONLY for optional maintenance platform strip on Plan View -->
+                                <pattern id="platHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                                    <rect width="7" height="7" fill="#F1F5F9"/>
+                                    <line x1="0" y1="0" x2="0" y2="7" stroke="#94A3B8" stroke-width="1.1"/>
+                                </pattern>
+                            </defs>
+
+                            <!-- PURE SOLID WHITE BACKGROUND -->
+                            <rect x="0" y="0" width="760" height="520" fill="#FFFFFF"/>
+
+                            <!-- SHARED VERTICAL RAIL CENTERLINES (rail1X=115, rail2X=645) -->
+                            <line x1="115" y1="16" x2="115" y2="508" stroke="#CBD5E1" stroke-width="1.05" stroke-dasharray="4 4"/>
+                            <line x1="645" y1="16" x2="645" y2="508" stroke="#CBD5E1" stroke-width="1.05" stroke-dasharray="4 4"/>
+                            <!-- Trolley Vertical Alignment Projection Line -->
+                            <line id="svgTrolleyProjLine" x1="165" y1="62" x2="165" y2="392" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+
+                            <!-- ==================== TOP HALF: FRONT ELEVATION (y = 8..232) ==================== -->
+                            <text x="10" y="16" fill="#475569" font-size="9.5" font-weight="800" letter-spacing="0.6">FRONT ELEVATION</text>
+                            <text id="svgElevSub" x="750" y="16" text-anchor="end" fill="#64748B" font-size="8.5" font-weight="700" font-family="JetBrains Mono">L = 22.5 m | e1 = 1.05 m | e2 = 1.85 m</text>
+
+                            <!-- Span L Dimension Line (y=28, rail1X=115 to rail2X=645) -->
+                            <line x1="120" y1="28" x2="640" y2="28" stroke="#475569" stroke-width="1.2" marker-start="url(#arrDim)" marker-end="url(#arrDim)"/>
+                            <rect x="320" y="18" width="120" height="17" rx="3" fill="#FFFFFF"/>
+                            <text id="svgSpanText" x="380" y="30" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="800" font-family="JetBrains Mono">SPAN L = 22.5 m</text>
+
+                            <!-- Runway Columns, Corbels & Rails centered at x=115 and x=645 -->
+                            <rect x="70" y="152" width="20" height="74" fill="#E2E8F0" stroke="#475569" stroke-width="1.3"/>
+                            <polygon points="90,162 128,162 128,175 90,188" fill="#CBD5E1" stroke="#475569" stroke-width="1.3"/>
+                            <rect x="108" y="154" width="14" height="8" fill="#334155" stroke="#0F172A" stroke-width="0.9"/>
+                            <text x="80" y="218" text-anchor="middle" fill="#475569" font-size="8" font-weight="800">R1</text>
+
+                            <rect x="670" y="152" width="20" height="74" fill="#E2E8F0" stroke="#475569" stroke-width="1.3"/>
+                            <polygon points="670,162 632,162 632,175 670,188" fill="#CBD5E1" stroke="#475569" stroke-width="1.3"/>
+                            <rect x="638" y="154" width="14" height="8" fill="#334155" stroke="#0F172A" stroke-width="0.9"/>
+                            <text x="680" y="218" text-anchor="middle" fill="#475569" font-size="8" font-weight="800">R2</text>
+
+                            <!-- 90-DEGREE END-ON WHEELS + ROYAL BLUE WHEEL BLOCKS + CRANE YELLOW END CARRIAGES (ELEVATION) -->
+                            <!-- Rail 1 Assembly (x=115) -->
+                            <g id="svgElevEndCarriageL">
+                                <!-- 4-Drive Secondary Tandem Motor Detail (shown behind primary motor when 4-drive) -->
+                                <g id="svgElevMotorL2" style="display:none;">
+                                    <rect x="134" y="129.5" width="18" height="7.5" rx="2" fill="#1F2937" stroke="#000000" stroke-width="0.9"/>
+                                    <line x1="136" y1="132" x2="150" y2="132" stroke="#64748B" stroke-width="0.8"/>
+                                </g>
+                                <!-- Primary Black Cylindrical Geared Drive Motor projecting inward from Blue Wheel Block -->
+                                <rect x="128" y="135.5" width="5" height="9" rx="1" fill="#334155" stroke="#0F172A" stroke-width="0.9"/>
+                                <rect x="133" y="134.5" width="19" height="11" rx="2.5" fill="#111827" stroke="#000000" stroke-width="1"/>
+                                <line x1="135" y1="137.2" x2="150" y2="137.2" stroke="#64748B" stroke-width="1"/>
+                                <line x1="147" y1="135" x2="147" y2="145" stroke="#334155" stroke-width="0.8"/>
+                                <!-- Royal Blue Wheel Block Housing -->
+                                <rect x="102" y="132" width="26" height="15" rx="2" fill="#1B56B0" stroke="#0F3570" stroke-width="1.3"/>
+                                <!-- End-On Flanged Wheel Profile (Turned 90 deg, straddling rail head) -->
+                                <rect x="105.5" y="140" width="3.5" height="17" rx="0.6" fill="#475569" stroke="#0F172A" stroke-width="0.9"/>
+                                <rect x="121" y="140" width="3.5" height="17" rx="0.6" fill="#475569" stroke="#0F172A" stroke-width="0.9"/>
+                                <rect x="109" y="140" width="12" height="14" fill="#CBD5E1" stroke="#0F172A" stroke-width="1"/>
+                                <line x1="104" y1="139.5" x2="126" y2="139.5" stroke="#93C5FD" stroke-width="1"/>
+                                <!-- Crane Yellow End Carriage Box Saddle -->
+                                <rect x="97" y="114" width="36" height="18" rx="2" fill="#F5C518" stroke="#1E293B" stroke-width="1.4"/>
+                            </g>
+
+                            <!-- Rail 2 Assembly (x=645) -->
+                            <g id="svgElevEndCarriageR">
+                                <!-- 4-Drive Secondary Tandem Motor Detail (shown behind primary motor when 4-drive) -->
+                                <g id="svgElevMotorR2" style="display:none;">
+                                    <rect x="608" y="129.5" width="18" height="7.5" rx="2" fill="#1F2937" stroke="#000000" stroke-width="0.9"/>
+                                    <line x1="610" y1="132" x2="624" y2="132" stroke="#64748B" stroke-width="0.8"/>
+                                </g>
+                                <!-- Primary Black Cylindrical Geared Drive Motor projecting inward from Blue Wheel Block -->
+                                <rect x="627" y="135.5" width="5" height="9" rx="1" fill="#334155" stroke="#0F172A" stroke-width="0.9"/>
+                                <rect x="608" y="134.5" width="19" height="11" rx="2.5" fill="#111827" stroke="#000000" stroke-width="1"/>
+                                <line x1="610" y1="137.2" x2="625" y2="137.2" stroke="#64748B" stroke-width="1"/>
+                                <line x1="613" y1="135" x2="613" y2="145" stroke="#334155" stroke-width="0.8"/>
+                                <!-- Royal Blue Wheel Block Housing -->
+                                <rect x="632" y="132" width="26" height="15" rx="2" fill="#1B56B0" stroke="#0F3570" stroke-width="1.3"/>
+                                <!-- End-On Flanged Wheel Profile (Turned 90 deg, straddling rail head) -->
+                                <rect x="635.5" y="140" width="3.5" height="17" rx="0.6" fill="#475569" stroke="#0F172A" stroke-width="0.9"/>
+                                <rect x="651" y="140" width="3.5" height="17" rx="0.6" fill="#475569" stroke="#0F172A" stroke-width="0.9"/>
+                                <rect x="639" y="140" width="12" height="14" fill="#CBD5E1" stroke="#0F172A" stroke-width="1"/>
+                                <line x1="634" y1="139.5" x2="656" y2="139.5" stroke="#93C5FD" stroke-width="1"/>
+                                <!-- Crane Yellow End Carriage Box Saddle -->
+                                <rect x="627" y="114" width="36" height="18" rx="2" fill="#F5C518" stroke="#1E293B" stroke-width="1.4"/>
+                            </g>
+
+                            <!-- MAINTENANCE PLATFORM (DOUBLE GIRDER ONLY) -->
+                            <g id="svgElevPlatform">
+                                <rect x="133" y="95" width="494" height="5" fill="#64748B" stroke="#334155" stroke-width="0.9"/>
+                                <line x1="134" y1="77" x2="626" y2="77" stroke="#475569" stroke-width="1.5"/>
+                                <line x1="134" y1="86" x2="626" y2="86" stroke="#64748B" stroke-width="1"/>
+                                <line x1="136" y1="77" x2="136" y2="95" stroke="#475569" stroke-width="1.2"/>
+                                <line x1="218" y1="77" x2="218" y2="95" stroke="#475569" stroke-width="1.2"/>
+                                <line x1="300" y1="77" x2="300" y2="95" stroke="#475569" stroke-width="1.2"/>
+                                <line x1="382" y1="77" x2="382" y2="95" stroke="#475569" stroke-width="1.2"/>
+                                <line x1="464" y1="77" x2="464" y2="95" stroke="#475569" stroke-width="1.2"/>
+                                <line x1="546" y1="77" x2="546" y2="95" stroke="#475569" stroke-width="1.2"/>
+                                <line x1="624" y1="77" x2="624" y2="95" stroke="#475569" stroke-width="1.2"/>
+                                <text x="380" y="72" text-anchor="middle" fill="#475569" font-size="8" font-weight="700">Maintenance Platform (75 kg/m)</text>
+                            </g>
+
+                            <!-- DOUBLE GIRDER BRIDGE BEAM -->
+                            <g id="svgElevDouble">
+                                <rect x="124" y="96" width="512" height="24" rx="2" fill="#E5B410" stroke="#78350F" stroke-width="1.1"/>
+                                <rect x="106" y="101" width="548" height="29" rx="2" fill="#F5C518" stroke="#1E293B" stroke-width="1.5"/>
+                                <rect x="128" y="98" width="504" height="3" fill="#334155"/>
+                            </g>
+
+                            <!-- SINGLE GIRDER BRIDGE BEAM -->
+                            <g id="svgElevSingle" style="display:none;">
+                                <rect x="106" y="102" width="548" height="4.5" fill="#E5B410" stroke="#1E293B" stroke-width="1.2"/>
+                                <rect x="110" y="106.5" width="540" height="19" fill="#F5C518" stroke="#1E293B" stroke-width="1.4"/>
+                                <rect x="106" y="125.5" width="548" height="4.5" fill="#E5B410" stroke="#1E293B" stroke-width="1.2"/>
+                            </g>
+
+                            <!-- WHITE NAMEPLATE PLAQUE WITH EXACT VECTOR HEBENER LOGO ON GIRDER -->
+                            <g id="svgGirderLogoGroup">
+                                <rect x="276" y="104" width="98" height="23" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+                                <g id="svgGirderLogoSlot" transform="translate(281, 105.5)"></g>
+                            </g>
+
+                            <!-- SIMPLE BOLD BLACK SWL TEXT DIRECTLY ON YELLOW GIRDER (NO BORDER, NO PILL, NO BOX) -->
+                            <text id="svgGirderSwlText" x="464" y="120" text-anchor="middle" fill="#000000" font-size="13" font-weight="900" font-family="Inter, Arial, sans-serif">SWL 20 t</text>
+
+                            <!-- CRAB 1 / PRIMARY HOIST (Elevation) -->
+                            <g id="svgCrab1Elev" transform="translate(165, 0)">
+                                <g id="crab1Top">
+                                    <rect x="-22" y="73" width="44" height="21" rx="3" fill="#1B56B0" stroke="#0F3570" stroke-width="1.4"/>
+                                    <rect x="-12" y="66" width="24" height="7" rx="1.5" fill="#334155"/>
+                                    <circle cx="-13" cy="95" r="3.8" fill="#1E293B"/>
+                                    <circle cx="13" cy="95" r="3.8" fill="#1E293B"/>
+                                </g>
+                                <g id="crab1Under" style="display:none;">
+                                    <rect x="-20" y="131" width="40" height="19" rx="3" fill="#1B56B0" stroke="#0F3570" stroke-width="1.4"/>
+                                    <circle cx="-12" cy="129" r="3.2" fill="#1E293B"/>
+                                    <circle cx="12" cy="129" r="3.2" fill="#1E293B"/>
+                                </g>
+                                <line id="crab1RopeL" x1="-5" y1="94" x2="-5" y2="180" stroke="#334155" stroke-width="1.3"/>
+                                <line id="crab1RopeR" x1="5" y1="94" x2="5" y2="180" stroke="#334155" stroke-width="1.3"/>
+                                <rect x="-10" y="178" width="20" height="13" rx="2" fill="#F5C518" stroke="#0F172A" stroke-width="1.3"/>
+                                <path d="M 0,191 L 0,197 C 0,202 -6,202 -6,198" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+                                <text id="crab1LoadTag" x="0" y="214" text-anchor="middle" fill="#1B56B0" font-size="9" font-weight="800" font-family="JetBrains Mono">Q1=20t</text>
+                            </g>
+
+                            <!-- CRAB 2 / AUXILIARY HOIST (Elevation, Optional) -->
+                            <g id="svgCrab2Elev" transform="translate(245, 0)" style="display:none;">
+                                <g id="crab2Top">
+                                    <rect x="-18" y="76" width="36" height="18" rx="3" fill="#0F766E" stroke="#0F172A" stroke-width="1.3"/>
+                                    <circle cx="-11" cy="95" r="3.4" fill="#1E293B"/>
+                                    <circle cx="11" cy="95" r="3.4" fill="#1E293B"/>
+                                </g>
+                                <g id="crab2Under" style="display:none;">
+                                    <rect x="-16" y="131" width="32" height="16" rx="3" fill="#0F766E" stroke="#0F172A" stroke-width="1.3"/>
+                                    <circle cx="-10" cy="129" r="2.8" fill="#1E293B"/>
+                                    <circle cx="10" cy="129" r="2.8" fill="#1E293B"/>
+                                </g>
+                                <line id="crab2RopeL" x1="-4.5" y1="94" x2="-4.5" y2="180" stroke="#334155" stroke-width="1.2"/>
+                                <line id="crab2RopeR" x1="4.5" y1="94" x2="4.5" y2="180" stroke="#334155" stroke-width="1.2"/>
+                                <rect x="-8.5" y="178" width="17" height="11" rx="2" fill="#F5C518" stroke="#0F172A" stroke-width="1.2"/>
+                                <path d="M 0,189 L 0,195 C 0,199 -5,199 -5,196" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+                                <text id="crab2LoadTag" x="0" y="214" text-anchor="middle" fill="#0F766E" font-size="9" font-weight="800" font-family="JetBrains Mono">Q2=5t</text>
+                            </g>
+
+                            <!-- Approach Dimension e_min,1 & c_min -->
+                            <g id="svgEminDim">
+                                <line id="eDimLine" x1="117" y1="50" x2="163" y2="50" stroke="#475569" stroke-width="1.1" marker-start="url(#arrDim)" marker-end="url(#arrDim)"/>
+                                <text id="eDimLabel" x="140" y="45" text-anchor="middle" fill="#334155" font-size="8.2" font-weight="700" font-family="JetBrains Mono">e1=1.05m</text>
+                            </g>
+                            <g id="svgCminDim" style="display:none;">
+                                <line id="cDimLine" x1="167" y1="50" x2="243" y2="50" stroke="#0F766E" stroke-width="1.1" marker-start="url(#arrDim)" marker-end="url(#arrDim)"/>
+                                <text id="cDimLabel" x="205" y="45" text-anchor="middle" fill="#0F766E" font-size="8.2" font-weight="700" font-family="JetBrains Mono">cmin=2.5m</text>
+                            </g>
+
+                            <!-- RED VERTICAL R_max REACTION ARROWS AT RAIL 1 (x=115) & RAIL 2 (x=645) -->
+                            <line x1="115" y1="178" x2="115" y2="220" stroke="#DC2626" stroke-width="2.8" marker-end="url(#arrRed)"/>
+                            <rect id="svgR1Box" x="6" y="178" width="98" height="36" rx="4" fill="#FEF9C3" stroke="#D97706" stroke-width="1.1"/>
+                            <text x="55" y="190" text-anchor="middle" fill="#713F12" font-size="7.4" font-weight="800">Rmax (Rail 1)</text>
+                            <text id="svgR1Val" x="55" y="203" text-anchor="middle" fill="#DC2626" font-size="9.8" font-weight="900" font-family="JetBrains Mono">0.0 kN</text>
+                            <text x="55" y="211" text-anchor="middle" fill="#713F12" font-size="6.6" font-weight="700">per wheel (impact)</text>
+
+                            <line x1="645" y1="178" x2="645" y2="220" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrRed)"/>
+                            <rect id="svgR2Box" x="656" y="178" width="98" height="36" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+                            <text x="705" y="190" text-anchor="middle" fill="#475569" font-size="7.4" font-weight="800">Rmax (Rail 2)</text>
+                            <text id="svgR2Val" x="705" y="203" text-anchor="middle" fill="#DC2626" font-size="9.5" font-weight="900" font-family="JetBrains Mono">0.0 kN</text>
+                            <text x="705" y="211" text-anchor="middle" fill="#64748B" font-size="6.6" font-weight="700">per wheel (impact)</text>
+
+                            <!-- HORIZONTAL CT TROLLEY BRAKING H_T,3 AT TROLLEY LEVEL -->
+                            <line x1="658" y1="112" x2="706" y2="112" stroke="#D97706" stroke-width="2.3" marker-end="url(#arrAmber)"/>
+                            <rect x="658" y="78" width="96" height="26" rx="4" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+                            <text x="706" y="89" text-anchor="middle" fill="#92400E" font-size="7.2" font-weight="800">CT Brake (HT,3)</text>
+                            <text id="svgHt3ElevVal" x="706" y="100" text-anchor="middle" fill="#B45309" font-size="8.6" font-weight="800" font-family="JetBrains Mono">0.0 kN</text>
+
+                            <!-- OUTDOOR WIND ARROWS F_w (Visible ONLY when Outdoor) -->
+                            <g id="svgElevWind" style="display:none;">
+                                <line x1="10" y1="103" x2="58" y2="103" stroke="#0284C7" stroke-width="2.1" marker-end="url(#arrSky)"/>
+                                <line x1="10" y1="119" x2="58" y2="119" stroke="#0284C7" stroke-width="2.1" marker-end="url(#arrSky)"/>
+                                <rect x="6" y="71" width="90" height="23" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.1"/>
+                                <text id="svgWindElevVal" x="51" y="85.5" text-anchor="middle" fill="#0369A1" font-size="8.4" font-weight="800" font-family="JetBrains Mono">Fw = 0.0 kN</text>
+                            </g>
+
+                            <!-- CLEAN HORIZONTAL SEPARATOR BETWEEN ELEVATION & PLAN -->
+                            <line x1="10" y1="236" x2="750" y2="236" stroke="#E2E8F0" stroke-width="1.2"/>
+
+                            <!-- ==================== BOTTOM HALF: TOP PLAN VIEW (y = 244..514) ==================== -->
+                            <text x="10" y="252" fill="#475569" font-size="9.5" font-weight="800" letter-spacing="0.6">TOP PLAN VIEW</text>
+                            <text id="svgPlanSub" x="750" y="252" text-anchor="end" fill="#64748B" font-size="8.5" font-weight="700" font-family="JetBrains Mono">4 Wheels (2 Driven) | a = 4,250 mm</text>
+
+                            <!-- Runway Rails centered at EXACTLY x=115 and x=645 -->
+                            <rect x="111" y="266" width="8" height="238" fill="#CBD5E1" stroke="#475569" stroke-width="1.1"/>
+                            <rect x="641" y="266" width="8" height="238" fill="#CBD5E1" stroke="#475569" stroke-width="1.1"/>
+
+                            <!-- End-Stop Buffers centered at x=115 and x=645 -->
+                            <rect x="103" y="261" width="24" height="7" rx="1.5" fill="#0F172A"/>
+                            <rect x="633" y="261" width="24" height="7" rx="1.5" fill="#0F172A"/>
+
+                            <!-- CRANE YELLOW END CARRIAGES centered on EXACTLY x=115 and x=645 -->
+                            <rect x="102" y="296" width="26" height="162" rx="3" fill="#F5C518" stroke="#1E293B" stroke-width="1.4"/>
+                            <rect x="632" y="296" width="26" height="162" rx="3" fill="#F5C518" stroke="#1E293B" stroke-width="1.4"/>
+
+                            <!-- 4-WHEEL CONFIGURATION: ROYAL BLUE WHEEL BLOCKS + BLACK CYLINDRICAL DRIVE MOTORS -->
+                            <g id="svgPlanWheels4">
+                                <!-- Rail 1 Front & Rear Royal Blue Wheel Blocks -->
+                                <rect x="104" y="304" width="22" height="22" rx="2.5" fill="#1B56B0" stroke="#0F3570" stroke-width="1.3"/>
+                                <rect x="111.5" y="307" width="7" height="16" rx="1" fill="#334155" stroke="#0F172A" stroke-width="0.8"/>
+
+                                <rect x="104" y="428" width="22" height="22" rx="2.5" fill="#1B56B0" stroke="#0F3570" stroke-width="1.3"/>
+                                <rect x="111.5" y="431" width="7" height="16" rx="1" fill="#334155" stroke="#0F172A" stroke-width="0.8"/>
+
+                                <!-- Rail 2 Front & Rear Royal Blue Wheel Blocks -->
+                                <rect x="634" y="304" width="22" height="22" rx="2.5" fill="#1B56B0" stroke="#0F3570" stroke-width="1.3"/>
+                                <rect x="641.5" y="307" width="7" height="16" rx="1" fill="#334155" stroke="#0F172A" stroke-width="0.8"/>
+
+                                <rect x="634" y="428" width="22" height="22" rx="2.5" fill="#1B56B0" stroke="#0F3570" stroke-width="1.3"/>
+                                <rect x="641.5" y="431" width="7" height="16" rx="1" fill="#334155" stroke="#0F172A" stroke-width="0.8"/>
+
+                                <!-- Front 2 Drive Motors (Always Shown for 2-Drive & 4-Drive) -->
+                                <g id="svgPlan4WMotorsFront">
+                                    <!-- Rail 1 Front Motor -->
+                                    <rect x="126" y="311" width="4" height="8" rx="0.8" fill="#334155"/>
+                                    <rect x="130" y="309.5" width="19" height="11" rx="2.5" fill="#111827" stroke="#000000" stroke-width="1"/>
+                                    <line x1="132" y1="312.5" x2="147" y2="312.5" stroke="#64748B" stroke-width="1"/>
+                                    <!-- Rail 2 Front Motor -->
+                                    <rect x="630" y="311" width="4" height="8" rx="0.8" fill="#334155"/>
+                                    <rect x="611" y="309.5" width="19" height="11" rx="2.5" fill="#111827" stroke="#000000" stroke-width="1"/>
+                                    <line x1="613" y1="312.5" x2="628" y2="312.5" stroke="#64748B" stroke-width="1"/>
+                                </g>
+
+                                <!-- Rear 2 Drive Motors (Shown ONLY for 4-Drive) -->
+                                <g id="svgPlan4WMotorsRear" style="display:none;">
+                                    <!-- Rail 1 Rear Motor -->
+                                    <rect x="126" y="435" width="4" height="8" rx="0.8" fill="#334155"/>
+                                    <rect x="130" y="433.5" width="19" height="11" rx="2.5" fill="#111827" stroke="#000000" stroke-width="1"/>
+                                    <line x1="132" y1="436.5" x2="147" y2="436.5" stroke="#64748B" stroke-width="1"/>
+                                    <!-- Rail 2 Rear Motor -->
+                                    <rect x="630" y="435" width="4" height="8" rx="0.8" fill="#334155"/>
+                                    <rect x="611" y="433.5" width="19" height="11" rx="2.5" fill="#111827" stroke="#000000" stroke-width="1"/>
+                                    <line x1="613" y1="436.5" x2="628" y2="436.5" stroke="#64748B" stroke-width="1"/>
+                                </g>
+
+                                <!-- Wheel ID Labels -->
+                                <text x="97" y="319" text-anchor="end" fill="#475569" font-size="7.2" font-weight="700" font-family="JetBrains Mono">W1,1</text>
+                                <text x="97" y="443" text-anchor="end" fill="#475569" font-size="7.2" font-weight="700" font-family="JetBrains Mono">W1,2</text>
+                                <text x="662" y="304" text-anchor="start" fill="#475569" font-size="7.2" font-weight="700" font-family="JetBrains Mono">W2,1</text>
+                                <text x="662" y="454" text-anchor="start" fill="#475569" font-size="7.2" font-weight="700" font-family="JetBrains Mono">W2,2</text>
+
+                                <!-- Wheelbase Dimension 'a' -->
+                                <line x1="658" y1="315" x2="682" y2="315" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2 2"/>
+                                <line x1="658" y1="439" x2="682" y2="439" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2 2"/>
+                                <line x1="674" y1="318" x2="674" y2="436" stroke="#475569" stroke-width="1.1" marker-start="url(#arrDim)" marker-end="url(#arrDim)"/>
+                                <rect x="679" y="366" width="76" height="21" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+                                <text id="svgPlanDimA" x="717" y="380" text-anchor="middle" fill="#0F172A" font-size="8.4" font-weight="800" font-family="JetBrains Mono">a=4250mm</text>
+                            </g>
+
+                            <!-- 8-WHEEL BOGIE CONFIGURATION: CRANE YELLOW BOGIES + ROYAL BLUE WHEEL BLOCKS + BLACK MOTORS -->
+                            <g id="svgPlanWheels8" style="display:none;">
+                                <!-- Rail 1 Yellow Bogies & Royal Blue Wheel Blocks -->
+                                <rect x="99" y="292" width="32" height="44" rx="2.5" fill="#F5C518" stroke="#1E293B" stroke-width="1.2"/>
+                                <rect x="106" y="296" width="18" height="13" rx="2" fill="#1B56B0" stroke="#0F3570" stroke-width="1.1"/>
+                                <rect x="112" y="298" width="6" height="9" fill="#334155"/>
+                                <rect x="106" y="319" width="18" height="13" rx="2" fill="#1B56B0" stroke="#0F3570" stroke-width="1.1"/>
+                                <rect x="112" y="321" width="6" height="9" fill="#334155"/>
+
+                                <rect x="99" y="420" width="32" height="44" rx="2.5" fill="#F5C518" stroke="#1E293B" stroke-width="1.2"/>
+                                <rect x="106" y="424" width="18" height="13" rx="2" fill="#1B56B0" stroke="#0F3570" stroke-width="1.1"/>
+                                <rect x="112" y="426" width="6" height="9" fill="#334155"/>
+                                <rect x="106" y="447" width="18" height="13" rx="2" fill="#1B56B0" stroke="#0F3570" stroke-width="1.1"/>
+                                <rect x="112" y="449" width="6" height="9" fill="#334155"/>
+
+                                <!-- Rail 2 Yellow Bogies & Royal Blue Wheel Blocks -->
+                                <rect x="629" y="292" width="32" height="44" rx="2.5" fill="#F5C518" stroke="#1E293B" stroke-width="1.2"/>
+                                <rect x="636" y="296" width="18" height="13" rx="2" fill="#1B56B0" stroke="#0F3570" stroke-width="1.1"/>
+                                <rect x="642" y="298" width="6" height="9" fill="#334155"/>
+                                <rect x="636" y="319" width="18" height="13" rx="2" fill="#1B56B0" stroke="#0F3570" stroke-width="1.1"/>
+                                <rect x="642" y="321" width="6" height="9" fill="#334155"/>
+
+                                <rect x="629" y="420" width="32" height="44" rx="2.5" fill="#F5C518" stroke="#1E293B" stroke-width="1.2"/>
+                                <rect x="636" y="424" width="18" height="13" rx="2" fill="#1B56B0" stroke="#0F3570" stroke-width="1.1"/>
+                                <rect x="642" y="426" width="6" height="9" fill="#334155"/>
+                                <rect x="636" y="447" width="18" height="13" rx="2" fill="#1B56B0" stroke="#0F3570" stroke-width="1.1"/>
+                                <rect x="642" y="449" width="6" height="9" fill="#334155"/>
+
+                                <!-- 8W Front 2 Drive Motors (Always Shown) -->
+                                <g id="svgPlan8WMotorsFront">
+                                    <rect x="131" y="298" width="18" height="9" rx="2" fill="#111827" stroke="#000000" stroke-width="0.9"/>
+                                    <line x1="133" y1="300.5" x2="147" y2="300.5" stroke="#64748B" stroke-width="0.9"/>
+                                    <rect x="611" y="298" width="18" height="9" rx="2" fill="#111827" stroke="#000000" stroke-width="0.9"/>
+                                    <line x1="613" y1="300.5" x2="627" y2="300.5" stroke="#64748B" stroke-width="0.9"/>
+                                </g>
+                                <!-- 8W Rear 2 Drive Motors (Shown ONLY for 4-Drive) -->
+                                <g id="svgPlan8WMotorsRear" style="display:none;">
+                                    <rect x="131" y="449" width="18" height="9" rx="2" fill="#111827" stroke="#000000" stroke-width="0.9"/>
+                                    <line x1="133" y1="451.5" x2="147" y2="451.5" stroke="#64748B" stroke-width="0.9"/>
+                                    <rect x="611" y="449" width="18" height="9" rx="2" fill="#111827" stroke="#000000" stroke-width="0.9"/>
+                                    <line x1="613" y1="451.5" x2="627" y2="451.5" stroke="#64748B" stroke-width="0.9"/>
+                                </g>
+
+                                <!-- Bogie Spacing a_b -->
+                                <line x1="661" y1="302.5" x2="682" y2="302.5" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2 2"/>
+                                <line x1="661" y1="325.5" x2="682" y2="325.5" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2 2"/>
+                                <line x1="674" y1="304" x2="674" y2="324" stroke="#1B56B0" stroke-width="1.1" marker-start="url(#arrDim)" marker-end="url(#arrDim)"/>
+                                <rect x="679" y="304" width="76" height="19" rx="3" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+                                <text id="svgPlanDimAb" x="717" y="317" text-anchor="middle" fill="#1B56B0" font-size="8" font-weight="800" font-family="JetBrains Mono">ab=1000mm</text>
+
+                                <!-- Bogie Centers a_c -->
+                                <line x1="661" y1="314" x2="689" y2="314" stroke="#94A3B8" stroke-width="0.8" stroke-dasharray="2 2"/>
+                                <line x1="661" y1="442" x2="689" y2="442" stroke="#94A3B8" stroke-width="0.8" stroke-dasharray="2 2"/>
+                                <line x1="683" y1="330" x2="683" y2="439" stroke="#475569" stroke-width="1.1" marker-start="url(#arrDim)" marker-end="url(#arrDim)"/>
+                                <rect x="687" y="370" width="69" height="20" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+                                <text id="svgPlanDimAc" x="721" y="383" text-anchor="middle" fill="#0F172A" font-size="7.8" font-weight="800" font-family="JetBrains Mono">ac=4500mm</text>
+                            </g>
+
+                            <!-- PLAN BRIDGE GIRDERS spanning x=128 to x=632 -->
+                            <g id="svgPlanDouble">
+                                <rect x="128" y="335" width="504" height="17" fill="#F5C518" stroke="#1E293B" stroke-width="1.4"/>
+                                <rect x="128" y="373" width="504" height="17" fill="#F5C518" stroke="#1E293B" stroke-width="1.4"/>
+                            </g>
+                            <g id="svgPlanSingle" style="display:none;">
+                                <rect x="128" y="352" width="504" height="22" fill="#F5C518" stroke="#1E293B" stroke-width="1.5"/>
+                            </g>
+
+                            <!-- DOUBLE-WIDTH MAINTENANCE PLATFORM WALKWAY (DOUBLE GIRDER ONLY: 28px WIDE!) -->
+                            <g id="svgPlanPlatform">
+                                <rect x="129" y="391" width="502" height="28" fill="url(#platHatch)" stroke="#475569" stroke-width="1.1"/>
+                                <!-- Outer Handrail Edge + Stanchion Posts -->
+                                <line x1="129" y1="417" x2="631" y2="417" stroke="#334155" stroke-width="1.4"/>
+                                <circle cx="150" cy="417" r="1.6" fill="#334155"/>
+                                <circle cx="230" cy="417" r="1.6" fill="#334155"/>
+                                <circle cx="310" cy="417" r="1.6" fill="#334155"/>
+                                <circle cx="390" cy="417" r="1.6" fill="#334155"/>
+                                <circle cx="470" cy="417" r="1.6" fill="#334155"/>
+                                <circle cx="550" cy="417" r="1.6" fill="#334155"/>
+                                <circle cx="610" cy="417" r="1.6" fill="#334155"/>
+                                <rect x="315" y="397" width="130" height="14" rx="2" fill="#FFFFFF" fill-opacity="0.88"/>
+                                <text x="380" y="407" text-anchor="middle" fill="#334155" font-size="7.8" font-weight="800">Maintenance Platform (75 kg/m)</text>
+                            </g>
+
+                            <!-- Plan Crabs (Aligned vertically with Elevation trolleyX) -->
+                            <g id="svgPlanCrab1" transform="translate(165, 362.5)">
+                                <rect x="-22" y="-30" width="44" height="60" rx="4" fill="#1B56B0" fill-opacity="0.93" stroke="#0F3570" stroke-width="1.4"/>
+                                <text x="0" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800">C1</text>
+                            </g>
+                            <g id="svgPlanCrab2" transform="translate(245, 362.5)" style="display:none;">
+                                <rect x="-18" y="-26" width="36" height="52" rx="4" fill="#0F766E" fill-opacity="0.93" stroke="#0F172A" stroke-width="1.4"/>
+                                <text x="0" y="3.5" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800">C2</text>
+                            </g>
+
+                            <!-- ===== PLAN HORIZONTAL FORCE ARROWS (NON-OVERLAPPING) ===== -->
+
+                            <!-- 1. BUFFER IMPACT H_B -->
+                            <line x1="115" y1="292" x2="115" y2="271" stroke="#0F172A" stroke-width="2.4" marker-end="url(#arrDark)"/>
+                            <line x1="645" y1="292" x2="645" y2="271" stroke="#0F172A" stroke-width="2.4" marker-end="url(#arrDark)"/>
+                            <rect x="134" y="261" width="138" height="20" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1.1"/>
+                            <text id="svgHbPlanVal" x="203" y="274.5" text-anchor="middle" fill="#0F172A" font-size="8.4" font-weight="800" font-family="JetBrains Mono">HB = 0.0 kN/rail</text>
+
+                            <!-- 2. LONGITUDINAL LT FORCE H_L -->
+                            <line x1="645" y1="464" x2="645" y2="500" stroke="#1B56B0" stroke-width="2.6" marker-end="url(#arrBlue)"/>
+                            <rect x="464" y="476" width="166" height="21" rx="4" fill="#EFF6FF" stroke="#1B56B0" stroke-width="1.1"/>
+                            <text id="svgHlPlanVal" x="547" y="490" text-anchor="middle" fill="#1B56B0" font-size="8.6" font-weight="800" font-family="JetBrains Mono">HL = 0.0 kN/rail</text>
+
+                            <!-- 3. LT DRIVE ECCENTRICITY COUPLE (H_T,1 = H_T,2) -->
+                            <line x1="606" y1="315" x2="564" y2="315" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+                            <line x1="564" y1="439" x2="606" y2="439" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+                            <rect x="418" y="290" width="138" height="32" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.1"/>
+                            <text x="487" y="302.5" text-anchor="middle" fill="#115E59" font-size="7.4" font-weight="800">LT Couple (HT,1 = HT,2)</text>
+                            <text id="svgHt12PlanVal" x="487" y="315.5" text-anchor="middle" fill="#0F766E" font-size="8.8" font-weight="800" font-family="JetBrains Mono">0.0 kN</text>
+
+                            <!-- 4. SKEWING GUIDE FORCE S & UNEQUAL RAIL FRICTION (H_S,1 != H_S,2) — NO CLAUSE NUMBER -->
+                            <line x1="98" y1="308" x2="62" y2="308" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#arrPurple)"/>
+                            <rect x="6" y="290" width="54" height="33" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.1"/>
+                            <text x="33" y="302.5" text-anchor="middle" fill="#5B21B6" font-size="7.5" font-weight="800">Guide S</text>
+                            <text id="svgSPlanVal" x="33" y="315.5" text-anchor="middle" fill="#7C3AED" font-size="8.2" font-weight="800" font-family="JetBrains Mono">0.0 kN</text>
+
+                            <!-- HS1 (Guided Rail) — Clear of rear motor & 28px platform -->
+                            <line x1="152" y1="452" x2="188" y2="452" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrPurple)"/>
+                            <rect x="193" y="442" width="122" height="19" rx="3" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+                            <text id="svgHs1PlanVal" x="254" y="455" text-anchor="middle" fill="#6D28D9" font-size="8.2" font-weight="800" font-family="JetBrains Mono">HS,1 = 0.0 kN</text>
+
+                            <!-- HS2 (Unguided Opposite Rail) -->
+                            <line x1="152" y1="476" x2="188" y2="476" stroke="#7C3AED" stroke-width="1.9" stroke-dasharray="4 2" marker-end="url(#arrPurple)"/>
+                            <rect x="193" y="466" width="140" height="19" rx="3" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+                            <text id="svgHs2PlanVal" x="263" y="479" text-anchor="middle" fill="#6D28D9" font-size="8" font-weight="800" font-family="JetBrains Mono">HS,2 (opp) = 0.0 kN</text>
+
+                            <!-- Skewing Legend Callout (NO Cl. 2.7.4 mention) -->
+                            <rect x="6" y="352" width="90" height="42" rx="4" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+                            <text x="51" y="365" text-anchor="middle" fill="#5B21B6" font-size="7.4" font-weight="800">Skewing Forces</text>
+                            <text x="51" y="376" text-anchor="middle" fill="#6D28D9" font-size="6.8" font-weight="600">Guide S balanced by</text>
+                            <text x="51" y="387" text-anchor="middle" fill="#6D28D9" font-size="6.8" font-weight="600">unequal HS,1 &ne; HS,2</text>
+                        </svg>
+                    </div>
+
+                    <!-- Color Legend Strip -->
+                    <div id="schematicLegend" class="px-3.5 py-1.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-semibold text-slate-600">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> R<sub>max</sub> Vertical</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#1B56B0]"></span> H<sub>L</sub> Longit.</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-teal-700"></span> H<sub>T,1</sub>=H<sub>T,2</sub> Couple</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> H<sub>T,3</sub> CT Brake</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> S / H<sub>S,1</sub>,H<sub>S,2</sub> Skew</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span> H<sub>B</sub> Buffer / Motors</span>
+                        <span id="legendWindItem" class="hidden flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> F<sub>w</sub> Wind</span>
+                    </div>
+                </section>
+
+                <!-- RIGHT DATA COLUMN: RUNWAY REACTION TABLE + NOTES + COLLAPSIBLE WHEEL MATRIX -->
+                <div id="rightDataCol" class="space-y-3">
+
+                    <!-- RUNWAY REACTION TABLE CARD -->
+                    <section id="tableCard" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div id="tableCardHeader" class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">Runway Reaction &amp; Horizontal Load Table</h2>
+                                <p class="text-[11px] text-slate-500">EN 13001-2 / EN 1991-3 &bull; Worst-Case Across Rail 1 (tp1) &amp; Rail 2 (tp2)</p>
+                            </div>
+                            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-blue-50 text-[#1B56B0] border border-blue-200">
+                                Unit: <span class="unit-label">kN</span>
+                            </span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table id="loadsTable" class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-900 text-white text-[10px] uppercase tracking-wider">
+                                        <th class="py-2 px-2.5 font-bold">Load Action</th>
+                                        <th class="py-2 px-2.5 font-bold">Direction / Mechanism</th>
+                                        <th class="py-2 px-2.5 font-bold text-right">Static / Unfactored</th>
+                                        <th class="py-2 px-2.5 font-bold text-right bg-amber-300/20 text-amber-100">Load with Impact Factor</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="loadsTableBody" class="divide-y divide-slate-200 text-xs">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Eurocode Side-Load Separation Note -->
+                        <div id="tableNoteBar" class="px-3.5 py-2 bg-[#FEFCE8] border-t border-amber-200 text-[10.5px] leading-snug text-slate-800">
+                            <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[#FEF9C3] border border-amber-300 align-middle mr-1"></span>
+                            <strong>Eurocode Side-Load Rule:</strong> <strong>H<sub>T,1</sub>/H<sub>T,2</sub></strong> (LT eccentricity couple), <strong>H<sub>T,3</sub></strong> (CT braking), and <strong>S / H<sub>S,1</sub>, H<sub>S,2</sub></strong> (skewing) are independent mechanisms checked in <strong>separate load combinations</strong> and are <strong>NOT summed together</strong>.
+                        </div>
+                    </section>
+
+                    <!-- CONCISE EUROCODE NOTES CARD (SHOWN ON SCREEN & PRINT) -->
+                    <section id="notesCard" class="bg-white rounded-xl border border-slate-200 shadow-sm p-3 text-[11px] text-slate-700 leading-snug">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-1">
+                            Engineering Basis &amp; Runway Design Notes
+                        </h3>
+                        <ul id="engNotesList" class="list-disc pl-4 space-y-0.5">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </section>
+
+                    <!-- SCREEN-ONLY COLLAPSIBLE 4-WHEEL MATRIX (tp1 & tp2) & DYNAMIC FACTORS -->
+                    <details class="no-print bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                        <summary class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between cursor-pointer select-none hover:bg-slate-100/70 transition-colors">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-800">
+                                    4-Wheel Load Matrix &amp; Dynamic Factors
+                                </span>
+                                <span class="block text-[10.5px] text-slate-500">
+                                    Individual corner wheel breakdown (W1,1, W1,2, W2,1, W2,2) &amp; EN 13001-2 factor audit
+                                </span>
+                            </div>
+                            <svg class="chev w-4 h-4 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="p-3.5 space-y-3.5">
+                            <div>
+                                <h4 id="matrixHeading" class="text-xs font-extrabold text-slate-800 mb-1.5">
+                                    Individual Wheel Vertical Loads — Unfactored Static (Unit: <span class="unit-label">kN</span>)
+                                </h4>
+                                <div class="overflow-x-auto rounded-lg border border-slate-200">
+                                    <table class="w-full text-left border-collapse text-xs">
+                                        <thead>
+                                            <tr class="bg-slate-100 text-slate-700 text-[10.5px] uppercase">
+                                                <th class="py-1.5 px-2.5 font-bold">Load Action / Trolley Position</th>
+                                                <th class="py-1.5 px-2.5 font-bold text-right">Wheel 1,1</th>
+                                                <th class="py-1.5 px-2.5 font-bold text-right">Wheel 1,2</th>
+                                                <th class="py-1.5 px-2.5 font-bold text-right">Wheel 2,1</th>
+                                                <th class="py-1.5 px-2.5 font-bold text-right">Wheel 2,2</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="wheelMatrixBody" class="divide-y divide-slate-200 font-mono text-[11.5px]">
+                                            <!-- Populated dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-extrabold text-slate-800 mb-1.5">EN 13001-2 Dynamic Factors Summary</h4>
+                                <div id="dynamicFactorBreakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px]">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- PRINT-ONLY PINNED FOOTER -->
+            <footer id="printFooter" class="print-only">
+                <div class="font-bold text-slate-800">
+                    Hebener Lifting Equipment LLC &nbsp;|&nbsp; Abu Dhabi, UAE &nbsp;|&nbsp; www.hebener.ae
+                </div>
+                <div id="printPreparedBy" class="font-bold text-slate-900">
+                    Prepared by Hari Krishnan
+                </div>
+            </footer>
+
+            <!-- SCREEN-ONLY FOOTER -->
+            <footer class="no-print pt-2 pb-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <span class="font-semibold text-slate-700">Hebener Lifting Equipment LLC &bull; Abu Dhabi, UAE &bull; www.hebener.ae</span>
+                <span id="screenPreparedBy" class="font-semibold text-slate-700">Prepared by Hari Krishnan</span>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ==================== ENGINEERING ENGINE & RENDERER SCRIPT ==================== -->
+    <script>
+        'use strict';
+
+        // ==================== 1. FONT-INDEPENDENT GEOMETRIC VECTOR HEBENER CRANES LOGO ====================
+        /**
+         * Pure geometric SVG <path> and <polygon> brand mark inside viewBox="0 0 520 120"
+         * with preserveAspectRatio="xMidYMid meet" — zero dependency on web or system fonts.
+         * - Top row: "HEBEN" (#0B0D12) + "ER" (#1B56B0) slanted right at -11.5°.
+         * - Bottom-left: Solid Royal Blue (#1B56B0) parallelogram slanted at exact -11.5°, flush with H.
+         * - Bottom-right: Upright bold squared-off "CRANES" (#0B0D12), right edge of S aligned strictly flush with R.
+         */
+        function getHebenerLogoSVG(w, h) {
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Hebener Cranes Logo">
+                    <!-- TOP ROW: HEBENER (Slanted -11.5 deg, uniform 16u stroke, height 72u) -->
+                    <g transform="translate(26, 8) skewX(-11.5)">
+                        <!-- H -->
+                        <path fill="#0B0D12" d="M0,0 H16 V28 H44 V0 H60 V72 H44 V44 H16 V72 H0 Z"/>
+                        <!-- E -->
+                        <path fill="#0B0D12" d="M72,0 H128 V15 H88 V28.5 H122 V43.5 H88 V57 H128 V72 H72 Z"/>
+                        <!-- B -->
+                        <path fill="#0B0D12" fill-rule="evenodd" d="
+                            M140,0 H182 C194,0 201,7 201,18.5 C201,26.5 196.5,32 189.5,34.5
+                            C198,37 203,43.5 203,52.5 C203,65 194.5,72 181,72 H140 Z
+                            M156,14 V29 H178 C182.5,29 185,26.5 185,21.5 C185,16.5 182.5,14 178,14 Z
+                            M156,42 V58 H179.5 C184.5,58 187.5,55 187.5,50 C187.5,45 184.5,42 179.5,42 Z"/>
+                        <!-- E -->
+                        <path fill="#0B0D12" d="M214,0 H270 V15 H230 V28.5 H264 V43.5 H230 V57 H270 V72 H214 Z"/>
+                        <!-- N -->
+                        <path fill="#0B0D12" d="M282,0 H299 L330,45 V0 H346 V72 H329 L298,27 V72 H282 Z"/>
+                        <!-- E (Royal Blue #1B56B0) -->
+                        <path fill="#1B56B0" d="M358,0 H414 V15 H374 V28.5 H408 V43.5 H374 V57 H414 V72 H358 Z"/>
+                        <!-- R (Royal Blue #1B56B0) -->
+                        <path fill="#1B56B0" fill-rule="evenodd" d="
+                            M426,0 H466 C479.5,0 486.5,8.5 486.5,21.5 C486.5,32.5 480.5,40 470,42.5
+                            L486.5,72 H468.5 L454,44.5 H442 V72 H426 Z
+                            M442,14.5 V31 H463.5 C468,31 471,27.8 471,22.8 C471,17.8 468,14.5 463.5,14.5 Z"/>
+                    </g>
+
+                    <!-- BOTTOM-LEFT: Slanted Royal Blue Parallelogram Bar (Exact -11.5 deg slant, flush with H) -->
+                    <polygon fill="#1B56B0" points="9.3,90 278.0,90 273.7,111 5.0,111"/>
+
+                    <!-- BOTTOM-RIGHT: Upright Bold Squared-Off "CRANES" (Right edge flush at x=494 with R) -->
+                    <g fill="#0B0D12">
+                        <!-- C -->
+                        <path d="M296,88 H314 C316.8,88 318,89.4 318,92 V95.5 H312 V93.2 H296.8 V107.8 H312 V105.5 H318 V109 C318,111.6 316.8,113 314,113 H296 C292,113 290,110.8 290,107 V94 C290,90.2 292,88 296,88 Z"/>
+                        <!-- R -->
+                        <path fill-rule="evenodd" d="M325,88 H348 C351.8,88 354,90 354,93.8 V98.5 C354,101.8 352,103.6 348.5,104.1 L354.5,113 H347.8 L342.4,104.5 H331.2 V113 H325 Z M331.2,93.2 V99.4 H346.2 C347.5,99.4 348,98.8 348,97.5 V95.1 C348,93.8 347.5,93.2 346.2,93.2 Z"/>
+                        <!-- A -->
+                        <path fill-rule="evenodd" d="M371.2,88 H378.8 L390,113 H383.4 L381.1,107.6 H368.9 L366.6,113 H360 Z M375,93.8 L370.8,103 H379.2 Z"/>
+                        <!-- N -->
+                        <path d="M396,88 H402.5 L418.8,104.5 V88 H425 V113 H418.6 L402.2,96.4 V113 H396 Z"/>
+                        <!-- E -->
+                        <path d="M432,88 H459 V93.2 H438.2 V97.8 H456 V102.8 H438.2 V107.8 H459 V113 H432 Z"/>
+                        <!-- S -->
+                        <path d="M471.5,88 H489.5 C492.5,88 494,89.6 494,92.5 V95 H488 V93 H472.2 V97.8 H488.5 C492.2,97.8 494,99.6 494,103 V107.5 C494,111.2 491.8,113 488,113 H471 C467.6,113 466,111.2 466,108 V105.5 H472 V107.8 H487.8 V102.8 H471.5 C467.8,102.8 466,101 466,97.6 V93.2 C466,89.8 468,88 471.5,88 Z"/>
+                    </g>
+                </svg>
+            `;
+        }
+
+        // ==================== 2. ENGINEERING CONSTANTS & STATE ====================
+        const G_ACCEL = 9.81;
+        const KN_TO_KGF = 1000 / G_ACCEL;
+        const OUTDOOR_WIND_N_M2 = 125;
+
+        const HOIST_CLASS_PARAMS = {
+            HC1: { phi2Min: 1.05, beta2: 0.17 },
+            HC2: { phi2Min: 1.10, beta2: 0.34 },
+            HC3: { phi2Min: 1.15, beta2: 0.51 },
+            HC4: { phi2Min: 1.20, beta2: 0.68 }
+        };
+
+        const BUFFER_CONFIG = {
+            polyurethane: { name: 'Polyurethane', phi7: 1.25, eta: 0.65, defaultStroke: 120 },
+            hydraulic:    { name: 'Hydraulic',    phi7: 1.25, eta: 0.85, defaultStroke: 150 },
+            spring:       { name: 'Spring',       phi7: 1.60, eta: 0.50, defaultStroke: 100 }
+        };
+
+        const state = {
+            unit: 'kN',           // 'kN' | 'kgf'
+            craneType: 'double',  // 'double' | 'single'
+            numWheels: 4,         // 4 | 8
+            numDriven: 2,         // 2 | 4
+            environment: 'indoor' // 'indoor' | 'outdoor'
+        };
+
+        // ==================== 3. HELPERS & FORMATTERS ====================
+        function getNum(id, fallback, minVal) {
+            const el = document.getElementById(id);
+            if (!el) return fallback;
+            const v = parseFloat(el.value);
+            if (!Number.isFinite(v)) return fallback;
+            return Math.max(minVal, v);
+        }
+
+        function fmtForce(valKN) {
+            if (!Number.isFinite(valKN)) return '0.0';
+            if (state.unit === 'kgf') {
+                return Math.round(valKN * KN_TO_KGF).toLocaleString('en-US');
+            }
+            const absVal = Math.abs(valKN);
+            if (absVal > 0 && absVal < 10) return valKN.toFixed(2);
+            return valKN.toFixed(1);
+        }
+
+        function fmtInt(val) {
+            return Math.round(val).toLocaleString('en-US');
+        }
+
+        function roundToStep(val, step) {
+            return Math.round(val / step) * step;
+        }
+
+        function setToggleStyles(activeId, inactiveId) {
+            const a = document.getElementById(activeId);
+            const b = document.getElementById(inactiveId);
+            if (a) {
+                a.classList.remove('text-slate-600', 'hover:text-slate-900', 'bg-transparent', 'shadow-none');
+                a.classList.add('bg-[#1B56B0]', 'text-white', 'shadow-sm');
+            }
+            if (b) {
+                b.classList.remove('bg-[#1B56B0]', 'text-white', 'shadow-sm');
+                b.classList.add('text-slate-600', 'hover:text-slate-900', 'bg-transparent', 'shadow-none');
+            }
+        }
+
+        // ==================== 4. AUTO-FILL PRECISION DEFAULTS ENGINE ====================
+        function computeEstimatedBridgeKg() {
+            const swl1 = getNum('swl1Input', 20, 0.5);
+            const has2 = document.getElementById('chkSecondCrab').checked;
+            const swl2 = has2 ? getNum('swl2Input', 5, 0.5) : 0;
+            const limOn = has2 && document.getElementById('chkLimitSwl').checked;
+            const effSwl = limOn ? Math.min(swl1 + swl2, getNum('maxCombinedSwlInput', swl1, 0.5)) : (swl1 + swl2);
+            const L = getNum('spanInput', 22.5, 3);
+
+            let estKg;
+            if (state.craneType === 'single') {
+                estKg = 350 + (L * 130) + (effSwl * L * 10.5);
+            } else {
+                estKg = 750 + (L * 200) + (effSwl * L * 13.0);
+            }
+            return Math.max(400, roundToStep(estKg, 100));
+        }
+
+        function autoEstimateBridgeWeight() {
+            document.getElementById('bridgeWeightInput').value = computeEstimatedBridgeKg();
+            recalculate();
+        }
+
+        /**
+         * Populates realistic European crane defaults for precision inputs whenever
+         * primary specs change (while Auto-Fill Defaults is enabled or Re-Fill is clicked).
+         */
+        function applyAutoFill(forceRun) {
+            const autoOn = document.getElementById('chkAutoFill').checked;
+            if (!autoOn && !forceRun) return;
+
+            const swl1 = getNum('swl1Input', 20, 0.5);
+            const L = getNum('spanInput', 22.5, 3);
+            const isDouble = state.craneType === 'double';
+            const platformActive = isDouble && document.getElementById('chkPlatform').checked;
+            const has2 = document.getElementById('chkSecondCrab').checked;
+            const swl2 = has2 ? getNum('swl2Input', 5, 0.5) : 0;
+
+            // 1. Bridge dead weight
+            document.getElementById('bridgeWeightInput').value = computeEstimatedBridgeKg();
+
+            // 2. Primary & auxiliary crab dead weights
+            const crab1Est = Math.max(250, roundToStep(swl1 * 1000 * (isDouble ? 0.10 : 0.06), 50));
+            document.getElementById('crab1WeightInput').value = crab1Est;
+            if (has2) {
+                const crab2Est = Math.max(200, roundToStep(swl2 * 1000 * (isDouble ? 0.10 : 0.06), 50));
+                document.getElementById('crab2WeightInput').value = crab2Est;
+            }
+
+            // 3. Wheelbase / Bogie geometry
+            const aEst = Math.max(2000, roundToStep((L * 1000) / 5.2, 250));
+            document.getElementById('wheelbaseInput').value = aEst;
+            const abEst = swl1 > 40 ? 1250 : 1000;
+            const acEst = Math.max(3000, roundToStep((L * 1000) / 5.0, 250));
+            document.getElementById('bogieAbInput').value = abEst;
+            document.getElementById('bogieAcInput').value = acEst;
+
+            // 4. Hook Approaches (Rail 1 compact side, Rail 2 drum/motor side)
+            const e1Est = Math.min(1.30, Math.max(0.90, 0.85 + swl1 * 0.01));
+            const e2Est = Math.min(2.30, Math.max(1.40, 1.35 + swl1 * 0.025));
+            document.getElementById('eMin1Input').value = e1Est.toFixed(2);
+            document.getElementById('eMin2Input').value = e2Est.toFixed(2);
+
+            // 5. Rail Head & Wheel Groove Widths
+            let br = 50, bw = 69;
+            if (swl1 <= 10) { br = 45; bw = 62; }
+            else if (swl1 <= 25) { br = 50; bw = 69; }
+            else if (swl1 <= 50) { br = 65; bw = 85; }
+            else { br = 75; bw = 95; }
+            document.getElementById('railWidthInput').value = br;
+            document.getElementById('grooveWidthInput').value = bw;
+
+            // 6. CG & Hook Offsets
+            document.getElementById('cgOffsetInput').value = platformActive ? 180 : 0;
+            document.getElementById('hookOffsetInput').value = isDouble ? 100 : 0;
+
+            recalculate();
+        }
+
+        // ==================== 5. UI EVENT HANDLERS ====================
+        function onPrimarySpecChange() {
+            if (document.getElementById('chkAutoFill').checked) {
+                applyAutoFill(false);
+            } else {
+                recalculate();
+            }
+        }
+
+        function onAutoFillToggle() {
+            if (document.getElementById('chkAutoFill').checked) {
+                applyAutoFill(false);
+            }
+        }
+
+        function setUnit(u) {
+            state.unit = u;
+            setToggleStyles(u === 'kN' ? 'btnUnitKN' : 'btnUnitKGF', u === 'kN' ? 'btnUnitKGF' : 'btnUnitKN');
+            document.querySelectorAll('.unit-label').forEach(el => { el.textContent = u; });
+            recalculate();
+        }
+
+        function setCraneType(type) {
+            state.craneType = type;
+            setToggleStyles(type === 'double' ? 'btnTypeDouble' : 'btnTypeSingle', type === 'double' ? 'btnTypeSingle' : 'btnTypeDouble');
+
+            // STRICT RULE: Maintenance Platform ONLY visible & active for Double Girder
+            const platformRow = document.getElementById('platformRow');
+            const chkPlatform = document.getElementById('chkPlatform');
+            if (type === 'single') {
+                platformRow.classList.add('hidden');
+                chkPlatform.checked = false;
+            } else {
+                platformRow.classList.remove('hidden');
+            }
+            onPrimarySpecChange();
+        }
+
+        function setWheelConfig(n) {
+            state.numWheels = n;
+            setToggleStyles(n === 4 ? 'btnWheels4' : 'btnWheels8', n === 4 ? 'btnWheels8' : 'btnWheels4');
+            document.getElementById('wheelbase4Wrap').classList.toggle('hidden', n !== 4);
+            document.getElementById('wheelbase8Wrap').classList.toggle('hidden', n !== 8);
+            onPrimarySpecChange();
+        }
+
+        function setDrivenWheels(n) {
+            state.numDriven = n;
+            setToggleStyles(n === 2 ? 'btnDrive2' : 'btnDrive4', n === 2 ? 'btnDrive4' : 'btnDrive2');
+            recalculate();
+        }
+
+        function setEnvironment(env) {
+            state.environment = env;
+            setToggleStyles(env === 'indoor' ? 'btnEnvIndoor' : 'btnEnvOutdoor', env === 'indoor' ? 'btnEnvOutdoor' : 'btnEnvIndoor');
+            recalculate();
+        }
+
+        function onSecondCrabToggle() {
+            const on = document.getElementById('chkSecondCrab').checked;
+            document.getElementById('secondCrabFields').classList.toggle('hidden', !on);
+            onPrimarySpecChange();
+        }
+
+        function onLimitSwlToggle() {
+            const on = document.getElementById('chkLimitSwl').checked;
+            document.getElementById('limitSwlWrap').classList.toggle('hidden', !on);
+            recalculate();
+        }
+
+        function onDriveModeChange() {
+            const mode = document.getElementById('driveModeSelect').value;
+            document.getElementById('vfdAccelWrap').classList.toggle('hidden', mode !== 'vfd');
+            recalculate();
+        }
+
+        function onBufferTypeChange() {
+            const key = document.getElementById('bufferTypeSelect').value || 'polyurethane';
+            const cfg = BUFFER_CONFIG[key] || BUFFER_CONFIG.polyurethane;
+            document.getElementById('bufferStrokeInput').value = cfg.defaultStroke;
+            recalculate();
+        }
+
+        // ==================== 6. CORE EN 13001-2 / EN 1991-3 CALCULATION ENGINE ====================
+        function recalculate() {
+            try {
+                // --- A. Metadata ---
+                const customer   = (document.getElementById('customerInput').value || '').trim() || '—';
+                const project    = (document.getElementById('projectInput').value || '').trim() || '—';
+                const quoteRef   = (document.getElementById('quoteRefInput').value || '').trim() || '—';
+                const craneTag   = (document.getElementById('craneTagInput').value || '').trim() || '—';
+                const dateVal    = document.getElementById('dateInput').value || new Date().toISOString().slice(0, 10);
+                const preparedBy = (document.getElementById('preparedByInput').value || '').trim() || 'Hari Krishnan';
+
+                // --- B. Crane Geometry & Weights ---
+                const swl1 = getNum('swl1Input', 20, 0.5);
+                const L = getNum('spanInput', 22.5, 3);
+                const eMin1 = Math.min(getNum('eMin1Input', 1.05, 0.3), L * 0.45);
+                const eMin2 = Math.min(getNum('eMin2Input', 1.85, 0.3), L * 0.45);
+
+                const a_mm = getNum('wheelbaseInput', 4250, 1200);
+                const ab_mm = getNum('bogieAbInput', 1000, 500);
+                let ac_mm = getNum('bogieAcInput', 4500, 1800);
+                let a_eff = a_mm / 1000;
+
+                if (state.numWheels === 8) {
+                    if (ac_mm <= ab_mm + 200) ac_mm = ab_mm + 200;
+                    a_eff = ac_mm / 1000;
+                    document.getElementById('bogieSummaryBadge').innerHTML =
+                        `<span>Outer: ${fmtInt(ac_mm + ab_mm)} mm</span><span>Inner: ${fmtInt(ac_mm - ab_mm)} mm</span>`;
+                }
+
+                const nSide = state.numWheels / 2;
+                const wheelsPerCorner = state.numWheels === 8 ? 2 : 1;
+                const drivenPerRail = Math.min(nSide, state.numDriven / 2);
+
+                const laRatio = L / a_eff;
+                const skewWarnBox = document.getElementById('skewWarningBox');
+                if (laRatio > 7.0) {
+                    skewWarnBox.classList.remove('hidden');
+                    document.getElementById('skewWarningText').textContent = `L/a_eff = ${laRatio.toFixed(2)} (> 7.0).`;
+                } else {
+                    skewWarnBox.classList.add('hidden');
+                }
+
+                const bridgeWtKg = getNum('bridgeWeightInput', 11100, 200);
+                const crab1WtKg  = getNum('crab1WeightInput', 2000, 50);
+                const platformActive = (state.craneType === 'double') && document.getElementById('chkPlatform').checked;
+                const platformWtKg = platformActive ? (75 * L) : 0;
+                document.getElementById('platformWeightHint').textContent = `+${fmtInt(75 * L)} kg`;
+
+                const cgOffsetM   = Math.min(getNum('cgOffsetInput', 180, 0) / 1000, a_eff * 0.40);
+                const hookOffsetM = Math.min(getNum('hookOffsetInput', 100, 0) / 1000, a_eff * 0.40);
+
+                // 2nd Crab & Combined SWL Limiter
+                const hasSecondCrab = document.getElementById('chkSecondCrab').checked;
+                const swl2 = hasSecondCrab ? getNum('swl2Input', 5, 0.5) : 0;
+                const crab2WtKg = hasSecondCrab ? getNum('crab2WeightInput', 800, 50) : 0;
+                const cMin = hasSecondCrab ? getNum('cMinInput', 2.5, 0.8) : 0;
+                const limitCombined = hasSecondCrab && document.getElementById('chkLimitSwl').checked;
+                const maxCombinedSwl = limitCombined ? getNum('maxCombinedSwlInput', swl1, 0.5) : (swl1 + swl2);
+
+                let q1_t = swl1;
+                let q2_t = hasSecondCrab ? swl2 : 0;
+                if (hasSecondCrab && limitCombined) {
+                    q1_t = Math.min(swl1, maxCombinedSwl);
+                    q2_t = Math.min(swl2, Math.max(0, maxCombinedSwl - q1_t));
+                }
+                const qTotal_t = q1_t + q2_t;
+
+                // Precision Drive, Rail, Hoisting & Buffer Inputs
+                const driveMode = document.getElementById('driveModeSelect').value || 'vfd';
+                const aLT = getNum('aLtInput', 0.20, 0.05);
+                const aCT = getNum('aCtInput', 0.15, 0.05);
+                const br_mm = getNum('railWidthInput', 50, 30);
+                const bw_mm = getNum('grooveWidthInput', 69, 36);
+                const sg_mm = Math.max(4, bw_mm - br_mm);
+
+                const vLT = getNum('vLtInput', 40, 5);
+                const vHoist = getNum('vHoistInput', 5.0, 0.5);
+                const hcKey = document.getElementById('hoistClassSelect').value || 'HC2';
+                const hoistDrive = document.getElementById('hoistDriveSelect').value || 'vfd';
+
+                const bufKey = document.getElementById('bufferTypeSelect').value || 'polyurethane';
+                const buf = BUFFER_CONFIG[bufKey] || BUFFER_CONFIG.polyurethane;
+                const bufferStrokeMm = getNum('bufferStrokeInput', buf.defaultStroke, 30);
+                const bufferStrokeM = bufferStrokeMm / 1000;
+
+                // --- C. EN 13001-2 Dynamic Factors ---
+                const phi_1 = 1.10;
+                const hc = HOIST_CLASS_PARAMS[hcKey] || HOIST_CLASS_PARAMS.HC2;
+                const vh_ms = vHoist / 60;
+                const phi_2 = (hoistDrive === 'vfd')
+                    ? Math.max(hc.phi2Min, hc.phi2Min + hc.beta2 * Math.max(0, (0.25 * vh_ms) - 0.02))
+                    : (hc.phi2Min + hc.beta2 * vh_ms);
+                const phi_5 = (hoistDrive === 'vfd') ? 1.20 : 1.50;
+                const phi_6 = 1.03;
+                const phi_7 = buf.phi7;
+
+                // --- D. Static Weights (kN) ---
+                const totalDeadKg   = bridgeWtKg + platformWtKg + crab1WtKg + crab2WtKg;
+                const totalMovingKg = totalDeadKg + (qTotal_t * 1000);
+
+                const W_bridgePlat = ((bridgeWtKg + platformWtKg) * G_ACCEL) / 1000;
+                const W_c1 = (crab1WtKg * G_ACCEL) / 1000;
+                const W_c2 = (crab2WtKg * G_ACCEL) / 1000;
+                const Q1   = q1_t * G_ACCEL;
+                const Q2   = q2_t * G_ACCEL;
+                const totalVert = W_bridgePlat + W_c1 + W_c2 + Q1 + Q2;
+
+                const deadShare2 = 0.5 + (cgOffsetM / a_eff);
+                const deadShare1 = 1.0 - deadShare2;
+                const hookShare2 = 0.5 + (hookOffsetM / a_eff);
+                const hookShare1 = 1.0 - hookShare2;
+
+                // Outdoor Wind (125 N/m^2)
+                let Fw_total = 0;
+                let dR_wind = 0;
+                if (state.environment === 'outdoor') {
+                    const q_w_kN = OUTDOOR_WIND_N_M2 / 1000;
+                    const girderDepth = state.craneType === 'double' ? Math.max(0.80, L / 14) : Math.max(0.55, L / 16);
+                    const crabArea = (hasSecondCrab ? 3.2 : 1.8) * (1 + swl1 / 40);
+                    const platArea = platformActive ? (L * 0.45) : 0;
+                    const exposedArea = (L * girderDepth * (state.craneType === 'double' ? 1.35 : 1.0)) + crabArea + platArea;
+                    Fw_total = 1.6 * q_w_kN * exposedArea;
+                    dR_wind = (Fw_total * (girderDepth + 0.85)) / (L * nSide);
+                }
+
+                // --- E. Evaluate tp1 (Rail 1) & tp2 (Rail 2) ---
+                function evalPos(posId, approachFromNear, isRail1Near) {
+                    const x1_near = approachFromNear;
+                    const x2_near = hasSecondCrab ? Math.min(L - approachFromNear, approachFromNear + cMin) : 0;
+
+                    const R_bp_each   = W_bridgePlat / 2;
+                    const R_c1_near   = W_c1 * (L - x1_near) / L;
+                    const R_c2_near   = hasSecondCrab ? (W_c2 * (L - x2_near) / L) : 0;
+                    const R_Q1_near   = Q1 * (L - x1_near) / L;
+                    const R_Q2_near   = hasSecondCrab ? (Q2 * (L - x2_near) / L) : 0;
+
+                    const R_dead_near  = R_bp_each + R_c1_near + R_c2_near;
+                    const R_dead_far   = (W_bridgePlat + W_c1 + W_c2) - R_dead_near;
+                    const R_hoist_near = R_Q1_near + R_Q2_near;
+                    const R_hoist_far  = (Q1 + Q2) - R_hoist_near;
+
+                    const R1_dead  = isRail1Near ? R_dead_near  : R_dead_far;
+                    const R2_dead  = isRail1Near ? R_dead_far   : R_dead_near;
+                    const R1_hoist = isRail1Near ? R_hoist_near : R_hoist_far;
+                    const R2_hoist = isRail1Near ? R_hoist_far  : R_hoist_near;
+
+                    const dead = {
+                        w11: (R1_dead * deadShare1) / wheelsPerCorner,
+                        w12: (R1_dead * deadShare2) / wheelsPerCorner,
+                        w21: (R2_dead * deadShare1) / wheelsPerCorner,
+                        w22: (R2_dead * deadShare2) / wheelsPerCorner
+                    };
+                    const hoist = {
+                        w11: (R1_hoist * hookShare1) / wheelsPerCorner,
+                        w12: (R1_hoist * hookShare2) / wheelsPerCorner,
+                        w21: (R2_hoist * hookShare1) / wheelsPerCorner,
+                        w22: (R2_hoist * hookShare2) / wheelsPerCorner
+                    };
+
+                    const d_gov = isRail1Near ? dead.w12 : dead.w22;
+                    const h_gov = isRail1Near ? hoist.w12 : hoist.w22;
+
+                    const R_max_stat  = d_gov + h_gov;
+                    const R_max_imp   = (phi_1 * d_gov) + (phi_2 * h_gov) + dR_wind;
+                    const R_test_stat = d_gov + (1.10 * h_gov);
+                    const R_test_imp  = (phi_1 * d_gov) + (phi_6 * 1.10 * h_gov) + dR_wind;
+
+                    const momentNear = (W_bridgePlat * (L / 2))
+                        + ((W_c1 + Q1) * x1_near)
+                        + (hasSecondCrab ? ((W_c2 + Q2) * x2_near) : 0);
+                    const e_mass = Math.abs((L / 2) - (momentNear / totalVert));
+                    const shareNear = (R_dead_near + R_hoist_near) / totalVert;
+                    const shareFar  = 1.0 - shareNear;
+
+                    const bufMassNear = R_dead_near + 0.20 * R_hoist_near;
+                    const bufMassTot  = (W_bridgePlat + W_c1 + W_c2) + 0.20 * (Q1 + Q2);
+                    const bufShareNear = bufMassNear / bufMassTot;
+                    const bufShareFar  = 1.0 - bufShareNear;
+
+                    return {
+                        posId, isRail1Near, dead, hoist,
+                        R_max_stat, R_max_imp, R_test_stat, R_test_imp,
+                        e_mass, shareNear, shareFar, bufShareNear, bufShareFar
+                    };
+                }
+
+                const tp1 = evalPos('tp1 (Rail 1)', eMin1, true);
+                const tp2 = evalPos('tp2 (Rail 2)', eMin2, false);
+                const worstPos = (tp1.R_max_imp >= tp2.R_max_imp) ? tp1 : tp2;
+
+                // --- F. Horizontal Forces ---
+                // 1. Longitudinal LT Braking / Accel H_L (per rail)
+                let H_L_total_stat, H_L_rail_stat;
+                if (driveMode === 'vfd') {
+                    H_L_total_stat = (totalMovingKg * aLT) / 1000;
+                    H_L_rail_stat = H_L_total_stat / 2;
+                } else {
+                    H_L_total_stat = 0.20 * (drivenPerRail / nSide) * totalVert;
+                    H_L_rail_stat = H_L_total_stat / 2;
+                }
+                const H_L_rail_imp = phi_5 * H_L_rail_stat;
+
+                // 2. LT Drive Eccentricity Couple (H_T,1 = H_T,2 per wheel on loaded rail)
+                const M_yaw = H_L_total_stat * worstPos.e_mass;
+                const H_T12_stat = (worstPos.shareNear * M_yaw) / a_eff;
+                const H_T12_imp  = phi_5 * H_T12_stat;
+
+                // 3. Transverse Trolley (CT) Braking H_T,3 (total crane)
+                const H_T3_stat = (driveMode === 'vfd')
+                    ? (((crab1WtKg + crab2WtKg + 0.15 * qTotal_t * 1000) * aCT) / 1000)
+                    : (0.10 * (W_c1 + W_c2 + Q1 + Q2));
+                const H_T3_imp = phi_5 * H_T3_stat;
+
+                // 4. Skewing Guide Force S & Unequal Rail Friction H_S,1 / H_S,2
+                const alpha_rad = Math.min(0.015, 0.75 * ((sg_mm / 1000) / a_eff) + 0.002);
+                const f_skew = Math.min(0.30, 0.30 * (1 - Math.exp(-250 * alpha_rad)));
+                const S_guide = f_skew * 0.36 * totalVert;
+                const H_S1 = S_guide * worstPos.shareNear;
+                const H_S2 = S_guide * worstPos.shareFar;
+
+                // Governing Side Load for KPI card
+                let maxSideVal = S_guide, maxSideSym = 'S', maxSideDesc = 'Skewing guide force';
+                if (H_T12_imp > maxSideVal) { maxSideVal = H_T12_imp; maxSideSym = 'HT,1'; maxSideDesc = 'LT eccentricity couple'; }
+                if (H_T3_imp > maxSideVal)  { maxSideVal = H_T3_imp;  maxSideSym = 'HT,3'; maxSideDesc = 'CT trolley braking'; }
+
+                // 5. End-Stop Buffer Impact H_B (eccentric mass distribution)
+                const v_imp = 0.85 * (vLT / 60);
+                const E_k = 0.5 * (totalDeadKg + 0.20 * qTotal_t * 1000) * v_imp * v_imp;
+                const H_B_near_stat = ((E_k * worstPos.bufShareNear) / (buf.eta * bufferStrokeM)) / 1000;
+                const H_B_far_stat  = ((E_k * worstPos.bufShareFar)  / (buf.eta * bufferStrokeM)) / 1000;
+                const H_B_near_imp  = phi_7 * H_B_near_stat;
+
+                // Clearance Readout
+                document.getElementById('clearanceBadge').innerHTML =
+                    `<span>Clearance s<sub>g</sub> = ${sg_mm} mm</span><span>&alpha; = ${(alpha_rad * 1000).toFixed(1)} mrad</span>`;
+
+                // Simple Black SWL Text for Girder
+                let swlLabel = `SWL ${swl1} t`;
+                if (hasSecondCrab) {
+                    swlLabel = limitCombined
+                        ? `SWL ${swl1} + ${swl2} t (MAX ${maxCombinedSwl} t)`
+                        : `SWL ${swl1} + ${swl2} t`;
+                }
+
+                renderOutputs({
+                    customer, project, quoteRef, craneTag, dateVal, preparedBy,
+                    swl1, swl2, q1_t, q2_t, hasSecondCrab, limitCombined, maxCombinedSwl, swlLabel,
+                    L, eMin1, eMin2, cMin,
+                    a_mm, ab_mm, ac_mm, a_eff, drivenPerRail,
+                    bridgeWtKg, crab1WtKg, crab2WtKg, platformActive, platformWtKg, totalDeadKg,
+                    cgOffsetM, hookOffsetM,
+                    driveMode, aLT, aCT, br_mm, bw_mm, sg_mm, alpha_rad, f_skew,
+                    vLT, vHoist, hcKey, hoistDrive,
+                    buf, bufferStrokeMm,
+                    phi_1, phi_2, phi_5, phi_6, phi_7,
+                    tp1, tp2, worstPos,
+                    H_L_rail_stat, H_L_rail_imp,
+                    H_T12_stat, H_T12_imp,
+                    H_T3_stat, H_T3_imp,
+                    S_guide, H_S1, H_S2,
+                    maxSideVal, maxSideSym, maxSideDesc,
+                    H_B_near_stat, H_B_far_stat, H_B_near_imp,
+                    Fw_total, dR_wind
+                });
+            } catch (err) {
+                console.error('Calculation error:', err);
+            }
+        }
+
+        // ==================== 7. RENDER ALL OUTPUTS ====================
+        function renderOutputs(d) {
+            const u = state.unit;
+            const isDouble = state.craneType === 'double';
+            const isOutdoor = state.environment === 'outdoor';
+            const is8W = state.numWheels === 8;
+            const is4Drive = state.numDriven === 4;
+
+            // 1. KPI Cards & Dynamic Factor Pills
+            document.getElementById('kpiRmax').textContent = fmtForce(d.worstPos.R_max_imp);
+            document.getElementById('kpiRmaxSub').textContent = `Load with Impact Factor (${d.worstPos.posId})`;
+
+            document.getElementById('kpiSideLoad').textContent = fmtForce(d.maxSideVal);
+            document.getElementById('kpiSideSym').textContent = d.maxSideSym;
+            document.getElementById('kpiSideSub').textContent = d.maxSideDesc;
+
+            document.getElementById('kpiBuffer').textContent = fmtForce(d.H_B_near_imp);
+            document.getElementById('kpiMass').textContent = fmtInt(d.totalDeadKg);
+            document.getElementById('kpiMassSub').textContent = d.platformActive
+                ? 'Bridge + Crab + Platform'
+                : 'Bridge + Crab (no platform)';
+
+            document.getElementById('pillPhi1').textContent = d.phi_1.toFixed(2);
+            document.getElementById('pillPhi2').textContent = d.phi_2.toFixed(2);
+            document.getElementById('pillPhi5').textContent = d.phi_5.toFixed(2);
+            document.getElementById('pillPhi6').textContent = d.phi_6.toFixed(2);
+            document.getElementById('pillPhi7').textContent = d.phi_7.toFixed(2);
+            document.getElementById('pillSg').textContent = d.sg_mm;
+            document.getElementById('screenProjectBadge').textContent = `${d.customer} • ${d.quoteRef}`;
+
+            // Footers (Prepared By)
+            document.getElementById('printPreparedBy').textContent = `Prepared by ${d.preparedBy}`;
+            document.getElementById('screenPreparedBy').textContent = `Prepared by ${d.preparedBy}`;
+
+            // 2. Print Metadata Strip & Specs Strip
+            const typeText = isDouble ? 'Double Girder' : 'Single Girder';
+            const envText  = isOutdoor ? 'Outdoor (125 N/m²)' : 'Indoor';
+            const platText = d.platformActive ? 'Yes (75 kg/m)' : 'No';
+            const wbText   = is8W ? `8W (ab=${d.ab_mm} / ac=${d.ac_mm}mm)` : `4W (a=${d.a_mm}mm)`;
+            const basisText = d.driveMode === 'vfd' ? `EN 13001-2 VFD (${d.hcKey})` : `EN 1991-3 Adhesion (${d.hcKey})`;
+
+            document.getElementById('printProjectStrip').innerHTML = `
+                <div><span class="text-slate-500 font-semibold">Customer:</span> <strong class="text-slate-900">${d.customer}</strong></div>
+                <div><span class="text-slate-500 font-semibold">Project:</span> <strong class="text-slate-900">${d.project}</strong></div>
+                <div><span class="text-slate-500 font-semibold">Ref No:</span> <strong class="font-mono text-slate-900">${d.quoteRef}</strong></div>
+                <div><span class="text-slate-500 font-semibold">Tag/Bay:</span> <strong class="font-mono text-slate-900">${d.craneTag}</strong></div>
+                <div><span class="text-slate-500 font-semibold">Date:</span> <strong class="font-mono text-slate-900">${d.dateVal}</strong></div>
+                <div><span class="text-slate-500 font-semibold">Basis:</span> <strong class="text-[#1B56B0]">${basisText}</strong></div>
+            `;
+
+            document.getElementById('printSpecsStrip').innerHTML = `
+                <span><strong>${d.swlLabel}</strong></span>
+                <span><strong>Span:</strong> ${d.L.toFixed(1)}m</span>
+                <span><strong>Type:</strong> ${typeText}</span>
+                <span><strong>Wheels:</strong> ${wbText}, ${state.numDriven} Drv</span>
+                <span><strong>Platform:</strong> ${platText}</span>
+                <span><strong>Dead Mass:</strong> ${fmtInt(d.totalDeadKg)}kg</span>
+                <span><strong>Rail/Grv:</strong> ${d.br_mm}/${d.bw_mm}mm</span>
+                <span class="font-mono"><strong>&phi;<sub>1</sub></strong>=${d.phi_1.toFixed(2)} <strong>&phi;<sub>2</sub></strong>=${d.phi_2.toFixed(2)} <strong>&phi;<sub>5</sub></strong>=${d.phi_5.toFixed(2)} <strong>&phi;<sub>6</sub></strong>=${d.phi_6.toFixed(2)} <strong>&phi;<sub>7</sub></strong>=${d.phi_7.toFixed(2)}</span>
+            `;
+
+            // 3. Update Unified SVG Schematic (rail1X = 115, rail2X = 645, spanPx = 530)
+            document.getElementById('schematicSubtitle').textContent =
+                `${typeText} EOT Crane • ${state.numWheels}-Wheel (${state.numDriven} Driven) • ${envText}`;
+            document.getElementById('svgElevSub').textContent =
+                `L = ${d.L.toFixed(1)} m | e1 = ${d.eMin1.toFixed(2)} m | e2 = ${d.eMin2.toFixed(2)} m`;
+            document.getElementById('svgPlanSub').textContent = is8W
+                ? `8 Wheels (${state.numDriven} Driven) | ab = ${fmtInt(d.ab_mm)} mm | ac = ${fmtInt(d.ac_mm)} mm`
+                : `4 Wheels (${state.numDriven} Driven) | a = ${fmtInt(d.a_mm)} mm`;
+
+            document.getElementById('svgElevDouble').style.display   = isDouble ? '' : 'none';
+            document.getElementById('svgElevSingle').style.display   = isDouble ? 'none' : '';
+            document.getElementById('svgElevPlatform').style.display = d.platformActive ? '' : 'none';
+            document.getElementById('svgPlanDouble').style.display   = isDouble ? '' : 'none';
+            document.getElementById('svgPlanSingle').style.display   = isDouble ? 'none' : '';
+            document.getElementById('svgPlanPlatform').style.display = d.platformActive ? '' : 'none';
+
+            // 2-Drive vs 4-Drive Black Cylindrical Motors on BOTH Elevation & Plan
+            document.getElementById('svgElevMotorL2').style.display     = is4Drive ? '' : 'none';
+            document.getElementById('svgElevMotorR2').style.display     = is4Drive ? '' : 'none';
+            document.getElementById('svgPlan4WMotorsRear').style.display = is4Drive ? '' : 'none';
+            document.getElementById('svgPlan8WMotorsRear').style.display = is4Drive ? '' : 'none';
+
+            document.getElementById('svgSpanText').textContent = `SPAN L = ${d.L.toFixed(1)} m`;
+
+            // Simple Bold Black SWL Text directly on yellow girder (no border, no box)
+            const swlTextEl = document.getElementById('svgGirderSwlText');
+            swlTextEl.textContent = d.swlLabel;
+            swlTextEl.setAttribute('font-size', d.swlLabel.length > 16 ? '10.2' : '13');
+
+            // Shared Trolley X coordinate between Elevation & Plan (proportional to e_min,1 along rail1X..rail2X)
+            const rail1X = 115, rail2X = 645, spanPx = 530;
+            const e1Px = Math.max(44, Math.min(120, (d.eMin1 / d.L) * spanPx));
+            const trolleyX = rail1X + e1Px;
+            const cMinPx = Math.max(54, Math.min(130, (d.cMin / d.L) * spanPx));
+            const trolley2X = Math.min(rail2X - 50, trolleyX + cMinPx);
+
+            document.getElementById('svgTrolleyProjLine').setAttribute('x1', trolleyX.toFixed(1));
+            document.getElementById('svgTrolleyProjLine').setAttribute('x2', trolleyX.toFixed(1));
+            document.getElementById('svgCrab1Elev').setAttribute('transform', `translate(${trolleyX.toFixed(1)}, 0)`);
+            document.getElementById('svgPlanCrab1').setAttribute('transform', `translate(${trolleyX.toFixed(1)}, 362.5)`);
+
+            document.getElementById('crab1Top').style.display   = isDouble ? '' : 'none';
+            document.getElementById('crab1Under').style.display = isDouble ? 'none' : '';
+            document.getElementById('crab1RopeL').setAttribute('y1', isDouble ? '94' : '150');
+            document.getElementById('crab1RopeR').setAttribute('y1', isDouble ? '94' : '150');
+            document.getElementById('crab1LoadTag').textContent = `Q1=${d.q1_t}t`;
+
+            // Sync e_min,1 Dimension
+            document.getElementById('eDimLine').setAttribute('x2', (trolleyX - 2).toFixed(1));
+            document.getElementById('eDimLabel').setAttribute('x', ((rail1X + trolleyX) / 2).toFixed(1));
+            document.getElementById('eDimLabel').textContent = `e1=${d.eMin1.toFixed(2)}m`;
+
+            // Sync Crab 2 (Elevation + Plan + c_min dim)
+            const crab2Elev = document.getElementById('svgCrab2Elev');
+            const crab2Plan = document.getElementById('svgPlanCrab2');
+            const cminDim   = document.getElementById('svgCminDim');
+            crab2Elev.style.display = d.hasSecondCrab ? '' : 'none';
+            crab2Plan.style.display = d.hasSecondCrab ? '' : 'none';
+            cminDim.style.display   = d.hasSecondCrab ? '' : 'none';
+            if (d.hasSecondCrab) {
+                crab2Elev.setAttribute('transform', `translate(${trolley2X.toFixed(1)}, 0)`);
+                crab2Plan.setAttribute('transform', `translate(${trolley2X.toFixed(1)}, 362.5)`);
+                document.getElementById('crab2Top').style.display   = isDouble ? '' : 'none';
+                document.getElementById('crab2Under').style.display = isDouble ? 'none' : '';
+                document.getElementById('crab2RopeL').setAttribute('y1', isDouble ? '94' : '147');
+                document.getElementById('crab2RopeR').setAttribute('y1', isDouble ? '94' : '147');
+                document.getElementById('crab2LoadTag').textContent = `Q2=${d.q2_t}t`;
+                document.getElementById('cDimLine').setAttribute('x1', (trolleyX + 2).toFixed(1));
+                document.getElementById('cDimLine').setAttribute('x2', (trolley2X - 2).toFixed(1));
+                document.getElementById('cDimLabel').setAttribute('x', ((trolleyX + trolley2X) / 2).toFixed(1));
+                document.getElementById('cDimLabel').textContent = `cmin=${d.cMin.toFixed(1)}m`;
+            }
+
+            // Highlight governing rail R_max box with soft pastel yellow (#FEF9C3)
+            const r1Box = document.getElementById('svgR1Box');
+            const r2Box = document.getElementById('svgR2Box');
+            if (d.worstPos.isRail1Near) {
+                r1Box.setAttribute('fill', '#FEF9C3'); r1Box.setAttribute('stroke', '#D97706');
+                r2Box.setAttribute('fill', '#F8FAFC'); r2Box.setAttribute('stroke', '#CBD5E1');
+            } else {
+                r1Box.setAttribute('fill', '#F8FAFC'); r1Box.setAttribute('stroke', '#CBD5E1');
+                r2Box.setAttribute('fill', '#FEF9C3'); r2Box.setAttribute('stroke', '#D97706');
+            }
+            document.getElementById('svgR1Val').textContent = `${fmtForce(d.tp1.R_max_imp)} ${u}`;
+            document.getElementById('svgR2Val').textContent = `${fmtForce(d.tp2.R_max_imp)} ${u}`;
+            document.getElementById('svgHt3ElevVal').textContent = `${fmtForce(d.H_T3_imp)} ${u}`;
+
+            // Outdoor Wind SVG & Legend
+            document.getElementById('svgElevWind').style.display = isOutdoor ? '' : 'none';
+            document.getElementById('legendWindItem').classList.toggle('hidden', !isOutdoor);
+            if (isOutdoor) {
+                document.getElementById('svgWindElevVal').textContent = `Fw = ${fmtForce(d.Fw_total)} ${u}`;
+            }
+
+            // Plan Wheelbase / Bogie View
+            document.getElementById('svgPlanWheels4').style.display = is8W ? 'none' : '';
+            document.getElementById('svgPlanWheels8').style.display = is8W ? '' : 'none';
+            document.getElementById('svgPlanDimA').textContent  = `a=${d.a_mm}mm`;
+            document.getElementById('svgPlanDimAb').textContent = `ab=${d.ab_mm}mm`;
+            document.getElementById('svgPlanDimAc').textContent = `ac=${d.ac_mm}mm`;
+
+            // Plan Force Labels
+            document.getElementById('svgHbPlanVal').textContent   = `HB = ${fmtForce(d.H_B_near_imp)} ${u}/rail`;
+            document.getElementById('svgHlPlanVal').textContent   = `HL = ${fmtForce(d.H_L_rail_imp)} ${u}/rail`;
+            document.getElementById('svgHt12PlanVal').textContent = `${fmtForce(d.H_T12_imp)} ${u}`;
+            document.getElementById('svgSPlanVal').textContent    = `${fmtForce(d.S_guide)} ${u}`;
+            document.getElementById('svgHs1PlanVal').textContent  = `HS,1 = ${fmtForce(d.H_S1)} ${u}`;
+            document.getElementById('svgHs2PlanVal').textContent  = `HS,2 (opp) = ${fmtForce(d.H_S2)} ${u}`;
+
+            // 4. Populate Main Runway Reaction Table (4 clean columns, NO R_min, NO Cl. 2.7.4)
+            const rows = [
+                {
+                    name: 'Max Vertical Wheel Load (Rmax)',
+                    sub: `${d.worstPos.posId} (${d.worstPos.isRail1Near ? 'W1,2' : 'W2,2'})`,
+                    mech: `Downward per wheel (&phi;1=${d.phi_1.toFixed(2)} dead, &phi;2=${d.phi_2.toFixed(2)} hoist${isOutdoor ? ' + &Delta;Rw' : ''})`,
+                    stat: `${fmtForce(d.worstPos.R_max_stat)} ${u}`,
+                    imp:  `${fmtForce(d.worstPos.R_max_imp)} ${u}`
+                },
+                {
+                    name: 'Dynamic Test Load (110% SWL)',
+                    sub: `Rtest at ${d.worstPos.posId}`,
+                    mech: `Downward per wheel (&phi;1=${d.phi_1.toFixed(2)} dead, &phi;6=${d.phi_6.toFixed(2)} test load)`,
+                    stat: `${fmtForce(d.worstPos.R_test_stat)} ${u}`,
+                    imp:  `${fmtForce(d.worstPos.R_test_imp)} ${u}`
+                },
+                {
+                    name: 'Longitudinal LT Braking / Accel (HL)',
+                    sub: d.driveMode === 'vfd' ? `Motor VFD aLT=${d.aLT.toFixed(2)} m/s²` : `Adhesion &mu;=0.20 (${d.drivenPerRail} drv/rail)`,
+                    mech: `Along rail (&plusmn;Y), per rail (&phi;5=${d.phi_5.toFixed(2)})`,
+                    stat: `${fmtForce(d.H_L_rail_stat)} ${u}`,
+                    imp:  `${fmtForce(d.H_L_rail_imp)} ${u}`
+                },
+                {
+                    name: 'Transverse LT Eccentricity Couple (HT,1 = HT,2)',
+                    sub: 'Equal & opposite yaw couple on loaded rail',
+                    mech: `Transverse (&plusmn;X) per wheel couple (&phi;5=${d.phi_5.toFixed(2)})`,
+                    stat: `&plusmn;${fmtForce(d.H_T12_stat)} ${u}`,
+                    imp:  `&plusmn;${fmtForce(d.H_T12_imp)} ${u}`
+                },
+                {
+                    name: 'Transverse Trolley (CT) Braking (HT,3)',
+                    sub: d.driveMode === 'vfd' ? `VFD aCT=${d.aCT.toFixed(2)} m/s² (pendulum)` : '10% of (trolley + payload)',
+                    mech: `Net directional (&plusmn;X) total crane for column/frame sway`,
+                    stat: `${fmtForce(d.H_T3_stat)} ${u}`,
+                    imp:  `${fmtForce(d.H_T3_imp)} ${u}`
+                },
+                {
+                    name: 'Skewing Guide Force (S) & Rail Friction (Hs1 / Hs2)',
+                    sub: `Leading flange (sg=${d.sg_mm}mm, &alpha;=${(d.alpha_rad * 1000).toFixed(1)}mrad)`,
+                    mech: `Transverse (&plusmn;X) S opposed by unequal Hs1=${fmtForce(d.H_S1)} &amp; Hs2=${fmtForce(d.H_S2)} ${u}`,
+                    stat: `${fmtForce(d.S_guide)} ${u}`,
+                    imp:  `${fmtForce(d.S_guide)} ${u}`
+                },
+                {
+                    name: 'End-Stop Buffer Impact (HB)',
+                    sub: `${d.buf.name} (${d.bufferStrokeMm}mm @ 0.85vLT, eccentric)`,
+                    mech: `Along rail (&plusmn;Y), loaded rail (&phi;7=${d.phi_7.toFixed(2)}); opp: ${fmtForce(d.H_B_far_stat * d.phi_7)} ${u}`,
+                    stat: `${fmtForce(d.H_B_near_stat)} ${u}`,
+                    imp:  `${fmtForce(d.H_B_near_imp)} ${u}`
+                }
+            ];
+
+            if (isOutdoor) {
+                rows.push({
+                    name: 'Outdoor In-Service Wind Load (Fw)',
+                    sub: `qw = ${OUTDOOR_WIND_N_M2} N/m², &Delta;Rw = ${fmtForce(d.dR_wind)} ${u}/whl`,
+                    mech: `Total lateral wind; overturning &Delta;Rw included in Rmax`,
+                    stat: `${fmtForce(d.Fw_total)} ${u}`,
+                    imp:  `${fmtForce(d.Fw_total)} ${u}`
+                });
+            }
+
+            document.getElementById('loadsTableBody').innerHTML = rows.map(r => `
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="py-1.5 px-2.5">
+                        <div class="font-bold text-slate-900 leading-tight">${r.name}</div>
+                        <div class="sub-desc text-[10px] text-slate-500 leading-tight">${r.sub}</div>
+                    </td>
+                    <td class="py-1.5 px-2.5 text-[10.5px] text-slate-600 leading-tight">${r.mech}</td>
+                    <td class="py-1.5 px-2.5 font-mono font-semibold text-slate-700 text-right whitespace-nowrap">${r.stat}</td>
+                    <td class="py-1.5 px-2.5 font-mono text-right whitespace-nowrap impact-cell">${r.imp}</td>
+                </tr>
+            `).join('');
+
+            // 5. Concise Eurocode Notes
+            document.getElementById('engNotesList').innerHTML = [
+                `<strong>Vertical Reactions:</strong> Evaluated at both <strong>tp1</strong> (Rail 1, e<sub>min,1</sub>=${d.eMin1.toFixed(2)}m, R<sub>max</sub>=${fmtForce(d.tp1.R_max_imp)} ${u}) and <strong>tp2</strong> (Rail 2, e<sub>min,2</sub>=${d.eMin2.toFixed(2)}m, R<sub>max</sub>=${fmtForce(d.tp2.R_max_imp)} ${u}). CG offset (${Math.round(d.cgOffsetM * 1000)}mm) &amp; hook offset (${Math.round(d.hookOffsetM * 1000)}mm) split corner loads asymmetrically.`,
+                `<strong>Crane Dead Weight:</strong> Total = <strong>${fmtInt(d.totalDeadKg)} kg</strong> (Bridge ${fmtInt(d.bridgeWtKg)} kg${d.platformActive ? ` + Platform ${fmtInt(d.platformWtKg)} kg` : ''} + Crab 1 ${fmtInt(d.crab1WtKg)} kg${d.hasSecondCrab ? ` + Crab 2 ${fmtInt(d.crab2WtKg)} kg` : ''}).`,
+                `<strong>Partial Safety Factors:</strong> Loads shown are characteristic actions (static &amp; with EN 13001-2 dynamic/impact factors &phi;). Runway structural designer to apply Eurocode 3 partial safety factors (&gamma;<sub>G</sub>, &gamma;<sub>Q</sub>) per EN 1990 / EN 1993-6.`
+            ].map(n => `<li>${n}</li>`).join('');
+
+            // 6. Screen-Only 4-Wheel Matrix & Dynamic Factor Breakdown
+            const cornerNote = is8W ? ' (per individual wheel in bogie)' : '';
+            document.getElementById('matrixHeading').innerHTML =
+                `Individual Wheel Vertical Loads — Unfactored Static${cornerNote} (Unit: <span class="unit-label">${u}</span>)`;
+
+            const mRows = [
+                { label: 'Self weight of crane (tp1 — Rail 1)', w: d.tp1.dead, cls: '' },
+                { label: 'Self weight of crane (tp2 — Rail 2)', w: d.tp2.dead, cls: '' },
+                { label: 'Weight of hoist load (tp1 — Rail 1)', w: d.tp1.hoist, cls: 'bg-blue-50/40' },
+                { label: 'Weight of hoist load (tp2 — Rail 2)', w: d.tp2.hoist, cls: 'bg-blue-50/40' },
+                {
+                    label: 'Dynamic test load 110% SWL (tp1)',
+                    w: { w11: d.tp1.hoist.w11 * 1.1, w12: d.tp1.hoist.w12 * 1.1, w21: d.tp1.hoist.w21 * 1.1, w22: d.tp1.hoist.w22 * 1.1 },
+                    cls: 'bg-[#FEFCE8]'
+                },
+                {
+                    label: 'Dynamic test load 110% SWL (tp2)',
+                    w: { w11: d.tp2.hoist.w11 * 1.1, w12: d.tp2.hoist.w12 * 1.1, w21: d.tp2.hoist.w21 * 1.1, w22: d.tp2.hoist.w22 * 1.1 },
+                    cls: 'bg-[#FEFCE8]'
+                }
+            ];
+
+            document.getElementById('wheelMatrixBody').innerHTML = mRows.map(r => `
+                <tr class="${r.cls}">
+                    <td class="py-1.5 px-2.5 font-sans font-semibold text-slate-800">${r.label}</td>
+                    <td class="py-1.5 px-2.5 text-right text-slate-700">${fmtForce(r.w.w11)} ${u}</td>
+                    <td class="py-1.5 px-2.5 text-right font-bold text-slate-900">${fmtForce(r.w.w12)} ${u}</td>
+                    <td class="py-1.5 px-2.5 text-right text-slate-700">${fmtForce(r.w.w21)} ${u}</td>
+                    <td class="py-1.5 px-2.5 text-right font-bold text-slate-900">${fmtForce(r.w.w22)} ${u}</td>
+                </tr>
+            `).join('');
+
+            const factors = [
+                { sym: '&phi;<sub>1</sub>', val: d.phi_1.toFixed(2), desc: 'Hoisting & gravity effects on crane dead mass' },
+                { sym: '&phi;<sub>2</sub>', val: d.phi_2.toFixed(2), desc: `Hoisting impact (${d.hcKey}, ${d.hoistDrive.toUpperCase()}, vh=${d.vHoist} m/m)` },
+                { sym: '&phi;<sub>5</sub>', val: d.phi_5.toFixed(2), desc: 'Acceleration/braking of LT & CT drives' },
+                { sym: '&phi;<sub>6</sub>', val: d.phi_6.toFixed(2), desc: 'Dynamic factor for 110% SWL test load' },
+                { sym: '&phi;<sub>7</sub>', val: d.phi_7.toFixed(2), desc: `Buffer impact factor (${d.buf.name})` },
+                { sym: 'f<sub>skew</sub>', val: d.f_skew.toFixed(3), desc: `Skew friction (sg=${d.sg_mm}mm, &alpha;=${(d.alpha_rad * 1000).toFixed(1)}mrad)` }
+            ];
+
+            document.getElementById('dynamicFactorBreakdown').innerHTML = factors.map(f => `
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="font-mono font-extrabold text-[#1B56B0]">${f.sym} = ${f.val}</span>
+                    <p class="text-[10px] text-slate-500 leading-tight mt-0.5">${f.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 8. INITIALIZATION ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                // Set default date to today
+                document.getElementById('dateInput').value = new Date().toISOString().slice(0, 10);
+
+                // Inject exact font-independent geometric Hebener Cranes logo in all 3 locations
+                document.getElementById('headerLogoSlot').innerHTML   = getHebenerLogoSVG(156, 36);
+                document.getElementById('printLogoSlot').innerHTML    = getHebenerLogoSVG(142, 33);
+                document.getElementById('svgGirderLogoSlot').innerHTML = getHebenerLogoSVG(88, 20.5);
+
+                // Initial calculation
+                recalculate();
+            } catch (err) {
+                console.error('Initialization error:', err);
+            }
+        });
+    </script>
+</body>
+</html>
