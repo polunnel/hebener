@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hebener Cranes — EOT Crane Wheel Load &amp; Runway Reaction Datasheet</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Barlow Semi Condensed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Base Typography & Industrial Theme */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #e9eef5;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Exact A4 Landscape Datasheet Sheet (285mm x 198mm printable canvas inside 6mm A4 margins) */
+    .a4-sheet {
+      width: 1077px;   /* 285mm at 96dpi */
+      height: 748px;   /* 198mm at 96dpi */
+      background: #ffffff;
+      box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.10);
+      transform-origin: top left;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+
+    /* Precision Engineering Table Styling */
+    .ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.8px;
+      line-height: 1.24;
+    }
+    .ds-table th,
+    .ds-table td {
+      border: 1px solid #cbd5e1;
+      padding: 3.5px 6px;
+    }
+    .ds-table th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      font-size: 8.6px;
+    }
+
+    /* Highlight for Dynamic 1.1x Vertical Wheel Load Cells */
+    .dyn-highlight {
+      background-color: #FEF9C3 !important;
+      color: #713F12 !important;
+      font-weight: 800;
+    }
+
+    /* STRICT SINGLE-PAGE A4 LANDSCAPE PRINT RULES */
+    @page {
+      size: A4 landscape;
+      margin: 6mm;
+    }
+
+    @media print {
+      html, body {
+        width: 285mm !important;
+        height: 198mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #preview-stage {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 285mm !important;
+        height: 198mm !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+      }
+
+      #sheet-scaler {
+        width: 285mm !important;
+        height: 198mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+      }
+
+      .a4-sheet {
+        width: 285mm !important;
+        height: 198mm !important;
+        max-height: 198mm !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border: 1px solid #334155 !important;
+        margin: 0 !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================================= -->
+  <!-- COMPACT TOP CONTROL BAR (Hidden on Print)                                 -->
+  <!-- ========================================================================= -->
+  <header class="no-print bg-white border-b border-slate-300 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2">
+      <!-- Top Row: Brand + Primary Inputs + Actions -->
+      <div class="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
+
+        <!-- Mini Brand Badge -->
+        <div class="flex items-center gap-2.5 self-center mr-1">
+          <svg viewBox="0 0 360 112" class="h-8 w-auto shrink-0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HEBENER CRANES">
+            <g transform="skewX(-10) translate(16, 0)">
+              <text x="0" y="64" fill="#1E2224" font-family="'Barlow Semi Condensed', 'Arial Narrow', 'Inter', sans-serif" font-weight="800" font-size="78" letter-spacing="1.5" textLength="332" lengthAdjust="spacingAndGlyphs">HEBENER</text>
+              <rect x="0" y="76" width="168" height="27" rx="2.5" fill="#0B4EA2" />
+              <text x="176" y="103" fill="#1E2224" font-family="'Barlow Semi Condensed', 'Arial Narrow', 'Inter', sans-serif" font-weight="800" font-size="37" letter-spacing="1.2" textLength="156" lengthAdjust="spacingAndGlyphs">CRANES</text>
+            </g>
+          </svg>
+          <div class="hidden xl:block h-7 w-px bg-slate-200"></div>
+          <div class="hidden xl:block leading-tight">
+            <div class="text-xs font-extrabold text-slate-900 uppercase tracking-tight">Wheel Load Datasheet</div>
+            <div class="text-[10px] font-medium text-slate-500">BS EN 1991-3 &amp; BS EN 13001</div>
+          </div>
+        </div>
+
+        <!-- Compact Inline Form Controls -->
+        <div class="flex flex-wrap items-end gap-2 flex-1">
+          <!-- Crane Type Dropdown -->
+          <div class="min-w-[148px]">
+            <label for="inp-type" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Crane Type</label>
+            <select id="inp-type" class="w-full h-8 text-xs font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-md px-2 focus:outline-none focus:ring-2 focus:ring-[#0B4EA2]">
+              <option value="SG">Single Girder (SG)</option>
+              <option value="DG">Double Girder (DG)</option>
+            </select>
+          </div>
+
+          <!-- Maintenance Platform Checkbox -->
+          <div id="plat-wrapper" class="h-8 flex items-center px-2.5 rounded-md border border-slate-300 bg-slate-50 transition-colors">
+            <label for="inp-platform" class="flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="inp-platform" type="checkbox" class="w-3.5 h-3.5 rounded border-slate-400 text-[#0B4EA2] focus:ring-[#0B4EA2] disabled:opacity-40" />
+              <span class="text-[11px] font-bold text-slate-800 whitespace-nowrap">Platform <span class="font-medium text-slate-500">(75 kg/m)</span></span>
+            </label>
+          </div>
+
+          <!-- SWL Dropdown -->
+          <div class="w-[92px]">
+            <label for="inp-swl" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">SWL (t)</label>
+            <select id="inp-swl" class="w-full h-8 text-xs font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-md px-2 focus:outline-none focus:ring-2 focus:ring-[#0B4EA2]"></select>
+          </div>
+
+          <!-- Span S (m) -->
+          <div class="w-[84px]">
+            <label for="inp-span" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Span S (m)</label>
+            <input id="inp-span" type="number" min="4" max="35" step="0.5" value="18.0" class="w-full h-8 text-xs font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-md px-2 focus:outline-none focus:ring-2 focus:ring-[#0B4EA2]" />
+          </div>
+
+          <!-- Wheelbase a (m) -->
+          <div class="w-[92px]">
+            <label for="inp-wb" class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">
+              <span>Whlbase a</span>
+              <span id="wb-auto-tag" class="text-[9px] font-semibold text-[#0B4EA2]">AUTO</span>
+            </label>
+            <input id="inp-wb" type="number" min="1.5" max="8.0" step="0.05" class="w-full h-8 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-md px-2 focus:outline-none focus:ring-2 focus:ring-[#0B4EA2]" />
+          </div>
+
+          <!-- Hook Approach e_min (m) -->
+          <div class="w-[92px]">
+            <label for="inp-emin" class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">
+              <span>Appr. e<sub>min</sub></span>
+              <span id="emin-auto-tag" class="text-[9px] font-semibold text-[#0B4EA2]">AUTO</span>
+            </label>
+            <input id="inp-emin" type="number" min="0.5" max="3.0" step="0.05" class="w-full h-8 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-md px-2 focus:outline-none focus:ring-2 focus:ring-[#0B4EA2]" />
+          </div>
+
+          <!-- Project / Client Reference -->
+          <div class="min-w-[165px] flex-1 max-w-[230px]">
+            <label for="inp-project" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Project / Client Ref.</label>
+            <input id="inp-project" type="text" value="Industrial Bay A — Consultant Submittal" placeholder="Project / Client Ref" class="w-full h-8 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded-md px-2 focus:outline-none focus:ring-2 focus:ring-[#0B4EA2]" />
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-reset" type="button" class="h-8 px-2.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md transition-colors flex items-center gap-1" title="Reset to default parameters">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+            <span class="hidden sm:inline">Reset Defaults</span>
+          </button>
+          <button id="btn-print" type="button" class="h-8 px-3.5 text-xs font-bold text-white bg-[#0B4EA2] hover:bg-[#083b7c] rounded-md shadow-sm transition-colors flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+            <span>Print / Save A4 Landscape PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Inline Engineering Advisory (only if SG > 20t) -->
+      <div id="sg-advisory" class="hidden mt-1.5 px-2.5 py-1 rounded bg-amber-50 border border-amber-300 text-amber-900 text-[11px] flex items-center gap-2">
+        <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+        <span><strong>Advisory:</strong> Double Girder (DG) configuration is generally recommended for capacities above 20 t. Single Girder values are displayed for preliminary reference.</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- LIVE A4 LANDSCAPE PREVIEW STAGE                                           -->
+  <!-- ========================================================================= -->
+  <main id="preview-stage" class="flex-1 p-3 sm:p-5 flex flex-col items-center justify-start overflow-hidden">
+    <!-- Status Strip (Hidden on Print) -->
+    <div class="no-print w-full max-w-[1077px] flex items-center justify-between mb-2 text-[11px] text-slate-600">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="font-semibold">A4 Landscape Consultant Submittal Datasheet (1 Page)</span>
+      </div>
+      <span id="zoom-indicator" class="font-mono bg-white/90 px-2 py-0.5 rounded border border-slate-300 text-[10.5px]">Scale: 100%</span>
+    </div>
+
+    <!-- Responsive Scaler Container -->
+    <div id="sheet-scaler" class="relative overflow-hidden">
+
+      <!-- ===================================================================== -->
+      <!-- EXACT A4 LANDSCAPE DATASHEET (1077px x 748px / 285mm x 198mm)         -->
+      <!-- ===================================================================== -->
+      <article id="a4-datasheet" class="a4-sheet border border-slate-400">
+
+        <!-- 1. DATASHEET HEADER TITLE BLOCK -->
+        <div class="border-b-2 border-[#0B4EA2] bg-slate-50 px-3.5 py-2 flex items-center justify-between gap-3 shrink-0">
+          <!-- Left: Official HEBENER CRANES SVG Logo -->
+          <div class="w-[180px] shrink-0">
+            <svg viewBox="0 0 360 112" class="h-[46px] w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HEBENER CRANES">
+              <g transform="skewX(-10) translate(16, 0)">
+                <text x="0" y="64" fill="#1E2224" font-family="'Barlow Semi Condensed', 'Arial Narrow', 'Inter', sans-serif" font-weight="800" font-size="78" letter-spacing="1.5" textLength="332" lengthAdjust="spacingAndGlyphs">HEBENER</text>
+                <rect x="0" y="76" width="168" height="27" rx="2.5" fill="#0B4EA2" />
+                <text x="176" y="103" fill="#1E2224" font-family="'Barlow Semi Condensed', 'Arial Narrow', 'Inter', sans-serif" font-weight="800" font-size="37" letter-spacing="1.2" textLength="156" lengthAdjust="spacingAndGlyphs">CRANES</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Center: Document Title & BS/EN Standards -->
+          <div class="flex-1 text-center border-x border-slate-300 px-3">
+            <div class="text-[14.5px] font-extrabold tracking-tight text-slate-900 uppercase leading-tight">
+              EOT Crane Wheel Load &amp; Runway Reaction Datasheet
+            </div>
+            <div class="text-[10.5px] font-bold text-[#0B4EA2] mt-0.5 tracking-wide">
+              Ref. Standards: BS EN 1991-3 (Eurocode 1 Part 3) &amp; BS EN 13001
+            </div>
+          </div>
+
+          <!-- Right: Metadata Block -->
+          <div class="w-[300px] shrink-0 text-[9.3px] leading-tight">
+            <table class="w-full border-collapse">
+              <tr>
+                <td class="font-bold text-slate-500 pr-1.5 py-0.5 whitespace-nowrap">CRANE / SWL:</td>
+                <td id="ds-crane-summary" class="font-extrabold text-slate-900">Single Girder (SG) &bull; SWL 10 T</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-500 pr-1.5 py-0.5 whitespace-nowrap">SPAN / DATE:</td>
+                <td class="font-semibold text-slate-800">
+                  <span id="ds-span-val" class="font-bold text-[#0B4EA2]">S = 18.0 m</span>
+                  <span class="text-slate-400 mx-1.5">|</span>
+                  <span id="ds-date">2026-11-29</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-500 pr-1.5 py-0.5 whitespace-nowrap">PROJECT REF.:</td>
+                <td id="ds-project" class="font-semibold text-slate-800 truncate max-w-[215px]">Industrial Bay A — Consultant Submittal</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. MAIN CONTENT GRID (Left: CAD Drawings 58% | Right: Reactions & Specs 42%) -->
+        <div class="flex-1 grid grid-cols-12 gap-2.5 px-3.5 py-2 min-h-0">
+
+          <!-- LEFT COLUMN: LIVE TECHNICAL SVG DIAGRAMS (7 cols) -->
+          <div class="col-span-7 flex flex-col border border-slate-300 rounded bg-white overflow-hidden">
+            <div class="bg-slate-800 text-white px-2.5 py-1 flex items-center justify-between text-[9.2px] font-bold uppercase tracking-wider shrink-0">
+              <span>General Arrangement — Elevation &amp; Plan Force Diagram (NTS)</span>
+              <span id="ds-dwg-badge" class="font-mono text-amber-300">SG &bull; 4-WHEEL / 2 DRIVEN</span>
+            </div>
+
+            <!-- Dynamic CAD SVG Container -->
+            <div class="flex-1 flex items-center justify-center bg-[#fcfdff] p-0.5 min-h-0">
+              <svg id="crane-cad-svg" viewBox="0 0 600 478" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+
+            <!-- Technical Color & Force Legend -->
+            <div class="bg-slate-50 border-t border-slate-200 px-2.5 py-1 flex flex-wrap items-center justify-between gap-x-2.5 gap-y-0.5 text-[8.3px] text-slate-700 shrink-0">
+              <div class="flex items-center gap-1"><span class="inline-block w-2.5 h-2 bg-[#F5B800] border border-slate-700 rounded-[1px]"></span><strong>Bridge &amp; End Carriages</strong></div>
+              <div class="flex items-center gap-1"><span class="inline-block w-2.5 h-2 bg-[#0B4EA2] border border-slate-800 rounded-[1px]"></span><strong>4&times; Wheel Blocks &amp; 2&times; LT Geared Motors</strong></div>
+              <div class="flex items-center gap-1"><span class="inline-block w-2.5 h-1.5 bg-[#DC2626] rounded-sm"></span><strong>R<sub>max</sub></strong></div>
+              <div class="flex items-center gap-1"><span class="inline-block w-2.5 h-1.5 bg-[#0B4EA2] rounded-sm"></span><strong>R<sub>min</sub></strong></div>
+              <div class="flex items-center gap-1"><span class="inline-block w-2.5 h-1.5 bg-[#EA580C] rounded-sm"></span><strong>H<sub>S</sub> / H<sub>skew</sub></strong></div>
+              <div class="flex items-center gap-1"><span class="inline-block w-2.5 h-1.5 bg-[#7C3AED] rounded-sm"></span><strong>H<sub>L</sub> / H<sub>B</sub></strong></div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: RUNWAY REACTIONS & DESIGN ASSUMPTIONS (5 cols) -->
+          <div class="col-span-5 flex flex-col justify-between gap-2 min-h-0">
+
+            <!-- TABLE 1: RUNWAY REACTIONS (ALL IN kN — NO TONNES) -->
+            <div>
+              <div class="bg-[#0B4EA2] text-white px-2.5 py-1 text-[9.2px] font-bold uppercase tracking-wider rounded-t flex items-center justify-between">
+                <span>1. Runway Reaction Loads (kN)</span>
+                <span class="font-normal text-blue-100 text-[8.3px]">BS EN 1991-3 &bull; &phi; = 1.1</span>
+              </div>
+              <table class="ds-table">
+                <thead>
+                  <tr>
+                    <th class="text-left w-[41%]">Reaction / Force</th>
+                    <th class="text-right w-[17%]">Static (kN)</th>
+                    <th class="text-right w-[18%] !bg-yellow-100 !text-amber-950">Dyn. 1.1&times; (kN)</th>
+                    <th class="text-left w-[24%]">Application</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold text-slate-900">R<sub>max</sub> (Max Wheel, Loaded)</td>
+                    <td id="val-rmax-stat" class="text-right font-bold text-[#DC2626] font-mono">0.00</td>
+                    <td id="val-rmax-dyn" class="text-right font-mono dyn-highlight">0.00</td>
+                    <td class="text-[8.2px] text-slate-600">Vertical / wheel</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-slate-800">R<sub>min</sub> (Min Wheel, Loaded)</td>
+                    <td id="val-rmin-stat" class="text-right font-bold text-[#0B4EA2] font-mono">0.00</td>
+                    <td id="val-rmin-dyn" class="text-right font-mono dyn-highlight">0.00</td>
+                    <td class="text-[8.2px] text-slate-600">Vertical / opp. wheel</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-slate-800">R<sub>min,0</sub> (Min Wheel, Unloaded)</td>
+                    <td id="val-rmin0-stat" class="text-right font-bold text-slate-700 font-mono">0.00</td>
+                    <td id="val-rmin0-dyn" class="text-right font-mono dyn-highlight">0.00</td>
+                    <td class="text-[8.2px] text-slate-600">Vertical / no load</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-slate-800">H<sub>L</sub> (LT Braking / Accel.)</td>
+                    <td id="val-hl-stat" class="text-right font-bold text-[#7C3AED] font-mono">0.00</td>
+                    <td class="text-right text-[8.5px] text-slate-400 font-medium">&mdash; (Dyn.)</td>
+                    <td class="text-[8.2px] text-slate-600">Longit. / rail (2 drv.)</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-slate-800">H<sub>S</sub> (CT Side Surge Load)</td>
+                    <td id="val-hs-stat" class="text-right font-bold text-[#EA580C] font-mono">0.00</td>
+                    <td class="text-right text-[8.5px] text-slate-400 font-medium">&mdash; (Dyn.)</td>
+                    <td class="text-[8.2px] text-slate-600">Transv. / wheel</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-slate-800">H<sub>skew</sub> (Skew / Couple Force)</td>
+                    <td id="val-hskew-stat" class="text-right font-bold text-[#EA580C] font-mono">0.00</td>
+                    <td class="text-right text-[8.5px] text-slate-400 font-medium">&mdash; (Dyn.)</td>
+                    <td class="text-[8.2px] text-slate-600">Couple M=<span id="val-mskew">0.0</span> kN&middot;m</td>
+                  </tr>
+                  <tr class="bg-purple-50/40">
+                    <td class="font-bold text-slate-900">H<sub>B</sub> (Buffer Impact Force)</td>
+                    <td id="val-hb-stat" class="text-right font-extrabold text-[#7C3AED] font-mono">0.00</td>
+                    <td class="text-right text-[8.5px] text-slate-400 font-medium">&mdash; (Dyn.)</td>
+                    <td class="text-[8.2px] text-slate-600">Longit. / rail stop</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="text-[8px] text-slate-500 mt-0.5 leading-tight px-0.5">
+                * Dynamic impact factor <strong>&phi; = 1.1</strong> applied to vertical wheel loads (R<sub>max</sub>, R<sub>min</sub>, R<sub>min,0</sub>) per BS EN 1991-3. Horizontal forces H<sub>L</sub>, H<sub>S</sub>, H<sub>skew</sub>, H<sub>B</sub> are inherently dynamic characteristic actions.
+              </div>
+            </div>
+
+            <!-- TABLE 2: DESIGN PARAMETERS & SELF-WEIGHT BREAKDOWN -->
+            <div class="flex-1 flex flex-col">
+              <div class="bg-slate-800 text-white px-2.5 py-1 text-[9.2px] font-bold uppercase tracking-wider rounded-t flex items-center justify-between">
+                <span>2. Design Parameters &amp; Weight Assumptions</span>
+                <span class="font-normal text-slate-300 text-[8.2px]">g = 9.81 m/s&sup2;</span>
+              </div>
+              <table class="ds-table flex-1">
+                <tbody>
+                  <tr>
+                    <td class="bg-slate-50 font-semibold text-slate-600 w-[34%]">Design Standards</td>
+                    <td class="font-bold text-slate-900" colspan="3">BS EN 1991-3 &amp; BS EN 13001 (Ref. BS 2573)</td>
+                  </tr>
+                  <tr>
+                    <td class="bg-slate-50 font-semibold text-slate-600">Crane Configuration</td>
+                    <td id="spec-config" class="font-bold text-slate-900" colspan="3">Single Girder (SG) &mdash; No Platform</td>
+                  </tr>
+                  <tr>
+                    <td class="bg-slate-50 font-semibold text-slate-600">Span S / Wheelbase a</td>
+                    <td id="spec-span-wb" class="font-bold text-slate-900" colspan="3">S = 18.0 m &bull; a = 3.10 m (Ratio S/a = 5.81)</td>
+                  </tr>
+                  <tr>
+                    <td class="bg-slate-50 font-semibold text-slate-600">Hook Approach e<sub>min</sub></td>
+                    <td id="spec-emin" class="font-bold text-slate-900 w-[19%]">0.95 m</td>
+                    <td class="bg-slate-50 font-semibold text-slate-600 w-[23%]">Wheels / Drive</td>
+                    <td class="font-semibold text-slate-900 w-[24%]">4 total / 2 driven</td>
+                  </tr>
+                  <tr>
+                    <td class="bg-slate-50 font-semibold text-slate-600">Bridge + End Carriages</td>
+                    <td id="spec-bridge-ec" class="font-mono font-semibold text-slate-900" colspan="3">5,450 kg (53.46 kN)</td>
+                  </tr>
+                  <tr>
+                    <td class="bg-slate-50 font-semibold text-slate-600">Platform Weight</td>
+                    <td id="spec-plat" class="font-mono font-semibold text-slate-900 w-[22%]">0 kg (None)</td>
+                    <td class="bg-slate-50 font-semibold text-slate-600 w-[21%]">Hoist / Crab</td>
+                    <td id="spec-trolley" class="font-mono font-semibold text-slate-900 w-[23%]">880 kg</td>
+                  </tr>
+                  <tr class="bg-blue-50/60">
+                    <td class="font-bold text-slate-800">Total Crane Dead Wt.</td>
+                    <td id="spec-total-wt" class="font-mono font-extrabold text-[#0B4EA2]" colspan="3">6,330 kg (62.10 kN)</td>
+                  </tr>
+                  <tr>
+                    <td class="bg-slate-50 font-semibold text-slate-600">Speeds &amp; Drives</td>
+                    <td class="text-[8.6px] font-medium text-slate-800" colspan="3">
+                      LT: 40 m/min (VFD) &bull; CT: 20 m/min max (VFD) &bull; Hoist: 2-Speed
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="bg-slate-50 font-semibold text-slate-600">Buffer Impact Basis</td>
+                    <td id="spec-buffer" class="text-[8.3px] text-slate-700" colspan="3">
+                      v<sub>LT</sub> = 0.667 m/s, v<sub>imp</sub> = 0.567 m/s, PU stroke s<sub>b</sub> = 60 mm (2 buffers)
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 3. PRELIMINARY REVIEW NOTICE / RIDER BOX -->
+        <div class="mx-3.5 mb-2 px-3 py-1.5 bg-amber-50 border border-amber-400 rounded text-[8.5px] leading-[1.32] text-slate-800 shrink-0">
+          <strong class="text-amber-900 uppercase tracking-wide">PRELIMINARY REVIEW NOTICE:</strong>
+          This datasheet is issued for preliminary engineering review and general information only. Values are based on standard Hebener Lifting Equipment assumptions per <strong>BS EN 1991-3 / BS EN 13001</strong>. Please consult an authorized <strong>Hebener Lifting Equipment</strong> representative for project-specific certified wheel loads and GA drawings prior to final structural design.
+        </div>
+
+        <!-- 4. FOOTER STRIP -->
+        <div class="bg-slate-900 text-slate-200 px-4 py-1.5 flex items-center justify-between text-[9px] shrink-0">
+          <div class="font-semibold text-white">&copy; Hebener Lifting Equipment &mdash; All Rights Reserved</div>
+          <div class="font-semibold text-amber-300">Made by Hari Krishnan</div>
+          <div class="font-semibold text-blue-200 font-mono">www.hebener.ae</div>
+        </div>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- ENGINEERING CALCULATION ENGINE & CAD SVG RENDERER                         -->
+  <!-- ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const SWL_OPTIONS = [1, 2, 3.2, 5, 6.3, 8, 10, 12.5, 16, 20, 25, 32, 40, 50];
+      const G = 9.81;
+      const PLATFORM_KG_PER_M = 75;
+      const LT_SPEED_MPM = 40;
+      const CT_SPEED_MPM = 20;
+      const IMPACT_FACTOR = 1.1;
+
+      const getTodayISO = () => {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      };
+
+      const createDefaultState = () => ({
+        craneType: 'SG',          // 'SG' | 'DG'
+        hasPlatform: false,       // Only active when craneType === 'DG'
+        swl: 10,                  // Tonnes
+        span: 18.0,               // Metres (4 to 35)
+        wbOverride: null,         // Custom wheelbase a (m) or null for auto
+        eminOverride: null,       // Custom hook approach e_min (m) or null for auto
+        project: 'Industrial Bay A — Consultant Submittal',
+        date: getTodayISO()
+      });
+
+      let state = createDefaultState();
+
+      // DOM References
+      const el = {
+        inpType: document.getElementById('inp-type'),
+        inpPlatform: document.getElementById('inp-platform'),
+        platWrapper: document.getElementById('plat-wrapper'),
+        inpSwl: document.getElementById('inp-swl'),
+        inpSpan: document.getElementById('inp-span'),
+        inpWb: document.getElementById('inp-wb'),
+        wbAutoTag: document.getElementById('wb-auto-tag'),
+        inpEmin: document.getElementById('inp-emin'),
+        eminAutoTag: document.getElementById('emin-auto-tag'),
+        inpProject: document.getElementById('inp-project'),
+        sgAdvisory: document.getElementById('sg-advisory'),
+        btnReset: document.getElementById('btn-reset'),
+        btnPrint: document.getElementById('btn-print'),
+        // Datasheet Header
+        dsCraneSummary: document.getElementById('ds-crane-summary'),
+        dsSpanVal: document.getElementById('ds-span-val'),
+        dsDate: document.getElementById('ds-date'),
+        dsProject: document.getElementById('ds-project'),
+        dsDwgBadge: document.getElementById('ds-dwg-badge'),
+        // Reactions Table
+        valRmaxStat: document.getElementById('val-rmax-stat'),
+        valRmaxDyn: document.getElementById('val-rmax-dyn'),
+        valRminStat: document.getElementById('val-rmin-stat'),
+        valRminDyn: document.getElementById('val-rmin-dyn'),
+        valRmin0Stat: document.getElementById('val-rmin0-stat'),
+        valRmin0Dyn: document.getElementById('val-rmin0-dyn'),
+        valHlStat: document.getElementById('val-hl-stat'),
+        valHsStat: document.getElementById('val-hs-stat'),
+        valHskewStat: document.getElementById('val-hskew-stat'),
+        valMskew: document.getElementById('val-mskew'),
+        valHbStat: document.getElementById('val-hb-stat'),
+        // Specifications Table
+        specConfig: document.getElementById('spec-config'),
+        specSpanWb: document.getElementById('spec-span-wb'),
+        specEmin: document.getElementById('spec-emin'),
+        specBridgeEc: document.getElementById('spec-bridge-ec'),
+        specPlat: document.getElementById('spec-plat'),
+        specTrolley: document.getElementById('spec-trolley'),
+        specTotalWt: document.getElementById('spec-total-wt'),
+        specBuffer: document.getElementById('spec-buffer'),
+        // Drawing & Scaler
+        cadSvg: document.getElementById('crane-cad-svg'),
+        previewStage: document.getElementById('preview-stage'),
+        sheetScaler: document.getElementById('sheet-scaler'),
+        a4Datasheet: document.getElementById('a4-datasheet'),
+        zoomIndicator: document.getElementById('zoom-indicator')
+      };
+
+      // =======================================================================
+      // 1. ENGINEERING CALCULATION ENGINE (BS EN 1991-3 & BS EN 13001 BASIS)
+      // =======================================================================
+      function calculateLoads(s) {
+        const isSG = s.craneType === 'SG';
+        const hasPlat = !isSG && s.hasPlatform;
+        const swl = Number(s.swl);
+        const S = Math.max(4, Math.min(35, Number(s.span) || 18));
+
+        // Standard Wheelbase 'a' (Span-to-wheelbase ratio ~5.5 to 6.0, min 2.0 m for SG / 2.4 m for DG)
+        const targetRatio = isSG ? 5.8 : 5.6;
+        const minWb = isSG ? 2.0 : 2.4;
+        const autoWb = Math.max(minWb, Math.ceil((S / targetRatio) * 20) / 20);
+        const a = (s.wbOverride !== null && s.wbOverride >= 1.5) ? s.wbOverride : autoWb;
+        const actualRatio = S / a;
+
+        // Standard Minimum Hook Approach e_min (m)
+        const autoEmin = isSG
+          ? Math.min(1.30, Math.max(0.75, +(0.75 + 0.02 * swl).toFixed(2)))
+          : Math.min(1.85, Math.max(1.00, +(1.00 + 0.025 * swl).toFixed(2)));
+        const e_min = (s.eminOverride !== null && s.eminOverride >= 0.4)
+          ? Math.min(S / 2 - 0.3, s.eminOverride)
+          : Math.min(S / 2 - 0.3, autoEmin);
+
+        // Realistic European EOT Crane Dead Weights (kg)
+        const W_girder = isSG
+          ? Math.round((45 + 9.5 * swl + 2.8 * S + 0.32 * swl * S) * S)
+          : Math.round((85 + 14.0 * swl + 5.5 * S + 0.55 * swl * S) * S);
+
+        const W_platform = hasPlat ? Math.round(PLATFORM_KG_PER_M * S) : 0;
+
+        const W_ec = isSG
+          ? Math.round(450 + 35 * swl + 65 * a)
+          : Math.round(800 + 60 * swl + 95 * a);
+
+        const W_trolley = isSG
+          ? Math.round(280 + 48 * swl + 1.2 * swl * swl)
+          : Math.round(650 + 85 * swl + 1.8 * swl * swl);
+
+        const W_bridge_ec = W_girder + W_ec;
+        const W_bridge_total = W_girder + W_platform + W_ec;
+        const W_total = W_bridge_total + W_trolley;
+
+        // Vertical Static Wheel Loads (per wheel, 4-wheel EOT crane)
+        const R_dead_kg = W_bridge_total / 4;
+        const Q_plus_trolley_kg = swl * 1000 + W_trolley;
+
+        const R_max_kg = R_dead_kg + (Q_plus_trolley_kg * (S - e_min)) / (2 * S);
+        const R_min_kg = R_dead_kg + (Q_plus_trolley_kg * e_min) / (2 * S);
+        const R_min0_kg = R_dead_kg + (W_trolley * e_min) / (2 * S);
+
+        const R_max_kN = (R_max_kg * G) / 1000;
+        const R_min_kN = (R_min_kg * G) / 1000;
+        const R_min0_kN = (R_min0_kg * G) / 1000;
+
+        // Dynamic Impact Factored Vertical Loads (phi = 1.1)
+        const R_max_dyn_kN = R_max_kN * IMPACT_FACTOR;
+        const R_min_dyn_kN = R_min_kN * IMPACT_FACTOR;
+        const R_min0_dyn_kN = R_min0_kN * IMPACT_FACTOR;
+
+        // H_L: Longitudinal Braking / Acceleration Force (per rail, 1 driven wheel per side = 2 driven total)
+        // BS EN 1991-3: K = mu * sum(Q_r,driv) with VFD smooth braking factor (mu_eff = 0.15)
+        const H_L_kN = 0.15 * R_max_kN;
+
+        // H_S: Transverse Side Load from CT Braking / Acceleration (20 m/min VFD)
+        // 10% of (SWL + Trolley) distributed across 4 wheels
+        const H_S_kN = (0.10 * Q_plus_trolley_kg * G / 1000) / 4;
+
+        // H_skew & M_skew: Skewing / Couple Loads (BS EN 1991-3 Section 2.7.4)
+        const f_skew = 0.18;
+        const lambda_s = Math.min(0.35, 0.045 * actualRatio);
+        const H_skew_kN = f_skew * lambda_s * (2 * R_max_kN);
+        const M_skew_kNm = H_skew_kN * a;
+
+        // H_B: Buffer Impact Force (per rail end-stop, 2 buffers total) at LT = 40 m/min (0.667 m/s)
+        // BS EN 1991-3: v_imp = 0.85 * v_LT, freely suspended load excluded (or +10% SWL allowance), cellular PU buffer
+        const v_LT = LT_SPEED_MPM / 60;
+        const v_imp = 0.85 * v_LT;
+        const m_eff = W_total + 0.10 * (swl * 1000);
+        const Ek = 0.5 * m_eff * v_imp * v_imp;
+        const sb = swl <= 10 ? 0.06 : (swl <= 25 ? 0.08 : 0.10);
+        const eta = 0.60;
+        const phi_7 = 1.25;
+        const H_B_kN = (phi_7 * (Ek / (eta * sb)) / 2) / 1000;
+
+        return {
+          isSG, hasPlat, swl, S, a, autoWb, actualRatio, e_min, autoEmin,
+          W_girder, W_platform, W_ec, W_bridge_ec, W_trolley, W_total,
+          R_max_kN, R_min_kN, R_min0_kN,
+          R_max_dyn_kN, R_min_dyn_kN, R_min0_dyn_kN,
+          H_L_kN, H_S_kN, H_skew_kN, M_skew_kNm, H_B_kN,
+          v_LT, v_imp, sb
+        };
+      }
+
+      // =======================================================================
+      // 2. CAD-STYLE SVG RENDERER (ELEVATION VIEW + CLEAN PLAN VIEW)
+      // =======================================================================
+      function renderCadSvg(c) {
+        const swlText = `SWL ${c.swl} T`;
+        const railLeftX = 95;
+        const railRightX = 505;
+        const spanPx = railRightX - railLeftX; // 410 px
+
+        // Hook visual position clamped for clean dimensioning
+        const approachFrac = Math.max(0.11, Math.min(0.24, c.e_min / c.S));
+        const hookX = railLeftX + approachFrac * spanPx;
+
+        // Industrial Palette
+        const craneYellow = '#F5B800';
+        const craneYellowDark = '#D99B00';
+        const hebenerBlue = '#0B4EA2';
+        const hebenerBlueDark = '#073570';
+        const steelDark = '#1E293B';
+        const dimColor = '#334155';
+        const redVec = '#DC2626';
+        const blueVec = '#0B4EA2';
+        const orangeVec = '#EA580C';
+        const purpleVec = '#7C3AED';
+
+        // ---- ELEVATION VIEW (y: 6 to 230) ----
+        const railTopY = 128;
+        const girderY = c.isSG ? 80 : 74;
+        const girderH = c.isSG ? 32 : 38;
+
+        // Clean HEBENER Logo + SWL directly printed on Yellow Elevation Bridge (NO box border!)
+        const elevBrandingSvg = `
+          <g transform="translate(328, ${girderY + girderH / 2})">
+            <!-- HEBENER CRANES Inline Mini Logo -->
+            <g transform="translate(-104, -10.5) scale(0.255)">
+              <g transform="skewX(-10) translate(12, 0)">
+                <text x="0" y="54" fill="#1E2224" font-family="'Barlow Semi Condensed', 'Arial Narrow', sans-serif" font-weight="800" font-size="66" letter-spacing="1" textLength="290" lengthAdjust="spacingAndGlyphs">HEBENER</text>
+                <rect x="0" y="64" width="146" height="22" rx="2" fill="#0B4EA2" />
+                <text x="153" y="86" fill="#1E2224" font-family="'Barlow Semi Condensed', 'Arial Narrow', sans-serif" font-weight="800" font-size="31" letter-spacing="1" textLength="136" lengthAdjust="spacingAndGlyphs">CRANES</text>
+              </g>
+            </g>
+            <!-- Subtle Vertical Separator -->
+            <line x1="-18" y1="-8.5" x2="-18" y2="8.5" stroke="#1E2224" stroke-width="1.3" opacity="0.65"/>
+            <!-- Bold SWL Text -->
+            <text x="45" y="5" text-anchor="middle" fill="#1E2224" font-family="'Inter', sans-serif" font-weight="800" font-size="14" letter-spacing="0.4">${swlText}</text>
+          </g>
+        `;
+
+        // Maintenance Platform in Elevation (Handrail + Toe-board for DG + Platform)
+        const elevPlatformSvg = c.hasPlat ? `
+          <g id="elev-platform">
+            <rect x="${railLeftX + 14}" y="${girderY - 5}" width="${spanPx - 28}" height="5" fill="#94A3B8" stroke="${steelDark}" stroke-width="0.7"/>
+            <line x1="${railLeftX + 14}" y1="${girderY - 21}" x2="${railRightX - 14}" y2="${girderY - 21}" stroke="#334155" stroke-width="1.3"/>
+            <line x1="${railLeftX + 14}" y1="${girderY - 13}" x2="${railRightX - 14}" y2="${girderY - 13}" stroke="#475569" stroke-width="0.9"/>
+            ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => {
+              const sx = railLeftX + 18 + i * ((spanPx - 36) / 8);
+              return `<line x1="${sx}" y1="${girderY - 21}" x2="${sx}" y2="${girderY}" stroke="#334155" stroke-width="1"/>`;
+            }).join('')}
+            <text x="${railRightX - 20}" y="${girderY - 24}" text-anchor="end" font-size="7.3" font-weight="700" fill="#475569">WALKWAY PLATFORM (75 kg/m)</text>
+          </g>
+        ` : '';
+
+        // Hoist / Crab Trolley in Elevation
+        const elevHoistSvg = c.isSG ? `
+          <g id="elev-hoist-sg">
+            <rect x="${hookX - 20}" y="${girderY + girderH}" width="40" height="17" rx="2" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="1"/>
+            <circle cx="${hookX - 12}" cy="${girderY + girderH + 1}" r="3.2" fill="#334155"/>
+            <circle cx="${hookX + 12}" cy="${girderY + girderH + 1}" r="3.2" fill="#334155"/>
+            <line x1="${hookX - 4}" y1="${girderY + girderH + 17}" x2="${hookX - 4}" y2="${girderY + girderH + 39}" stroke="#334155" stroke-width="1.1"/>
+            <line x1="${hookX + 4}" y1="${girderY + girderH + 17}" x2="${hookX + 4}" y2="${girderY + girderH + 39}" stroke="#334155" stroke-width="1.1"/>
+            <rect x="${hookX - 8}" y="${girderY + girderH + 39}" width="16" height="13" rx="2" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1"/>
+            <path d="M ${hookX} ${girderY + girderH + 52} v 5 a 4.5 4.5 0 1 1 -4.5 4.5" fill="none" stroke="${steelDark}" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="${hookX}" y1="42" x2="${hookX}" y2="${girderY + girderH + 66}" stroke="#64748B" stroke-width="0.7" stroke-dasharray="4,2.5"/>
+          </g>
+        ` : `
+          <g id="elev-hoist-dg">
+            <rect x="${hookX - 24}" y="${girderY - 19}" width="48" height="15" rx="2" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="1"/>
+            <rect x="${hookX - 14}" y="${girderY - 26}" width="28" height="8" rx="1.5" fill="#1E293B"/>
+            <circle cx="${hookX - 16}" cy="${girderY - 3}" r="3.8" fill="#475569" stroke="${steelDark}" stroke-width="0.9"/>
+            <circle cx="${hookX + 16}" cy="${girderY - 3}" r="3.8" fill="#475569" stroke="${steelDark}" stroke-width="0.9"/>
+            <line x1="${hookX - 5}" y1="${girderY + girderH}" x2="${hookX - 5}" y2="${girderY + girderH + 30}" stroke="#334155" stroke-width="1.1"/>
+            <line x1="${hookX + 5}" y1="${girderY + girderH}" x2="${hookX + 5}" y2="${girderY + girderH + 30}" stroke="#334155" stroke-width="1.1"/>
+            <rect x="${hookX - 9}" y="${girderY + girderH + 30}" width="18" height="14" rx="2" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1"/>
+            <path d="M ${hookX} ${girderY + girderH + 44} v 5 a 4.5 4.5 0 1 1 -4.5 4.5" fill="none" stroke="${steelDark}" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="${hookX}" y1="42" x2="${hookX}" y2="${girderY + girderH + 60}" stroke="#64748B" stroke-width="0.7" stroke-dasharray="4,2.5"/>
+          </g>
+        `;
+
+        // ---- PLAN VIEW (y: 244 to 472) ----
+        // STRICTLY NO HEBENER NAME, LOGO, OR SWL TEXT IN PLAN VIEW
+        const planCenterY = 362;
+        const wbPx = Math.max(88, Math.min(132, (c.a / c.S) * spanPx * 1.45));
+        const ecTopY = planCenterY - wbPx / 2;
+        const ecBotY = planCenterY + wbPx / 2;
+
+        let planGirdersSvg = '';
+        if (c.isSG) {
+          planGirdersSvg = `
+            <!-- Clean Yellow Single Girder (No text/logo in Plan View) -->
+            <rect x="${railLeftX + 9}" y="${planCenterY - 12}" width="${spanPx - 18}" height="24" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.2"/>
+            <line x1="${railLeftX + 9}" y1="${planCenterY}" x2="${railRightX - 9}" y2="${planCenterY}" stroke="${craneYellowDark}" stroke-width="0.8" stroke-dasharray="6,4"/>
+          `;
+        } else {
+          const gTopY = planCenterY - 25;
+          const gBotY = planCenterY + 5;
+          const platStrip = c.hasPlat ? `
+            <!-- Cross-Hatched Maintenance Platform Walkway -->
+            <rect x="${railLeftX + 11}" y="${gTopY - 15}" width="${spanPx - 22}" height="15" fill="url(#platformHatch)" stroke="#475569" stroke-width="0.9"/>
+            <rect x="${railRightX - 134}" y="${gTopY - 13.5}" width="118" height="11.5" fill="#ffffff" opacity="0.9" rx="1"/>
+            <text x="${railRightX - 75}" y="${gTopY - 5}" text-anchor="middle" font-size="7.3" font-weight="700" fill="#1E293B">PLATFORM (75 kg/m)</text>
+          ` : '';
+          planGirdersSvg = `
+            ${platStrip}
+            <!-- Clean Yellow Upper Box Girder -->
+            <rect x="${railLeftX + 9}" y="${gTopY}" width="${spanPx - 18}" height="20" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.2"/>
+            <!-- Clean Yellow Lower Box Girder -->
+            <rect x="${railLeftX + 9}" y="${gBotY}" width="${spanPx - 18}" height="20" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.2"/>
+            <!-- Crab Trolley Outline in Plan View -->
+            <rect x="${hookX - 18}" y="${gTopY + 3}" width="36" height="44" rx="2" fill="${hebenerBlue}" fill-opacity="0.22" stroke="${hebenerBlue}" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <circle cx="${hookX}" cy="${planCenterY}" r="3.2" fill="${hebenerBlue}"/>
+          `;
+        }
+
+        // Helper to draw a crisp Royal-Blue LT Geared Drive Motor coupled to a bottom wheel block
+        // side: 'left' (motor protrudes inward to the right of left end carriage) | 'right' (motor protrudes inward to the left of right end carriage)
+        const buildGearMotor = (railX, wheelY, side) => {
+          if (side === 'left') {
+            return `
+              <g id="motor-left">
+                <!-- Gearbox Housing -->
+                <rect x="${railX + 9}" y="${wheelY - 5.5}" width="9" height="11" rx="1.2" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="0.9"/>
+                <!-- Cylindrical Motor Body -->
+                <rect x="${railX + 18}" y="${wheelY - 6.5}" width="18" height="13" rx="2.5" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="0.9"/>
+                <!-- Cooling Fins -->
+                <line x1="${railX + 21}" y1="${wheelY - 3.5}" x2="${railX + 33}" y2="${wheelY - 3.5}" stroke="#93C5FD" stroke-width="0.8"/>
+                <line x1="${railX + 21}" y1="${wheelY}" x2="${railX + 33}" y2="${wheelY}" stroke="#93C5FD" stroke-width="0.8"/>
+                <line x1="${railX + 21}" y1="${wheelY + 3.5}" x2="${railX + 33}" y2="${wheelY + 3.5}" stroke="#93C5FD" stroke-width="0.8"/>
+                <!-- Terminal Box -->
+                <rect x="${railX + 23}" y="${wheelY - 9}" width="7" height="3" rx="0.8" fill="${hebenerBlueDark}" stroke="${steelDark}" stroke-width="0.6"/>
+              </g>
+            `;
+          } else {
+            return `
+              <g id="motor-right">
+                <!-- Gearbox Housing -->
+                <rect x="${railX - 18}" y="${wheelY - 5.5}" width="9" height="11" rx="1.2" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="0.9"/>
+                <!-- Cylindrical Motor Body -->
+                <rect x="${railX - 36}" y="${wheelY - 6.5}" width="18" height="13" rx="2.5" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="0.9"/>
+                <!-- Cooling Fins -->
+                <line x1="${railX - 33}" y1="${wheelY - 3.5}" x2="${railX - 21}" y2="${wheelY - 3.5}" stroke="#93C5FD" stroke-width="0.8"/>
+                <line x1="${railX - 33}" y1="${wheelY}" x2="${railX - 21}" y2="${wheelY}" stroke="#93C5FD" stroke-width="0.8"/>
+                <line x1="${railX - 33}" y1="${wheelY + 3.5}" x2="${railX - 21}" y2="${wheelY + 3.5}" stroke="#93C5FD" stroke-width="0.8"/>
+                <!-- Terminal Box -->
+                <rect x="${railX - 30}" y="${wheelY - 9}" width="7" height="3" rx="0.8" fill="${hebenerBlueDark}" stroke="${steelDark}" stroke-width="0.6"/>
+              </g>
+            `;
+          }
+        };
+
+        // Full SVG Assembly
+        el.cadSvg.innerHTML = `
+          <defs>
+            <marker id="arr-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="${dimColor}" />
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${redVec}" />
+            </marker>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${blueVec}" />
+            </marker>
+            <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${orangeVec}" />
+            </marker>
+            <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${purpleVec}" />
+            </marker>
+            <pattern id="platformHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="6" height="6" fill="#E2E8F0"/>
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#64748B" stroke-width="1.2" />
+            </pattern>
+            <pattern id="cadGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E2E8F0" stroke-width="0.45"/>
+            </pattern>
+          </defs>
+
+          <!-- Background CAD Grid -->
+          <rect x="0" y="0" width="600" height="478" fill="url(#cadGrid)" opacity="0.65"/>
+
+          <!-- =============================================================== -->
+          <!-- ELEVATION VIEW                                                  -->
+          <!-- =============================================================== -->
+          <rect x="8" y="6" width="108" height="16" rx="2" fill="#1E293B"/>
+          <text x="62" y="17" text-anchor="middle" font-size="8.4" font-weight="800" fill="#FFFFFF" letter-spacing="0.6">ELEVATION VIEW</text>
+
+          <!-- Dimension: SPAN S -->
+          <line x1="${railLeftX}" y1="30" x2="${railLeftX}" y2="${railTopY - 8}" stroke="${dimColor}" stroke-width="0.6" stroke-dasharray="2,2"/>
+          <line x1="${railRightX}" y1="30" x2="${railRightX}" y2="${railTopY - 8}" stroke="${dimColor}" stroke-width="0.6" stroke-dasharray="2,2"/>
+          <line x1="${railLeftX + 2}" y1="34" x2="${railRightX - 2}" y2="34" stroke="${dimColor}" stroke-width="1" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+          <rect x="255" y="25" width="90" height="16" fill="#fcfdff" rx="2"/>
+          <text x="300" y="36.5" text-anchor="middle" font-size="9.3" font-weight="800" fill="#0F172A">SPAN S = ${c.S.toFixed(1)} m</text>
+
+          <!-- Dimension: Hook Approach e_min -->
+          <line x1="${railLeftX + 2}" y1="51" x2="${hookX - 2}" y2="51" stroke="${dimColor}" stroke-width="0.9" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+          <text x="${(railLeftX + hookX) / 2}" y="47.5" text-anchor="middle" font-size="8" font-weight="700" fill="#0F172A">e min=${c.e_min.toFixed(2)}m</text>
+
+          <!-- Runway Columns, Corbels & Rails -->
+          <!-- Left -->
+          <rect x="${railLeftX - 38}" y="128" width="20" height="92" fill="#CBD5E1" stroke="${steelDark}" stroke-width="1"/>
+          <polygon points="${railLeftX - 18},140 ${railLeftX + 10},140 ${railLeftX + 10},152 ${railLeftX - 18},166" fill="#94A3B8" stroke="${steelDark}" stroke-width="1"/>
+          <rect x="${railLeftX - 10}" y="128" width="20" height="12" fill="#64748B" stroke="${steelDark}" stroke-width="1"/>
+          <rect x="${railLeftX - 3.5}" y="123" width="7" height="5" fill="#1E293B"/>
+
+          <!-- Right -->
+          <rect x="${railRightX + 18}" y="128" width="20" height="92" fill="#CBD5E1" stroke="${steelDark}" stroke-width="1"/>
+          <polygon points="${railRightX + 18},140 ${railRightX - 10},140 ${railRightX - 10},152 ${railRightX + 18},166" fill="#94A3B8" stroke="${steelDark}" stroke-width="1"/>
+          <rect x="${railRightX - 10}" y="128" width="20" height="12" fill="#64748B" stroke="${steelDark}" stroke-width="1"/>
+          <rect x="${railRightX - 3.5}" y="123" width="7" height="5" fill="#1E293B"/>
+
+          <!-- YELLOW End Carriages + ROYAL BLUE Wheel Blocks in Elevation -->
+          <!-- Left End Carriage (Yellow) -->
+          <rect x="${railLeftX - 14}" y="101" width="28" height="12" rx="1.2" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.1"/>
+          <!-- Left Wheel Block (Royal Blue) -->
+          <rect x="${railLeftX - 10}" y="113" width="20" height="9.5" rx="1.2" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="1"/>
+          <circle cx="${railLeftX}" cy="120.5" r="3" fill="#CBD5E1" stroke="${steelDark}" stroke-width="0.9"/>
+
+          <!-- Right End Carriage (Yellow) -->
+          <rect x="${railRightX - 14}" y="101" width="28" height="12" rx="1.2" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.1"/>
+          <!-- Right Wheel Block (Royal Blue) -->
+          <rect x="${railRightX - 10}" y="113" width="20" height="9.5" rx="1.2" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="1"/>
+          <circle cx="${railRightX}" cy="120.5" r="3" fill="#CBD5E1" stroke="${steelDark}" stroke-width="0.9"/>
+
+          <!-- Maintenance Platform (if DG + Platform) -->
+          ${elevPlatformSvg}
+
+          <!-- Main Bridge Girder (Crane Yellow) -->
+          <rect x="${railLeftX - 8}" y="${girderY}" width="${spanPx + 16}" height="${girderH}" rx="1.5" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.3"/>
+          <line x1="${railLeftX - 8}" y1="${girderY + 3}" x2="${railRightX + 8}" y2="${girderY + 3}" stroke="${craneYellowDark}" stroke-width="0.9"/>
+          <line x1="${railLeftX - 8}" y1="${girderY + girderH - 3}" x2="${railRightX + 8}" y2="${girderY + girderH - 3}" stroke="${craneYellowDark}" stroke-width="0.9"/>
+
+          <!-- HEBENER Logo & SWL directly on Elevation Crane Bridge (Clean, no clunky box) -->
+          ${elevBrandingSvg}
+
+          <!-- Hoist / Crab Trolley -->
+          ${elevHoistSvg}
+
+          <!-- Vertical Reaction Arrows: R_max (Left) & R_min (Right) — kN ONLY -->
+          <line x1="${railLeftX}" y1="158" x2="${railLeftX}" y2="205" stroke="${redVec}" stroke-width="2.3" marker-end="url(#arr-red)"/>
+          <rect x="${railLeftX + 7}" y="170" width="122" height="27" rx="3" fill="#FEF2F2" stroke="${redVec}" stroke-width="0.8"/>
+          <text x="${railLeftX + 13}" y="181.5" font-size="8.4" font-weight="800" fill="${redVec}">R max = ${c.R_max_kN.toFixed(2)} kN</text>
+          <text x="${railLeftX + 13}" y="192.5" font-size="7.6" font-weight="700" fill="#854D0E">1.1&times; Dyn: ${c.R_max_dyn_kN.toFixed(2)} kN</text>
+
+          <line x1="${railRightX}" y1="158" x2="${railRightX}" y2="205" stroke="${blueVec}" stroke-width="2.1" marker-end="url(#arr-blue)"/>
+          <rect x="${railRightX - 129}" y="170" width="122" height="27" rx="3" fill="#EFF6FF" stroke="${blueVec}" stroke-width="0.8"/>
+          <text x="${railRightX - 123}" y="181.5" font-size="8.4" font-weight="800" fill="${blueVec}">R min = ${c.R_min_kN.toFixed(2)} kN</text>
+          <text x="${railRightX - 123}" y="192.5" font-size="7.6" font-weight="700" fill="#854D0E">1.1&times; Dyn: ${c.R_min_dyn_kN.toFixed(2)} kN</text>
+
+          <!-- Side Load Hs Arrow at Left Rail -->
+          <line x1="${railLeftX - 58}" y1="125" x2="${railLeftX - 15}" y2="125" stroke="${orangeVec}" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+          <text x="${railLeftX - 58}" y="119" text-anchor="start" font-size="7.8" font-weight="800" fill="${orangeVec}">Hs = ${c.H_S_kN.toFixed(2)} kN</text>
+
+          <!-- Horizontal Section Divider -->
+          <line x1="12" y1="236" x2="588" y2="236" stroke="#94A3B8" stroke-width="1" stroke-dasharray="6,3"/>
+
+          <!-- =============================================================== -->
+          <!-- PLAN VIEW (Clean Yellow Girders — NO Hebener Logo or SWL Text)  -->
+          <!-- =============================================================== -->
+          <rect x="8" y="244" width="108" height="16" rx="2" fill="#1E293B"/>
+          <text x="62" y="255" text-anchor="middle" font-size="8.4" font-weight="800" fill="#FFFFFF" letter-spacing="0.6">PLAN VIEW</text>
+
+          <!-- Ratio Badge -->
+          <rect x="468" y="244" width="122" height="16" rx="2" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.8"/>
+          <text x="529" y="255" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0B4EA2">RATIO S/a = ${c.actualRatio.toFixed(2)} : 1</text>
+
+          <!-- Longitudinal Runway Rails -->
+          <line x1="${railLeftX}" y1="264" x2="${railLeftX}" y2="454" stroke="#334155" stroke-width="3.2"/>
+          <line x1="${railLeftX}" y1="264" x2="${railLeftX}" y2="454" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="6,4"/>
+          <line x1="${railRightX}" y1="264" x2="${railRightX}" y2="454" stroke="#334155" stroke-width="3.2"/>
+          <line x1="${railRightX}" y1="264" x2="${railRightX}" y2="454" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="6,4"/>
+
+          <!-- End Stops (Top) -->
+          <rect x="${railLeftX - 9}" y="264" width="18" height="6" fill="#475569" stroke="${steelDark}" stroke-width="0.9"/>
+          <rect x="${railRightX - 9}" y="264" width="18" height="6" fill="#475569" stroke="${steelDark}" stroke-width="0.9"/>
+
+          <!-- END CARRIAGES IN CRANE YELLOW -->
+          <rect x="${railLeftX - 9}" y="${ecTopY - 14}" width="18" height="${wbPx + 28}" rx="2" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.2"/>
+          <rect x="${railRightX - 9}" y="${ecTopY - 14}" width="18" height="${wbPx + 28}" rx="2" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.2"/>
+
+          <!-- 4 End Buffers -->
+          <rect x="${railLeftX - 4}" y="${ecTopY - 20}" width="8" height="6" rx="1" fill="#DC2626" stroke="${steelDark}" stroke-width="0.7"/>
+          <rect x="${railLeftX - 4}" y="${ecBotY + 14}" width="8" height="6" rx="1" fill="#DC2626" stroke="${steelDark}" stroke-width="0.7"/>
+          <rect x="${railRightX - 4}" y="${ecTopY - 20}" width="8" height="6" rx="1" fill="#DC2626" stroke="${steelDark}" stroke-width="0.7"/>
+          <rect x="${railRightX - 4}" y="${ecBotY + 14}" width="8" height="6" rx="1" fill="#DC2626" stroke="${steelDark}" stroke-width="0.7"/>
+
+          <!-- 4 WHEEL BLOCKS IN ROYAL BLUE (#0B4EA2) -->
+          <!-- Top-Left (Idle) -->
+          <rect x="${railLeftX - 7.5}" y="${ecTopY - 8}" width="15" height="16" rx="2" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="1"/>
+          <line x1="${railLeftX}" y1="${ecTopY - 6}" x2="${railLeftX}" y2="${ecTopY + 6}" stroke="#E2E8F0" stroke-width="2"/>
+          <!-- Bottom-Left (Driven) -->
+          <rect x="${railLeftX - 7.5}" y="${ecBotY - 8}" width="15" height="16" rx="2" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="1"/>
+          <line x1="${railLeftX}" y1="${ecBotY - 6}" x2="${railLeftX}" y2="${ecBotY + 6}" stroke="#E2E8F0" stroke-width="2"/>
+          <!-- Top-Right (Idle) -->
+          <rect x="${railRightX - 7.5}" y="${ecTopY - 8}" width="15" height="16" rx="2" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="1"/>
+          <line x1="${railRightX}" y1="${ecTopY - 6}" x2="${railRightX}" y2="${ecTopY + 6}" stroke="#E2E8F0" stroke-width="2"/>
+          <!-- Bottom-Right (Driven) -->
+          <rect x="${railRightX - 7.5}" y="${ecBotY - 8}" width="15" height="16" rx="2" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="1"/>
+          <line x1="${railRightX}" y1="${ecBotY - 6}" x2="${railRightX}" y2="${ecBotY + 6}" stroke="#E2E8F0" stroke-width="2"/>
+
+          <!-- 2 ROYAL BLUE LT GEARED DRIVE MOTORS (Driving the 2 bottom wheels) -->
+          ${buildGearMotor(railLeftX, ecBotY, 'left')}
+          ${buildGearMotor(railRightX, ecBotY, 'right')}
+
+          <!-- Callout Label for 2x LT Geared Motors -->
+          <text x="${railLeftX + 18}" y="${ecBotY + 17}" font-size="7.3" font-weight="800" fill="${hebenerBlue}">LT Geared Motor (Driven)</text>
+          <text x="${railRightX - 18}" y="${ecBotY + 17}" text-anchor="end" font-size="7.3" font-weight="800" fill="${hebenerBlue}">LT Geared Motor (Driven)</text>
+
+          <!-- Plan View Girders (+ Platform if checked) — NO Branding/SWL -->
+          ${planGirdersSvg}
+
+          <!-- Dimension: Wheelbase a (Right Side) -->
+          <line x1="${railRightX + 11}" y1="${ecTopY}" x2="${railRightX + 36}" y2="${ecTopY}" stroke="${dimColor}" stroke-width="0.7"/>
+          <line x1="${railRightX + 11}" y1="${ecBotY}" x2="${railRightX + 36}" y2="${ecBotY}" stroke="${dimColor}" stroke-width="0.7"/>
+          <line x1="${railRightX + 30}" y1="${ecTopY + 2}" x2="${railRightX + 30}" y2="${ecBotY - 2}" stroke="${dimColor}" stroke-width="1" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+          <text x="${railRightX + 36}" y="${planCenterY - 3}" font-size="8" font-weight="800" fill="#0F172A">a =</text>
+          <text x="${railRightX + 36}" y="${planCenterY + 8}" font-size="8.4" font-weight="800" fill="${hebenerBlue}">${c.a.toFixed(2)} m</text>
+
+          <!-- Dimension: Span S (Bottom of Plan View) -->
+          <line x1="${railLeftX + 2}" y1="461" x2="${railRightX - 2}" y2="461" stroke="${dimColor}" stroke-width="1" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+          <rect x="260" y="452" width="80" height="15" fill="#fcfdff"/>
+          <text x="300" y="463" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0F172A">S = ${c.S.toFixed(1)} m</text>
+
+          <!-- HORIZONTAL FORCE VECTORS IN PLAN VIEW -->
+          <!-- 1. Buffer Impact Force HB (Top Left) -->
+          <line x1="${railLeftX + 16}" y1="${ecTopY - 2}" x2="${railLeftX + 16}" y2="273" stroke="${purpleVec}" stroke-width="2" marker-end="url(#arr-purple)"/>
+          <rect x="${railLeftX + 23}" y="270" width="114" height="16" rx="2" fill="#F5F3FF" stroke="${purpleVec}" stroke-width="0.75"/>
+          <text x="${railLeftX + 28}" y="281" font-size="7.8" font-weight="800" fill="${purpleVec}">HB = ${c.H_B_kN.toFixed(2)} kN (Buffer)</text>
+
+          <!-- 2. Longitudinal LT Braking HL (Bottom Right Rail) -->
+          <line x1="${railRightX + 16}" y1="${ecBotY + 4}" x2="${railRightX + 16}" y2="${ecBotY + 34}" stroke="${purpleVec}" stroke-width="1.9" marker-end="url(#arr-purple)"/>
+          <text x="${railRightX + 22}" y="${ecBotY + 26}" font-size="7.8" font-weight="800" fill="${purpleVec}">HL = ${c.H_L_kN.toFixed(2)} kN</text>
+
+          <!-- 3. Skew / Couple Loads Hskew (Opposing Couple on Left End Carriage) -->
+          <line x1="${railLeftX - 13}" y1="${ecTopY}" x2="${railLeftX - 46}" y2="${ecTopY}" stroke="${orangeVec}" stroke-width="1.9" marker-end="url(#arr-orange)"/>
+          <line x1="${railLeftX - 46}" y1="${ecBotY}" x2="${railLeftX - 13}" y2="${ecBotY}" stroke="${orangeVec}" stroke-width="1.9" marker-end="url(#arr-orange)"/>
+          <rect x="6" y="${planCenterY - 16}" width="76" height="32" rx="2.5" fill="#FFF7ED" stroke="${orangeVec}" stroke-width="0.75"/>
+          <text x="44" y="${planCenterY - 4.5}" text-anchor="middle" font-size="7.6" font-weight="800" fill="${orangeVec}">Hskew Couple</text>
+          <text x="44" y="${planCenterY + 5.5}" text-anchor="middle" font-size="8" font-weight="800" fill="#9A3412">${c.H_skew_kN.toFixed(2)} kN</text>
+          <text x="44" y="${planCenterY + 13.5}" text-anchor="middle" font-size="6.7" font-weight="600" fill="#9A3412">(M=${c.M_skew_kNm.toFixed(1)} kN&middot;m)</text>
+
+          <!-- 4. Side Surge Load Hs (Top Right Rail) -->
+          <line x1="${railRightX + 13}" y1="${ecTopY - 12}" x2="${railRightX + 46}" y2="${ecTopY - 12}" stroke="${orangeVec}" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+          <text x="${railRightX + 13}" y="${ecTopY - 17}" font-size="7.8" font-weight="800" fill="${orangeVec}">Hs = ${c.H_S_kN.toFixed(2)} kN</text>
+        `;
+      }
+
+      // =======================================================================
+      // 3. UI & DATASHEET SYNCHRONIZATION
+      // =======================================================================
+      const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
+
+      function updateAll() {
+        // Enforce Platform checkbox rules for Single Girder
+        const isSG = state.craneType === 'SG';
+        if (isSG) {
+          state.hasPlatform = false;
+          el.inpPlatform.checked = false;
+          el.inpPlatform.disabled = true;
+          el.platWrapper.classList.add('opacity-50', 'bg-slate-100');
+          el.platWrapper.classList.remove('bg-blue-50/70', 'border-[#0B4EA2]');
+        } else {
+          el.inpPlatform.disabled = false;
+          el.inpPlatform.checked = state.hasPlatform;
+          el.platWrapper.classList.remove('opacity-50', 'bg-slate-100');
+          el.platWrapper.classList.toggle('bg-blue-50/70', state.hasPlatform);
+          el.platWrapper.classList.toggle('border-[#0B4EA2]', state.hasPlatform);
+        }
+
+        // Engineering calculation
+        const c = calculateLoads(state);
+
+        // Advisory for SG > 20t
+        el.sgAdvisory.classList.toggle('hidden', !(isSG && state.swl > 20));
+
+        // Sync auto/override display in compact inputs
+        if (state.wbOverride === null) {
+          el.inpWb.value = c.a.toFixed(2);
+          el.wbAutoTag.textContent = 'AUTO';
+          el.wbAutoTag.className = 'text-[9px] font-semibold text-[#0B4EA2]';
+        } else {
+          el.wbAutoTag.textContent = 'EDIT';
+          el.wbAutoTag.className = 'text-[9px] font-bold text-amber-600';
+        }
+
+        if (state.eminOverride === null) {
+          el.inpEmin.value = c.e_min.toFixed(2);
+          el.eminAutoTag.textContent = 'AUTO';
+          el.eminAutoTag.className = 'text-[9px] font-semibold text-[#0B4EA2]';
+        } else {
+          el.eminAutoTag.textContent = 'EDIT';
+          el.eminAutoTag.className = 'text-[9px] font-bold text-amber-600';
+        }
+
+        // Update Datasheet Header
+        const configShort = isSG
+          ? 'Single Girder (SG)'
+          : (c.hasPlat ? 'Double Girder (DG + Platform)' : 'Double Girder (DG)');
+        el.dsCraneSummary.textContent = `${configShort}  •  SWL ${c.swl} T`;
+        el.dsSpanVal.textContent = `S = ${c.S.toFixed(1)} m`;
+        el.dsDate.textContent = state.date;
+        el.dsProject.textContent = state.project.trim() || '—';
+        el.dsDwgBadge.textContent = `${isSG ? 'SG' : (c.hasPlat ? 'DG + PLATFORM' : 'DG')} • 4-WHEEL / 2 DRIVEN`;
+
+        // Update Table 1: Runway Reactions (Static kN & Dynamic 1.1x kN)
+        el.valRmaxStat.textContent = c.R_max_kN.toFixed(2);
+        el.valRmaxDyn.textContent = c.R_max_dyn_kN.toFixed(2);
+        el.valRminStat.textContent = c.R_min_kN.toFixed(2);
+        el.valRminDyn.textContent = c.R_min_dyn_kN.toFixed(2);
+        el.valRmin0Stat.textContent = c.R_min0_kN.toFixed(2);
+        el.valRmin0Dyn.textContent = c.R_min0_dyn_kN.toFixed(2);
+        el.valHlStat.textContent = c.H_L_kN.toFixed(2);
+        el.valHsStat.textContent = c.H_S_kN.toFixed(2);
+        el.valHskewStat.textContent = c.H_skew_kN.toFixed(2);
+        el.valMskew.textContent = c.M_skew_kNm.toFixed(1);
+        el.valHbStat.textContent = c.H_B_kN.toFixed(2);
+
+        // Update Table 2: Design Parameters & Weight Breakdown (kg & kN only — NO Tonnes)
+        el.specConfig.textContent = isSG
+          ? 'Single Girder (SG) — Underslung Hoist'
+          : (c.hasPlat ? 'Double Girder (DG) — With Maintenance Platform (75 kg/m)' : 'Double Girder (DG) — Without Platform');
+        el.specSpanWb.textContent = `S = ${c.S.toFixed(1)} m  •  a = ${c.a.toFixed(2)} m (Ratio S/a = ${c.actualRatio.toFixed(2)})`;
+        el.specEmin.textContent = `${c.e_min.toFixed(2)} m`;
+        el.specBridgeEc.textContent = `${fmtInt(c.W_bridge_ec)} kg (${(c.W_bridge_ec * G / 1000).toFixed(2)} kN)`;
+        el.specPlat.textContent = c.hasPlat
+          ? `${fmtInt(c.W_platform)} kg (${(c.W_platform * G / 1000).toFixed(2)} kN)`
+          : '0 kg (None)';
+        el.specTrolley.textContent = `${fmtInt(c.W_trolley)} kg (${(c.W_trolley * G / 1000).toFixed(2)} kN)`;
+        el.specTotalWt.textContent = `${fmtInt(c.W_total)} kg (${(c.W_total * G / 1000).toFixed(2)} kN)`;
+        el.specBuffer.innerHTML = `v<sub>LT</sub> = ${c.v_LT.toFixed(3)} m/s, v<sub>imp</sub> = ${c.v_imp.toFixed(3)} m/s, PU s<sub>b</sub> = ${Math.round(c.sb * 1000)} mm (2 buffers)`;
+
+        // Render Dynamic SVG Drawings
+        renderCadSvg(c);
+      }
+
+      // =======================================================================
+      // 4. RESPONSIVE A4 SHEET SCALER (100% crisp fit on any viewport)
+      // =======================================================================
+      function fitA4Preview() {
+        const baseW = 1077;
+        const baseH = 748;
+        const style = window.getComputedStyle(el.previewStage);
+        const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+        const availW = Math.max(280, el.previewStage.clientWidth - padX);
+        const scale = Math.min(1, availW / baseW);
+
+        el.a4Datasheet.style.transform = `scale(${scale})`;
+        el.sheetScaler.style.width = `${Math.round(baseW * scale)}px`;
+        el.sheetScaler.style.height = `${Math.round(baseH * scale)}px`;
+        el.zoomIndicator.textContent = `Preview Scale: ${Math.round(scale * 100)}%`;
+      }
+
+      // =======================================================================
+      // 5. INITIALIZATION & EVENT LISTENERS
+      // =======================================================================
+      function populateSwlDropdown() {
+        el.inpSwl.innerHTML = SWL_OPTIONS.map(v =>
+          `<option value="${v}" ${v === state.swl ? 'selected' : ''}>${v} t</option>`
+        ).join('');
+      }
+
+      function syncControlsFromState() {
+        el.inpType.value = state.craneType;
+        el.inpPlatform.checked = state.hasPlatform;
+        el.inpSwl.value = String(state.swl);
+        el.inpSpan.value = state.span.toFixed(1);
+        el.inpProject.value = state.project;
+      }
+
+      function bindEvents() {
+        el.inpType.addEventListener('change', (e) => {
+          state.craneType = e.target.value;
+          state.wbOverride = null;
+          state.eminOverride = null;
+          updateAll();
+        });
+
+        el.inpPlatform.addEventListener('change', (e) => {
+          state.hasPlatform = e.target.checked;
+          updateAll();
+        });
+
+        el.inpSwl.addEventListener('change', (e) => {
+          state.swl = parseFloat(e.target.value);
+          state.eminOverride = null;
+          updateAll();
+        });
+
+        el.inpSpan.addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          if (!isNaN(v)) {
+            state.span = Math.max(4, Math.min(35, v));
+            state.wbOverride = null;
+            updateAll();
+          }
+        });
+
+        el.inpWb.addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          state.wbOverride = (!isNaN(v) && v >= 1.5) ? v : null;
+          updateAll();
+        });
+
+        el.inpEmin.addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          state.eminOverride = (!isNaN(v) && v >= 0.4) ? v : null;
+          updateAll();
+        });
+
+        el.inpProject.addEventListener('input', (e) => {
+          state.project = e.target.value;
+          updateAll();
+        });
+
+        el.btnPrint.addEventListener('click', () => window.print());
+
+        el.btnReset.addEventListener('click', () => {
+          state = createDefaultState();
+          syncControlsFromState();
+          updateAll();
+        });
+
+        window.addEventListener('resize', fitA4Preview);
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(fitA4Preview).observe(el.previewStage);
+        }
+      }
+
+      // Boot
+      populateSwlDropdown();
+      syncControlsFromState();
+      bindEvents();
+      updateAll();
+      fitA4Preview();
+    })();
+  </script>
+</body>
+</html>

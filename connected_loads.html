@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hebener Cranes – EOT Crane Bay Electrical Load &amp; Starting Current Datasheet</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, JetBrains Mono & Barlow Semi Condensed (for logo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       BASE THEME & TYPOGRAPHY
+       ========================================================================= */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #e6ecf4;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Exact A4 Landscape Datasheet Canvas (283mm x 196mm printable area inside 7mm margins) */
+    .a4-sheet {
+      width: 1070px;   /* ~283mm at 96dpi */
+      height: 741px;   /* ~196mm at 96dpi */
+      background: #ffffff;
+      box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.12);
+      transform-origin: top left;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+
+    /* Engineering Schedule Table Styling */
+    .elec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.2px;
+      line-height: 1.25;
+    }
+    .elec-table th,
+    .elec-table td {
+      border: 1px solid #cbd5e1;
+      padding: 3.5px 5px;
+    }
+    .elec-table th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      font-size: 7.8px;
+    }
+
+    /* Compact Control Panel Table Styling */
+    .ctrl-table th,
+    .ctrl-table td {
+      padding: 2.5px 4px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    .ctrl-table tr {
+      height: 29px;
+    }
+
+    /* =========================================================================
+       STRICT SINGLE-PAGE A4 LANDSCAPE PRINT RULES
+       ========================================================================= */
+    @page {
+      size: A4 landscape;
+      margin: 7mm;
+    }
+
+    @media print {
+      html, body {
+        width: 283mm !important;
+        height: 196mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #preview-stage {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 283mm !important;
+        height: 196mm !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+      }
+
+      #sheet-scaler {
+        width: 283mm !important;
+        height: 196mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+      }
+
+      .a4-sheet {
+        width: 283mm !important;
+        height: 196mm !important;
+        max-height: 196mm !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border: 1px solid #334155 !important;
+        margin: 0 !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================================= -->
+  <!-- COMPACT, COLLAPSIBLE TOP CONTROL PANEL (HIDDEN ON PRINT)                  -->
+  <!-- ========================================================================= -->
+  <header class="no-print bg-white border-b border-slate-300 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1460px] mx-auto px-3 py-1.5 space-y-1.5">
+
+      <!-- TOP BAR / ROW 1: Compact Project, Bay, Feed, Busbar Check & Actions -->
+      <div class="flex flex-wrap items-end justify-between gap-1.5">
+        <!-- Brand Logo (Prominent, matching Report Header) -->
+        <div class="flex items-center gap-2 self-center pr-1.5">
+          <svg viewBox="0 0 360 112" class="h-[42px] w-auto shrink-0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HEBENER CRANES">
+            <g transform="skewX(-10) translate(16, 0)">
+              <text x="0" y="64" fill="#222320" font-family="'Barlow Semi Condensed', 'Arial Narrow', 'Inter', sans-serif" font-weight="800" font-size="78" letter-spacing="1.5" textLength="332" lengthAdjust="spacingAndGlyphs">HEBENER</text>
+              <rect x="0" y="76" width="172" height="27" rx="2.5" fill="#0B4EA2" />
+              <text x="180" y="103" fill="#222320" font-family="'Barlow Semi Condensed', 'Arial Narrow', 'Inter', sans-serif" font-weight="800" font-size="37" letter-spacing="1.2" textLength="152" lengthAdjust="spacingAndGlyphs">CRANES</text>
+            </g>
+          </svg>
+          <span class="hidden 2xl:inline-block text-[10px] font-bold text-[#0B4EA2] bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">400V 3-Ph 50Hz</span>
+        </div>
+
+        <!-- Compact Project & Bay Inputs (Collapsible wrapper keeps bar slim when hidden) -->
+        <div id="ctrl-row1-inputs" class="flex flex-wrap items-end gap-1.5 flex-1">
+          <div class="min-w-[130px] flex-1 max-w-[195px]">
+            <label for="inp-project" class="block text-[9px] font-bold uppercase tracking-wider text-slate-500 leading-none mb-0.5">Project / Client Ref.</label>
+            <input id="inp-project" type="text" class="w-full h-7 text-[11px] font-medium text-slate-900 bg-slate-50 border border-slate-300 rounded px-1.5 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]" />
+          </div>
+
+          <div class="min-w-[115px] flex-1 max-w-[155px]">
+            <label for="inp-bay" class="block text-[9px] font-bold uppercase tracking-wider text-slate-500 leading-none mb-0.5">Bay Ref.</label>
+            <input id="inp-bay" type="text" class="w-full h-7 text-[11px] font-medium text-slate-900 bg-slate-50 border border-slate-300 rounded px-1.5 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]" />
+          </div>
+
+          <div class="w-[106px]">
+            <label for="inp-date" class="block text-[9px] font-bold uppercase tracking-wider text-slate-500 leading-none mb-0.5">Date</label>
+            <input id="inp-date" type="date" class="w-full h-7 text-[11px] font-medium text-slate-800 bg-slate-50 border border-slate-300 rounded px-1 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]" />
+          </div>
+
+          <div class="w-[74px]">
+            <label for="inp-count" class="block text-[9px] font-bold uppercase tracking-wider text-slate-500 leading-none mb-0.5">Cranes</label>
+            <select id="inp-count" class="w-full h-7 text-[11px] font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded px-1 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+          </div>
+
+          <div class="w-[72px]">
+            <label for="inp-length" class="block text-[9px] font-bold uppercase tracking-wider text-slate-500 leading-none mb-0.5">Bay L (m)</label>
+            <input id="inp-length" type="number" min="10" max="300" step="1" class="w-full h-7 text-[11px] font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded px-1.5 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]" />
+          </div>
+
+          <div class="w-[144px]">
+            <label for="inp-feed" class="block text-[9px] font-bold uppercase tracking-wider text-slate-500 leading-none mb-0.5">Power Feed Point</label>
+            <select id="inp-feed" class="w-full h-7 text-[11px] font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded px-1 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]">
+              <option value="end">End Feed (L)</option>
+              <option value="center" selected>Center Feed (L/2)</option>
+              <option value="dual_l3">Dual Feed (L/3)</option>
+              <option value="end_center">1 End + Center Feed</option>
+            </select>
+          </div>
+
+          <div class="w-[104px]">
+            <label for="inp-dsl-check" class="block text-[9px] font-bold uppercase tracking-wider text-slate-500 leading-none mb-0.5">Busbar (DSL)</label>
+            <select id="inp-dsl-check" class="w-full h-7 text-[11px] font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded px-1 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]">
+              <option value="auto" selected>Auto (Rec.)</option>
+              <option value="60">60 A DSL</option>
+              <option value="80">80 A DSL</option>
+              <option value="100">100 A DSL</option>
+              <option value="140">140 A DSL</option>
+              <option value="200">200 A DSL</option>
+              <option value="250">250 A DSL</option>
+              <option value="315">315 A DSL</option>
+              <option value="400">400 A DSL</option>
+              <option value="500">500 A DSL</option>
+              <option value="630">630 A DSL</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live Busbar PASS/FAIL Pill + Action Buttons (Always visible) -->
+        <div class="flex items-center gap-1.5 shrink-0 self-end">
+          <!-- Live Busbar Check Pill -->
+          <div id="ctrl-dsl-pill" class="h-7 px-2 rounded border text-[10.5px] font-bold font-mono-tech flex items-center gap-1.5 bg-emerald-50 border-emerald-300 text-emerald-900" title="Live Busbar Thermal &amp; Voltage Drop Check (IEC 60364-5-52 / VDE 0100-726)">
+            <span id="ctrl-dsl-badge" class="px-1 py-0.2 rounded text-[9px] font-extrabold bg-emerald-600 text-white">PASS</span>
+            <span id="ctrl-dsl-metrics">80A &bull; &Delta;V 0.5%/1.8%</span>
+          </div>
+
+          <button id="btn-sync" type="button" class="h-7 px-2 text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded transition-colors flex items-center gap-1" title="Copy Crane 1 configuration to all cranes in bay">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
+            <span>Sync C1&rarr;All</span>
+          </button>
+
+          <button id="btn-print" type="button" class="h-7 px-2.5 text-[11px] font-bold text-white bg-[#0B4EA2] hover:bg-[#083b7c] rounded shadow-sm transition-colors flex items-center gap-1">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+            <span>Print / PDF</span>
+          </button>
+
+          <button id="btn-toggle-ctrl" type="button" class="h-7 px-2 text-[11px] font-semibold text-slate-600 bg-white hover:bg-slate-100 border border-slate-300 rounded transition-colors flex items-center gap-1" title="Collapse or expand control inputs">
+            <svg id="toggle-ctrl-icon" class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+            <span id="toggle-ctrl-label">Hide Controls</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ROW 2: Ultra-Compact Per-Crane Configuration Table (Collapsible) -->
+      <div id="ctrl-row2-wrap" class="bg-slate-50 border border-slate-200 rounded overflow-x-auto">
+        <table class="w-full ctrl-table text-[11px] min-w-[780px]">
+          <thead class="bg-slate-100 text-[9.5px] font-bold uppercase tracking-wider text-slate-600">
+            <tr>
+              <th class="text-center w-[38px]">ID</th>
+              <th class="text-left w-[124px]">Crane Type</th>
+              <th class="text-left w-[78px]">SWL (t)</th>
+              <th class="text-left w-[84px]">Hoist (kW)</th>
+              <th class="text-left w-[112px]">Hoist VFD</th>
+              <th class="text-left w-[86px]">CT (kW/mot)</th>
+              <th class="text-left w-[76px]">CT Qty</th>
+              <th class="text-left w-[86px]">LT (kW/mot)</th>
+              <th class="text-left w-[76px]">LT Qty</th>
+              <th class="text-right pr-2">Conn. kW / Start A</th>
+            </tr>
+          </thead>
+          <tbody id="crane-controls-tbody" class="bg-white divide-y divide-slate-200">
+            <!-- Dynamically populated for 1 to N cranes -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Non-blocking Inline Toast -->
+      <div id="ui-toast" class="hidden px-2.5 py-1 rounded bg-emerald-50 border border-emerald-300 text-emerald-900 text-[11px] font-semibold flex items-center justify-between">
+        <span id="ui-toast-msg"></span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- LIVE A4 LANDSCAPE PREVIEW STAGE                                           -->
+  <!-- ========================================================================= -->
+  <main id="preview-stage" class="flex-1 p-3 sm:p-4 flex flex-col items-center justify-start overflow-hidden">
+    <!-- Preview Status Strip (Hidden on Print) -->
+    <div class="no-print w-full max-w-[1070px] flex items-center justify-between mb-1.5 text-[11px] text-slate-600">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="font-semibold">A4 Landscape Consultant Electrical Submittal Datasheet (1 Page)</span>
+      </div>
+      <span id="zoom-indicator" class="font-mono-tech bg-white/90 px-2 py-0.5 rounded border border-slate-300 text-[10px]">Scale: 100%</span>
+    </div>
+
+    <!-- Responsive Viewport Scaler -->
+    <div id="sheet-scaler" class="relative overflow-hidden">
+
+      <!-- ===================================================================== -->
+      <!-- EXACT A4 LANDSCAPE PRINTABLE DATASHEET (1070px x 741px / 283x196mm)   -->
+      <!-- ===================================================================== -->
+      <article id="a4-datasheet" class="a4-sheet border border-slate-400">
+
+        <!-- 1. HEADER / TITLE BLOCK -->
+        <div class="border-b-2 border-[#0B4EA2] bg-slate-50 px-3 py-1.5 flex items-center justify-between gap-2.5 shrink-0">
+          <!-- Left: Official HEBENER CRANES SVG Logo + Entity Name -->
+          <div class="w-[172px] shrink-0 flex flex-col justify-center">
+            <svg viewBox="0 0 360 112" class="h-[38px] w-auto self-start" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HEBENER CRANES">
+              <g transform="skewX(-10) translate(16, 0)">
+                <text x="0" y="64" fill="#222320" font-family="'Barlow Semi Condensed', 'Arial Narrow', 'Inter', sans-serif" font-weight="800" font-size="78" letter-spacing="1.5" textLength="332" lengthAdjust="spacingAndGlyphs">HEBENER</text>
+                <rect x="0" y="76" width="172" height="27" rx="2.5" fill="#0B4EA2" />
+                <text x="180" y="103" fill="#222320" font-family="'Barlow Semi Condensed', 'Arial Narrow', 'Inter', sans-serif" font-weight="800" font-size="37" letter-spacing="1.2" textLength="152" lengthAdjust="spacingAndGlyphs">CRANES</text>
+              </g>
+            </svg>
+            <div class="text-[8px] font-bold text-slate-600 tracking-wide uppercase mt-0.5">Hebener Lifting Equipment LLC</div>
+          </div>
+
+          <!-- Center: Document Title & Single-Line Applied Standards -->
+          <div class="flex-1 text-center border-x border-slate-300 px-2.5 min-w-0">
+            <div class="text-[13px] font-extrabold tracking-tight text-slate-900 uppercase leading-tight whitespace-nowrap">
+              EOT Crane Bay &mdash; Electrical Load &amp; Starting Current Datasheet
+            </div>
+            <div class="text-[8.8px] font-bold text-[#0B4EA2] mt-0.5 tracking-tight whitespace-nowrap">
+              Power Supply: 400V / 3-Ph / 50Hz &nbsp;|&nbsp; IEC 60204-32, DIN VDE 0100-726 &amp; IEC 60364-5-52
+            </div>
+          </div>
+
+          <!-- Right: Project & Bay Metadata -->
+          <div class="w-[262px] shrink-0 text-[8.4px] leading-tight">
+            <table class="w-full border-collapse">
+              <tr>
+                <td class="font-bold text-slate-500 pr-1.5 py-0.5 whitespace-nowrap">PROJECT REF:</td>
+                <td id="ds-project" class="font-bold text-slate-900 truncate max-w-[180px]">—</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-500 pr-1.5 py-0.5 whitespace-nowrap">BAY REF:</td>
+                <td id="ds-bay" class="font-semibold text-slate-800 truncate max-w-[180px]">—</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-500 pr-1.5 py-0.5 whitespace-nowrap">BAY / DATE:</td>
+                <td class="font-semibold text-slate-800 whitespace-nowrap">
+                  <span id="ds-bay-meta" class="font-bold text-[#0B4EA2]">60 m &bull; 2 Cranes</span>
+                  <span class="text-slate-400 mx-1">|</span>
+                  <span id="ds-date" class="font-mono-tech">29/11/2026</span>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. BAY PLAN VIEW (LARGER LIVE DYNAMIC CAD SVG) -->
+        <div class="mx-3.5 mt-2 border border-slate-300 rounded bg-white overflow-hidden shrink-0">
+          <div class="bg-slate-800 text-white px-2.5 py-1 flex items-center justify-between text-[8.6px] font-bold uppercase tracking-wider">
+            <span>Crane Bay Schematic Plan View &mdash; Runway &amp; Shrouded Copper DSL Power Feed Arrangement (NTS)</span>
+            <span id="ds-plan-badge" class="font-mono-tech text-amber-300">2 CRANES &bull; 60 m BAY &bull; CENTER FEED (L/2)</span>
+          </div>
+          <div class="bg-[#fcfdff] px-1 py-0.5">
+            <svg id="bay-plan-svg" viewBox="0 0 1040 198" class="w-full h-[190px] block" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+
+        <!-- 3. SUMMARY KPI STRIP (4 LARGER HIGHLIGHTED CARDS) -->
+        <div class="mx-3.5 mt-2 grid grid-cols-4 gap-2.5 shrink-0">
+          <!-- KPI 1: Total Connected Load -->
+          <div class="border border-slate-300 rounded bg-slate-50 px-3 py-2.5 flex flex-col justify-between">
+            <div class="text-[8.2px] font-bold uppercase tracking-wider text-slate-500">1. Total Connected Load</div>
+            <div class="flex items-baseline justify-between mt-1">
+              <span id="kpi-conn-kw" class="text-[18px] font-extrabold text-slate-900 font-mono-tech leading-none">0.00 kW</span>
+              <span id="kpi-conn-a" class="text-[11px] font-bold text-slate-600 font-mono-tech">0.0 A</span>
+            </div>
+            <div class="text-[8.2px] text-slate-500 mt-1">Exact sum of all crane motors (Ref. FLC)</div>
+          </div>
+
+          <!-- KPI 2: Diversified Running Demand -->
+          <div class="border border-blue-300 rounded bg-blue-50/60 px-3 py-2.5 flex flex-col justify-between">
+            <div class="text-[8.2px] font-bold uppercase tracking-wider text-[#0B4EA2]">2. Diversified Running Demand</div>
+            <div class="flex items-baseline justify-between mt-1">
+              <span id="kpi-dem-kw" class="text-[18px] font-extrabold text-[#0B4EA2] font-mono-tech leading-none">0.00 kW</span>
+              <span id="kpi-dem-a" class="text-[11px] font-extrabold text-[#0B4EA2] font-mono-tech">0.0 A</span>
+            </div>
+            <div id="kpi-dem-sub" class="text-[8.2px] text-slate-600 mt-1">2-motion (Hoist+LT) bay diversity</div>
+          </div>
+
+          <!-- KPI 3: Recommended Bay Peak Starting Current -->
+          <div class="border border-amber-400 rounded bg-amber-50/80 px-3 py-2.5 flex flex-col justify-between">
+            <div class="text-[8.2px] font-bold uppercase tracking-wider text-amber-900">3. Rec. Bay Starting Current</div>
+            <div class="flex items-baseline justify-between mt-1">
+              <span id="kpi-start-a" class="text-[18px] font-extrabold text-amber-950 font-mono-tech leading-none">0.0 A</span>
+              <span id="kpi-start-crane" class="text-[9.5px] font-bold text-amber-800 bg-amber-200/80 px-1.5 py-0.5 rounded">Gov: C1</span>
+            </div>
+            <div class="text-[8.2px] text-amber-900/80 mt-1">Non-simult. governing hoist start + bay run</div>
+          </div>
+
+          <!-- KPI 4: Feeder Breaker & Busbar (DSL) Verification -->
+          <div id="kpi-card-dsl" class="border border-emerald-300 rounded bg-emerald-50/60 px-3 py-2.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span id="kpi-dsl-title" class="text-[8.2px] font-bold uppercase tracking-wider text-emerald-900">4. Feeder &amp; Busbar (DSL)</span>
+              <span id="kpi-dsl-badge" class="px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase bg-emerald-600 text-white">PASS</span>
+            </div>
+            <div class="flex items-baseline justify-between mt-1">
+              <span id="kpi-breaker" class="text-[15.5px] font-extrabold text-emerald-950 font-mono-tech leading-none">63 A MCCB</span>
+              <span id="kpi-dsl" class="text-[12px] font-extrabold text-emerald-800 font-mono-tech">80 A DSL</span>
+            </div>
+            <div id="kpi-feed-note" class="text-[8.2px] font-semibold text-emerald-900/90 mt-1 font-mono-tech">&Delta;V Run 0.5% / Start 1.8% &bull; L/2</div>
+          </div>
+        </div>
+
+        <!-- 4. TWO-COLUMN BOTTOM SECTION (Left 63%: Schedule Table | Right 37%: Standards & Assumptions) -->
+        <div class="flex-1 grid grid-cols-[minmax(0,63%)_minmax(0,37%)] gap-2.5 mx-3.5 mt-2 min-h-0">
+
+          <!-- LEFT: CRANE-BY-CRANE ELECTRICAL SCHEDULE TABLE (63%) -->
+          <div class="flex flex-col min-h-0">
+            <div class="bg-[#0B4EA2] text-white px-2.5 py-1 text-[8.6px] font-bold uppercase tracking-wider rounded-t flex items-center justify-between shrink-0">
+              <span>Crane-by-Crane Electrical Load Schedule (400V / 3-Phase / 50Hz)</span>
+              <span class="font-normal text-blue-100 text-[8px]">mot = motor(s) &bull; Currents in Amps (A)</span>
+            </div>
+            <div class="flex-1 overflow-hidden">
+              <table class="elec-table">
+                <thead>
+                  <tr>
+                    <th class="text-center w-[32px]">ID</th>
+                    <th class="text-left w-[94px]">Type &amp; SWL</th>
+                    <th class="text-left w-[104px]">Hoist (kW/Ctrl)</th>
+                    <th class="text-center w-[86px]">CT (mot&times;kW)</th>
+                    <th class="text-center w-[86px]">LT (mot&times;kW)</th>
+                    <th class="text-right w-[56px]">Conn. kW</th>
+                    <th class="text-right w-[50px]">FLC (A)</th>
+                    <th class="text-right w-[74px] !bg-amber-100 !text-amber-950">1-Cr Start (A)</th>
+                  </tr>
+                </thead>
+                <tbody id="ds-schedule-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+                <tfoot id="ds-schedule-tfoot">
+                  <!-- Populated dynamically -->
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- RIGHT: DESIGN BASIS, STANDARDS & CLIENT ASSUMPTIONS BOX (37%) -->
+          <div class="flex flex-col border border-slate-300 rounded overflow-hidden bg-slate-50/70 min-h-0">
+            <div class="bg-slate-800 text-white px-2.5 py-1 text-[8.6px] font-bold uppercase tracking-wider shrink-0">
+              Design Basis, Standards &amp; Client Assumptions
+            </div>
+            <div class="p-2 text-[7.95px] leading-[1.34] text-slate-700 space-y-1.5 flex-1 overflow-hidden">
+              <div>
+                <strong class="text-slate-900">1. Applied Standards:</strong>
+                400V &plusmn;5%, 3-Ph, 50Hz + PE sized per <strong>IEC 60204-32</strong> (hoisting machine electrical equipment), <strong>DIN VDE 0100-726</strong> (crane runway feeders &amp; switchgear), and <strong>IEC 60364-5-52</strong> (conductor ampacity &amp; voltage drop: &Delta;V &le; 2.5% running, &le; 5.0% starting).
+              </div>
+              <div>
+                <strong class="text-slate-900">2. Governing Crane Assumption (Peak Starting):</strong>
+                <span id="assump-governing">The crane with the highest individual starting current (highlighted as the <strong>Governing Crane</strong>) dictates the bay peak starting calculation. It is assumed hoists across cranes in the same bay do <em>not</em> start simultaneously; peak bay start = Governing Hoist Start + its LT + running demand of remaining cranes.</span>
+              </div>
+              <div>
+                <strong class="text-slate-900">3. Diversified Load Assumption (Running Demand):</strong>
+                <span id="assump-diversity">Because cranes sharing a runway rarely operate all motions simultaneously at 100% rated load, running demand applies multi-crane diversity to 2-motion (Hoist + LT) duty: <strong>Governing Crane #1 at 100%</strong>, <strong>Crane #2 at 80%</strong>, and <strong>Cranes #3+ at 50%</strong>.</span>
+              </div>
+              <div>
+                <strong class="text-slate-900">4. Motor Basis &amp; Busbar (DSL) Verification:</strong>
+                VFD (Hoist VFD, CT, LT): cos&phi;=0.90, &eta;=0.90, I<sub>start</sub>=1.5&times;FLC; 2-Speed DOL Hoist: cos&phi;=0.82, &eta;=0.85, I<sub>start</sub>=5.0&times;FLC.
+                <div id="assump-feed-detail" class="mt-0.5 px-1.5 py-0.5 rounded bg-white border border-slate-200 font-medium text-slate-800">
+                  <!-- Populated dynamically with feed arrangement, DSL check, ΔV% and PASS/FAIL -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 5. PRELIMINARY DISCLAIMER RIDER BOX -->
+        <div class="mx-3.5 mt-1.5 mb-1.5 px-3 py-1 bg-amber-50 border border-amber-400 rounded text-[7.8px] leading-[1.28] text-slate-800 shrink-0">
+          <strong class="text-amber-950 uppercase tracking-wide">PRELIMINARY DATA FOR ESTIMATION ONLY:</strong>
+          This electrical load and starting current schedule is provided for preliminary design review and consultant estimation purposes only. Actual motor ratings, diversity factors, cable/DSL sizing, and switchgear protection settings must be confirmed with a <strong>Hebener Lifting Equipment LLC</strong> representative prior to final electrical design or procurement.
+        </div>
+
+        <!-- 6. BOTTOM LEGAL & CREDIT BAR -->
+        <div class="bg-slate-900 text-slate-200 px-4 py-1.5 flex items-center justify-between text-[8.6px] shrink-0">
+          <div class="font-semibold text-white">&copy; Hebener Lifting Equipment LLC &mdash; All Rights Reserved</div>
+          <div class="font-semibold text-amber-300">Prepared by: Hari Krishnan</div>
+          <div class="font-semibold text-blue-200 font-mono-tech">Date: <span id="footer-date">29/11/2026</span> &nbsp;|&nbsp; www.hebener.ae</div>
+        </div>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- APPLICATION LOGIC: ELECTRICAL ENGINE + DSL VOLTAGE DROP + BAY PLAN SVG    -->
+  <!-- ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // CONSTANTS & STANDARDS DATA (400V / 3-Phase / 50Hz)
+      // =======================================================================
+      const VOLTAGE = 400;
+      const SQRT3 = Math.sqrt(3);
+
+      // Motor Electrical Basis
+      const VFD_PF = 0.90;
+      const VFD_EFF = 0.90;
+      const VFD_K_START = 1.5;
+
+      const DOL_PF = 0.82;
+      const DOL_EFF = 0.85;
+      const DOL_K_START = 5.0;
+
+      // Standard SWL Capacities (tonnes)
+      const SWL_OPTIONS = [1, 2, 3.2, 4, 5, 6.3, 8, 10, 12.5, 15, 16, 20, 25, 32, 40, 50, 63];
+
+      // Standard Feeder Breaker Ratings (A)
+      const STD_BREAKERS = [32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800];
+
+      // Standard Shrouded Copper DSL Ratings & 50Hz Impedances (Ohm/km)
+      const DSL_CATALOG = [
+        { amp: 60,  R: 1.15,  X: 0.14  },
+        { amp: 80,  R: 0.78,  X: 0.13  },
+        { amp: 100, R: 0.56,  X: 0.12  },
+        { amp: 140, R: 0.39,  X: 0.11  },
+        { amp: 200, R: 0.27,  X: 0.10  },
+        { amp: 250, R: 0.20,  X: 0.095 },
+        { amp: 315, R: 0.16,  X: 0.09  },
+        { amp: 400, R: 0.13,  X: 0.085 },
+        { amp: 500, R: 0.105, X: 0.08  },
+        { amp: 630, R: 0.082, X: 0.075 }
+      ];
+
+      // Power Feed Arrangements & Effective Conductor Lengths (L_eff = factor * Bay Length)
+      const FEED_MODES = {
+        end: {
+          key: 'end',
+          label: 'End Feed (L)',
+          shortLabel: 'End (L)',
+          lEffFactor: 1.00,
+          note: '1 feed at x=0 (L_eff = 1.00L)'
+        },
+        center: {
+          key: 'center',
+          label: 'Center Feed (L/2)',
+          shortLabel: 'Center (L/2)',
+          lEffFactor: 0.50,
+          note: '1 feed at L/2 (L_eff = 0.50L)'
+        },
+        dual_l3: {
+          key: 'dual_l3',
+          label: 'Dual Feed (L/3)',
+          shortLabel: 'Dual (L/3)',
+          lEffFactor: 1 / 3,
+          note: '2 feeds at L/3 & 2L/3 (L_eff = 0.33L)'
+        },
+        end_center: {
+          key: 'end_center',
+          label: '1 End + Center Feed',
+          shortLabel: 'End+Center',
+          lEffFactor: 0.375,
+          note: '2 feeds at x=0 & L/2 (L_eff ≈ 0.375L)'
+        }
+      };
+
+      // Helper: Today's date in YYYY-MM-DD (for <input type="date">)
+      function getTodayISO() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+
+      // Helper: Format YYYY-MM-DD strictly as dd/mm/yyyy for A4 report display
+      function formatDateDDMMYYYY(isoStr) {
+        if (!isoStr || typeof isoStr !== 'string') return '';
+        const parts = isoStr.split('-');
+        if (parts.length !== 3) return isoStr;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+
+      // Default 6-crane template array
+      function createInitialCranes() {
+        return [
+          { id: 'C1', type: 'Double Girder', swl: 10, hoistKw: 11.0, hoistVfd: true,  ctKw: 0.75, ctQty: 1, ltKw: 1.5,  ltQty: 2 },
+          { id: 'C2', type: 'Single Girder', swl: 5,  hoistKw: 5.5,  hoistVfd: false, ctKw: 0.37, ctQty: 1, ltKw: 0.75, ltQty: 2 },
+          { id: 'C3', type: 'Single Girder', swl: 5,  hoistKw: 5.5,  hoistVfd: true,  ctKw: 0.37, ctQty: 1, ltKw: 0.75, ltQty: 2 },
+          { id: 'C4', type: 'Double Girder', swl: 16, hoistKw: 15.0, hoistVfd: true,  ctKw: 1.1,  ctQty: 1, ltKw: 1.5,  ltQty: 2 },
+          { id: 'C5', type: 'Single Girder', swl: 10, hoistKw: 11.0, hoistVfd: false, ctKw: 0.75, ctQty: 1, ltKw: 1.1,  ltQty: 2 },
+          { id: 'C6', type: 'Double Girder', swl: 20, hoistKw: 18.5, hoistVfd: true,  ctKw: 1.1,  ctQty: 2, ltKw: 2.2,  ltQty: 2 }
+        ];
+      }
+
+      // Application State
+      const state = {
+        project: 'Industrial Plant — Consultant Electrical Submittal',
+        bayRef: 'Bay A – Main Fabrication',
+        date: getTodayISO(),
+        craneCount: 2,
+        bayLength: 60,
+        feedPoint: 'center',
+        dslCheck: 'auto', // 'auto' or numeric string ('60', '80', ..., '630')
+        controlsCollapsed: false,
+        cranes: createInitialCranes()
+      };
+
+      // DOM Element Cache
+      const el = {
+        inpProject: document.getElementById('inp-project'),
+        inpBay: document.getElementById('inp-bay'),
+        inpDate: document.getElementById('inp-date'),
+        inpCount: document.getElementById('inp-count'),
+        inpLength: document.getElementById('inp-length'),
+        inpFeed: document.getElementById('inp-feed'),
+        inpDslCheck: document.getElementById('inp-dsl-check'),
+        ctrlDslPill: document.getElementById('ctrl-dsl-pill'),
+        ctrlDslBadge: document.getElementById('ctrl-dsl-badge'),
+        ctrlDslMetrics: document.getElementById('ctrl-dsl-metrics'),
+        ctrlRow1Inputs: document.getElementById('ctrl-row1-inputs'),
+        ctrlRow2Wrap: document.getElementById('ctrl-row2-wrap'),
+        btnSync: document.getElementById('btn-sync'),
+        btnPrint: document.getElementById('btn-print'),
+        btnToggleCtrl: document.getElementById('btn-toggle-ctrl'),
+        toggleCtrlIcon: document.getElementById('toggle-ctrl-icon'),
+        toggleCtrlLabel: document.getElementById('toggle-ctrl-label'),
+        craneControlsTbody: document.getElementById('crane-controls-tbody'),
+        uiToast: document.getElementById('ui-toast'),
+        uiToastMsg: document.getElementById('ui-toast-msg'),
+        // Datasheet Header
+        dsProject: document.getElementById('ds-project'),
+        dsBay: document.getElementById('ds-bay'),
+        dsBayMeta: document.getElementById('ds-bay-meta'),
+        dsDate: document.getElementById('ds-date'),
+        dsPlanBadge: document.getElementById('ds-plan-badge'),
+        footerDate: document.getElementById('footer-date'),
+        // Plan SVG
+        bayPlanSvg: document.getElementById('bay-plan-svg'),
+        // KPIs
+        kpiConnKw: document.getElementById('kpi-conn-kw'),
+        kpiConnA: document.getElementById('kpi-conn-a'),
+        kpiDemKw: document.getElementById('kpi-dem-kw'),
+        kpiDemA: document.getElementById('kpi-dem-a'),
+        kpiDemSub: document.getElementById('kpi-dem-sub'),
+        kpiStartA: document.getElementById('kpi-start-a'),
+        kpiStartCrane: document.getElementById('kpi-start-crane'),
+        kpiCardDsl: document.getElementById('kpi-card-dsl'),
+        kpiDslTitle: document.getElementById('kpi-dsl-title'),
+        kpiDslBadge: document.getElementById('kpi-dsl-badge'),
+        kpiBreaker: document.getElementById('kpi-breaker'),
+        kpiDsl: document.getElementById('kpi-dsl'),
+        kpiFeedNote: document.getElementById('kpi-feed-note'),
+        // Schedule & Assumptions
+        dsScheduleTbody: document.getElementById('ds-schedule-tbody'),
+        dsScheduleTfoot: document.getElementById('ds-schedule-tfoot'),
+        assumpGoverning: document.getElementById('assump-governing'),
+        assumpDiversity: document.getElementById('assump-diversity'),
+        assumpFeedDetail: document.getElementById('assump-feed-detail'),
+        // Scaler
+        previewStage: document.getElementById('preview-stage'),
+        sheetScaler: document.getElementById('sheet-scaler'),
+        a4Datasheet: document.getElementById('a4-datasheet'),
+        zoomIndicator: document.getElementById('zoom-indicator')
+      };
+
+      // Non-blocking inline toast notification
+      let toastTimer = null;
+      function showToast(message) {
+        el.uiToastMsg.textContent = message;
+        el.uiToast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.uiToast.classList.add('hidden');
+        }, 2600);
+      }
+
+      // =======================================================================
+      // 1. ELECTRICAL & BUSBAR VOLTAGE DROP ENGINE (400V / 3-PH / 50Hz)
+      // =======================================================================
+      function calcMotorFLC(kw, isVFD) {
+        const p = Math.max(0, Number(kw) || 0);
+        const pf = isVFD ? VFD_PF : DOL_PF;
+        const eff = isVFD ? VFD_EFF : DOL_EFF;
+        return (p * 1000) / (SQRT3 * VOLTAGE * eff * pf);
+      }
+
+      function nextStandardSize(value, sizes) {
+        for (let i = 0; i < sizes.length; i++) {
+          if (sizes[i] >= value) return sizes[i];
+        }
+        return sizes[sizes.length - 1];
+      }
+
+      /**
+       * Evaluates a specific copper shrouded DSL rating against thermal ampacity
+       * and IEC 60364-5-52 / DIN VDE 0100-726 voltage drop limits (<=2.5% run, <=5.0% start).
+       */
+      function evaluateDsl(dslEntry, demandI, bayStartI, lEffMeters) {
+        const lKm = lEffMeters / 1000;
+        const dvRunV = SQRT3 * demandI * lKm * (dslEntry.R * 0.88 + dslEntry.X * 0.475);
+        const dvStartV = SQRT3 * bayStartI * lKm * (dslEntry.R * 0.82 + dslEntry.X * 0.572);
+
+        const dvRunPct = (dvRunV / VOLTAGE) * 100;
+        const dvStartPct = (dvStartV / VOLTAGE) * 100;
+
+        const thermalPass = dslEntry.amp >= 1.25 * demandI;
+        const dvRunPass = dvRunPct <= 2.5;
+        const dvStartPass = dvStartPct <= 5.0;
+        const isPass = thermalPass && dvRunPass && dvStartPass;
+
+        const failReasons = [];
+        if (!thermalPass) failReasons.push('Thermal < 1.25×Idem');
+        if (!dvRunPass) failReasons.push('ΔV_run > 2.5%');
+        if (!dvStartPass) failReasons.push('ΔV_start > 5.0%');
+
+        return {
+          amp: dslEntry.amp,
+          R: dslEntry.R,
+          X: dslEntry.X,
+          dvRunPct,
+          dvStartPct,
+          thermalPass,
+          dvRunPass,
+          dvStartPass,
+          isPass,
+          failReasonText: failReasons.join(', ')
+        };
+      }
+
+      function calculateBayElectrical() {
+        const activeCranes = state.cranes.slice(0, state.craneCount);
+
+        // Per-crane electrical calculations
+        const craneResults = activeCranes.map((c, idx) => {
+          const hoistKw = Math.max(0, Number(c.hoistKw) || 0);
+          const ctKw = Math.max(0, Number(c.ctKw) || 0);
+          const ctQty = Number(c.ctQty) === 2 ? 2 : 1;
+          const ltKw = Math.max(0, Number(c.ltKw) || 0);
+          const ltQty = Number(c.ltQty) === 4 ? 4 : 2;
+          const isHoistVFD = Boolean(c.hoistVfd);
+
+          const ctTotalKw = ctKw * ctQty;
+          const ltTotalKw = ltKw * ltQty;
+          const connectedKw = hoistKw + ctTotalKw + ltTotalKw;
+
+          const iHoist = calcMotorFLC(hoistKw, isHoistVFD);
+          const iCtTotal = calcMotorFLC(ctTotalKw, true); // CT assumed VFD
+          const iLtTotal = calcMotorFLC(ltTotalKw, true); // LT assumed VFD
+          const connectedI = iHoist + iCtTotal + iLtTotal;
+
+          const kStart = isHoistVFD ? VFD_K_START : DOL_K_START;
+          const iStartHoist = kStart * iHoist;
+          const singleCraneStartI = iStartHoist + iLtTotal;
+
+          // 2-motion operating load (Hoist + LT)
+          const opKw = hoistKw + ltTotalKw;
+          const opI = iHoist + iLtTotal;
+
+          return {
+            index: idx,
+            id: `C${idx + 1}`,
+            type: c.type,
+            swl: Number(c.swl) || 5,
+            hoistKw,
+            isHoistVFD,
+            ctKw,
+            ctQty,
+            ctTotalKw,
+            ltKw,
+            ltQty,
+            ltTotalKw,
+            connectedKw,
+            iHoist,
+            iCtTotal,
+            iLtTotal,
+            connectedI,
+            kStart,
+            iStartHoist,
+            singleCraneStartI,
+            opKw,
+            opI
+          };
+        });
+
+        // Total Connected Loads
+        const totalConnectedKw = craneResults.reduce((acc, r) => acc + r.connectedKw, 0);
+        const totalConnectedI = craneResults.reduce((acc, r) => acc + r.connectedI, 0);
+
+        // Sort descending by single-crane starting current (Governing Crane = highest start A)
+        const sortedByStart = [...craneResults].sort((a, b) => {
+          if (Math.abs(b.singleCraneStartI - a.singleCraneStartI) > 0.01) {
+            return b.singleCraneStartI - a.singleCraneStartI;
+          }
+          return b.iStartHoist - a.iStartHoist;
+        });
+
+        // Diversified Running Demand (Gov #1: 100%, Crane #2: 80%, Cranes #3+: 50% of Hoist+LT)
+        let demandKw = 0;
+        let demandI = 0;
+        sortedByStart.forEach((cr, i) => {
+          const factor = i === 0 ? 1.0 : (i === 1 ? 0.8 : 0.5);
+          demandKw += cr.opKw * factor;
+          demandI += cr.opI * factor;
+        });
+
+        // Recommended Bay Peak Starting Current (Non-simultaneous hoist starting)
+        let bayStartI = 0;
+        const n = sortedByStart.length;
+        if (n === 1) {
+          bayStartI = sortedByStart[0].iStartHoist + sortedByStart[0].iLtTotal;
+        } else if (n === 2) {
+          bayStartI = sortedByStart[0].iStartHoist + sortedByStart[0].iLtTotal +
+                      sortedByStart[1].iHoist + sortedByStart[1].iLtTotal;
+        } else {
+          let restRunI = 0;
+          for (let i = 2; i < n; i++) {
+            restRunI += sortedByStart[i].iHoist + sortedByStart[i].iLtTotal;
+          }
+          bayStartI = sortedByStart[0].iStartHoist + sortedByStart[0].iLtTotal +
+                      sortedByStart[1].iHoist + sortedByStart[1].iLtTotal +
+                      0.5 * restRunI;
+        }
+
+        // Recommended Feeder Breaker (D-curve / adjustable MCCB)
+        const minBreakerThermal = 1.25 * demandI;
+        const minBreakerMag = bayStartI / 7.5;
+        const recBreaker = nextStandardSize(Math.max(minBreakerThermal, minBreakerMag), STD_BREAKERS);
+
+        // Feed Mode & Effective Length
+        const bayLen = Math.max(10, Math.min(300, Number(state.bayLength) || 60));
+        const feedInfo = FEED_MODES[state.feedPoint] || FEED_MODES.center;
+        const lEff = bayLen * feedInfo.lEffFactor;
+
+        // Evaluate Busbar (DSL) in Auto or Manual Check Mode
+        let dslEval = null;
+        let feedAdvice = '';
+        const isAutoDsl = state.dslCheck === 'auto';
+
+        if (isAutoDsl) {
+          for (let i = 0; i < DSL_CATALOG.length; i++) {
+            const candidate = evaluateDsl(DSL_CATALOG[i], demandI, bayStartI, lEff);
+            if (candidate.isPass) {
+              dslEval = candidate;
+              break;
+            }
+          }
+          // Fallback to largest catalog rating if even 630A fails
+          if (!dslEval) {
+            dslEval = evaluateDsl(DSL_CATALOG[DSL_CATALOG.length - 1], demandI, bayStartI, lEff);
+          }
+        } else {
+          const targetAmp = parseInt(state.dslCheck, 10);
+          const found = DSL_CATALOG.find((d) => d.amp === targetAmp) || DSL_CATALOG[0];
+          dslEval = evaluateDsl(found, demandI, bayStartI, lEff);
+        }
+
+        // Actionable feed-change / upsize advice if the evaluated DSL fails
+        if (!dslEval.isPass) {
+          const currentEntry = DSL_CATALOG.find((d) => d.amp === dslEval.amp) || DSL_CATALOG[0];
+          if (!dslEval.thermalPass) {
+            const nextThermal = DSL_CATALOG.find((d) => d.amp >= 1.25 * demandI);
+            feedAdvice = nextThermal
+              ? `Upsize busbar to ≥${nextThermal.amp}A DSL (thermal limit).`
+              : `Exceeds 630A DSL; split runway into independent sections.`;
+          } else {
+            const altOrder = ['center', 'end_center', 'dual_l3'];
+            let passingAlt = null;
+            for (let i = 0; i < altOrder.length; i++) {
+              const mode = FEED_MODES[altOrder[i]];
+              if (mode.lEffFactor < feedInfo.lEffFactor) {
+                const test = evaluateDsl(currentEntry, demandI, bayStartI, bayLen * mode.lEffFactor);
+                if (test.isPass) {
+                  passingAlt = mode.label;
+                  break;
+                }
+              }
+            }
+            if (passingAlt) {
+              feedAdvice = `Switch to ${passingAlt} to PASS with ${dslEval.amp}A DSL.`;
+            } else {
+              const nextPass = DSL_CATALOG.find((d) => d.amp > dslEval.amp && evaluateDsl(d, demandI, bayStartI, lEff).isPass);
+              feedAdvice = nextPass
+                ? `Use Dual Feed (L/3) or upsize to ${nextPass.amp}A DSL.`
+                : `Use Dual Feed (L/3) and upsize busbar rating.`;
+            }
+          }
+        }
+
+        return {
+          craneResults,
+          governingCrane: sortedByStart[0],
+          totalConnectedKw,
+          totalConnectedI,
+          demandKw,
+          demandI,
+          bayStartI,
+          recBreaker,
+          bayLen,
+          feedInfo,
+          lEff,
+          isAutoDsl,
+          dslEval,
+          feedAdvice
+        };
+      }
+
+      // =======================================================================
+      // 2. LIVE CAD-STYLE BAY PLAN VIEW SVG RENDERER (4 FEED MODES + 1-6 CRANES)
+      // =======================================================================
+      function renderBayPlanSvg(calc) {
+        const cranes = calc.craneResults;
+        const n = cranes.length;
+        const bayLen = calc.bayLen;
+        const feedKey = calc.feedInfo.key;
+
+        // Larger scaled layout coordinates inside viewBox="0 0 1040 198"
+        const bayLeftX = 52;
+        const bayRightX = 988;
+        const bayWidthPx = bayRightX - bayLeftX; // 936 px
+        const dslY = 30;
+        const railTopY = 47;
+        const railBotY = 158;
+
+        const craneYellow = '#F5C518';
+        const hebenerBlue = '#0B4EA2';
+        const steelDark = '#1E293B';
+
+        // Evenly distribute N cranes along the bay
+        const slotWidth = bayWidthPx / n;
+        const cranesSvg = cranes.map((c, idx) => {
+          const cx = bayLeftX + slotWidth * (idx + 0.5);
+          const isDG = c.type === 'Double Girder';
+          const isGov = c.id === calc.governingCrane.id;
+
+          const ecHalfW = isDG ? 30 : 21;
+          const girderSpanH = railBotY - railTopY - 12;
+          const hoistY = railTopY + 30 + ((idx % 2) * 38);
+
+          let bridgeSvg = '';
+          if (isDG) {
+            bridgeSvg = `
+              <rect x="${cx - 18}" y="${railTopY + 6}" width="12" height="${girderSpanH}" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.1"/>
+              <rect x="${cx + 6}"  y="${railTopY + 6}" width="12" height="${girderSpanH}" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.1"/>
+              <rect x="${cx - 21}" y="${hoistY - 10}" width="42" height="20" rx="2.5" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="1.1"/>
+              <circle cx="${cx}" cy="${hoistY}" r="3.6" fill="#E0F2FE" stroke="${steelDark}" stroke-width="0.8"/>
+            `;
+          } else {
+            bridgeSvg = `
+              <rect x="${cx - 6.5}" y="${railTopY + 6}" width="13" height="${girderSpanH}" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.1"/>
+              <rect x="${cx - 14.5}" y="${hoistY - 9}" width="29" height="18" rx="2.5" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="1.1"/>
+              <circle cx="${cx}" cy="${hoistY}" r="3.2" fill="#E0F2FE" stroke="${steelDark}" stroke-width="0.8"/>
+            `;
+          }
+
+          const labelW = n >= 5 ? 92 : 112;
+          const labelX = cx - labelW / 2;
+          const tagY = railTopY + 42;
+          const typeCode = isDG ? 'DG' : 'SG';
+          const ctrlCode = c.isHoistVFD ? 'VFD' : 'DOL';
+          const ctrlBg = c.isHoistVFD ? '#DBEAFE' : '#FEF3C7';
+          const ctrlFg = c.isHoistVFD ? '#0B4EA2' : '#92400E';
+
+          return `
+            <g id="plan-crane-${c.id}">
+              <!-- Top & Bottom End Carriages -->
+              <rect x="${cx - ecHalfW}" y="${railTopY - 5.5}" width="${ecHalfW * 2}" height="11" rx="1.8" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.1"/>
+              <rect x="${cx - ecHalfW}" y="${railBotY - 5.5}" width="${ecHalfW * 2}" height="11" rx="1.8" fill="${craneYellow}" stroke="${steelDark}" stroke-width="1.1"/>
+
+              <!-- 4 Royal Blue Wheel Blocks -->
+              <rect x="${cx - ecHalfW + 3.5}" y="${railTopY - 7.5}" width="10" height="15" rx="1.8" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="0.9"/>
+              <rect x="${cx + ecHalfW - 13.5}" y="${railTopY - 7.5}" width="10" height="15" rx="1.8" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="0.9"/>
+              <rect x="${cx - ecHalfW + 3.5}" y="${railBotY - 7.5}" width="10" height="15" rx="1.8" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="0.9"/>
+              <rect x="${cx + ecHalfW - 13.5}" y="${railBotY - 7.5}" width="10" height="15" rx="1.8" fill="${hebenerBlue}" stroke="${steelDark}" stroke-width="0.9"/>
+
+              ${bridgeSvg}
+
+              <!-- Crisp Crane Info Tag -->
+              <rect x="${labelX}" y="${tagY}" width="${labelW}" height="28" rx="3.5" fill="#ffffff" fill-opacity="0.97" stroke="${isGov ? '#D97706' : '#64748B'}" stroke-width="${isGov ? '1.6' : '1'}"/>
+              <text x="${cx}" y="${tagY + 12}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0F172A">${c.id}${isGov ? '*' : ''} &bull; ${c.swl}t ${typeCode}</text>
+              <rect x="${cx - 38}" y="${tagY + 15.5}" width="76" height="10" rx="1.8" fill="${ctrlBg}"/>
+              <text x="${cx}" y="${tagY + 23}" text-anchor="middle" font-size="7.4" font-weight="800" fill="${ctrlFg}">${c.hoistKw}kW ${ctrlCode}</text>
+            </g>
+          `;
+        }).join('');
+
+        // Dynamic Feed Arrow(s) for all 4 Power Feed Modes
+        let feedPoints = [];
+        if (feedKey === 'end') {
+          feedPoints = [{ x: bayLeftX + 12, tag: 'END FEED (x=0)' }];
+        } else if (feedKey === 'center') {
+          feedPoints = [{ x: bayLeftX + bayWidthPx / 2, tag: 'CENTER FEED (L/2)' }];
+        } else if (feedKey === 'dual_l3') {
+          feedPoints = [
+            { x: bayLeftX + bayWidthPx / 3, tag: 'FEED 1 (L/3)' },
+            { x: bayLeftX + (2 * bayWidthPx) / 3, tag: 'FEED 2 (2L/3)' }
+          ];
+        } else if (feedKey === 'end_center') {
+          feedPoints = [
+            { x: bayLeftX + 12, tag: 'FEED 1 (END)' },
+            { x: bayLeftX + bayWidthPx / 2, tag: 'FEED 2 (L/2)' }
+          ];
+        }
+
+        const feedsSvg = feedPoints.map((fp) => {
+          const isNearLeft = fp.x < bayLeftX + 64;
+          const boxW = 116;
+          const boxX = isNearLeft ? fp.x + 10 : fp.x - boxW / 2;
+          const textX = boxX + boxW / 2;
+          return `
+            <g>
+              <line x1="${fp.x}" y1="7" x2="${fp.x}" y2="${dslY - 4}" stroke="#DC2626" stroke-width="2.3" marker-end="url(#feed-arr)"/>
+              <circle cx="${fp.x}" cy="${dslY}" r="4" fill="#DC2626" stroke="#ffffff" stroke-width="1.2"/>
+              <rect x="${boxX}" y="3" width="${boxW}" height="14.5" rx="2.5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.9"/>
+              <text x="${textX}" y="13" text-anchor="middle" font-size="8" font-weight="800" fill="#991B1B">&#9889; ${fp.tag}</text>
+            </g>
+          `;
+        }).join('');
+
+        // Structural Bay Columns
+        const colCount = Math.min(12, Math.max(5, Math.round(bayLen / 10) + 1));
+        let colsSvg = '';
+        for (let i = 0; i < colCount; i++) {
+          const x = bayLeftX + (i * bayWidthPx) / (colCount - 1);
+          colsSvg += `
+            <rect x="${x - 4}" y="${railTopY - 12}" width="8" height="5" fill="#94A3B8" stroke="#475569" stroke-width="0.8"/>
+            <rect x="${x - 4}" y="${railBotY + 7}" width="8" height="5" fill="#94A3B8" stroke="#475569" stroke-width="0.8"/>
+          `;
+        }
+
+        const dslColor = calc.dslEval.isPass ? '#DC2626' : '#B91C1C';
+        const dslStatusTag = `${calc.dslEval.amp}A COPPER DSL (${calc.dslEval.isPass ? 'PASS' : 'FAIL'})`;
+
+        el.bayPlanSvg.innerHTML = `
+          <defs>
+            <marker id="plan-dim-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155" />
+            </marker>
+            <marker id="feed-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626" />
+            </marker>
+            <pattern id="bayGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.55"/>
+            </pattern>
+          </defs>
+
+          <!-- Background CAD Grid -->
+          <rect x="0" y="0" width="1040" height="198" fill="url(#bayGrid)" opacity="0.65"/>
+
+          <!-- Bay Envelope Shading -->
+          <rect x="${bayLeftX}" y="${railTopY}" width="${bayWidthPx}" height="${railBotY - railTopY}" fill="#F8FAFC"/>
+
+          <!-- Shrouded Copper DSL Conductor Bar along Top Runway -->
+          <line x1="${bayLeftX}" y1="${dslY}" x2="${bayRightX}" y2="${dslY}" stroke="${dslColor}" stroke-width="2.6" stroke-dasharray="11,2.5"/>
+          <text x="${bayRightX}" y="${dslY - 6}" text-anchor="end" font-size="8.2" font-weight="800" fill="${calc.dslEval.isPass ? '#991B1B' : '#DC2626'}">${dslStatusTag}</text>
+
+          <!-- Power Supply Feed Point Arrow(s) -->
+          ${feedsSvg}
+
+          <!-- Runway Columns -->
+          ${colsSvg}
+
+          <!-- Top & Bottom Crane Runway Rails -->
+          <line x1="${bayLeftX}" y1="${railTopY}" x2="${bayRightX}" y2="${railTopY}" stroke="#334155" stroke-width="3.6"/>
+          <line x1="${bayLeftX}" y1="${railBotY}" x2="${bayRightX}" y2="${railBotY}" stroke="#334155" stroke-width="3.6"/>
+
+          <!-- Runway End Stops -->
+          <rect x="${bayLeftX - 5}" y="${railTopY - 6.5}" width="5" height="13" fill="#475569"/>
+          <rect x="${bayRightX}" y="${railTopY - 6.5}" width="5" height="13" fill="#475569"/>
+          <rect x="${bayLeftX - 5}" y="${railBotY - 6.5}" width="5" height="13" fill="#475569"/>
+          <rect x="${bayRightX}" y="${railBotY - 6.5}" width="5" height="13" fill="#475569"/>
+
+          <!-- Dynamic Cranes (1 to 6) -->
+          ${cranesSvg}
+
+          <!-- Left Label: BAY SPAN -->
+          <text x="24" y="${(railTopY + railBotY) / 2}" text-anchor="middle" font-size="8.4" font-weight="700" fill="#64748B" transform="rotate(-90, 24, ${(railTopY + railBotY) / 2})">CRANE BAY SPAN</text>
+
+          <!-- Legend note for Governing Crane -->
+          <text x="${bayRightX}" y="${railBotY + 20}" text-anchor="end" font-size="8" font-weight="700" fill="#B45309">* Governing Crane (${calc.governingCrane.id})</text>
+
+          <!-- Bottom Dimension Line: TOTAL BAY LENGTH -->
+          <line x1="${bayLeftX}" y1="${railBotY + 12}" x2="${bayLeftX}" y2="191" stroke="#475569" stroke-width="0.8"/>
+          <line x1="${bayRightX}" y1="${railBotY + 12}" x2="${bayRightX}" y2="191" stroke="#475569" stroke-width="0.8"/>
+          <line x1="${bayLeftX + 2}" y1="184" x2="${bayRightX - 2}" y2="184" stroke="#334155" stroke-width="1.2" marker-start="url(#plan-dim-arr)" marker-end="url(#plan-dim-arr)"/>
+          <rect x="${(bayLeftX + bayRightX) / 2 - 128}" y="174" width="256" height="17" rx="2.5" fill="#fcfdff"/>
+          <text x="${(bayLeftX + bayRightX) / 2}" y="186" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F172A">BAY LENGTH L = ${bayLen} m (L_eff = ${calc.lEff.toFixed(1)} m)</text>
+        `;
+      }
+
+      // =======================================================================
+      // 3. RENDER COMPACT PER-CRANE CONTROL ROWS
+      // =======================================================================
+      function renderCraneControlRows() {
+        const rowsHtml = [];
+        for (let i = 0; i < state.craneCount; i++) {
+          const c = state.cranes[i];
+          const swlOptsHtml = SWL_OPTIONS.map((val) =>
+            `<option value="${val}" ${Number(c.swl) === val ? 'selected' : ''}>${val}t</option>`
+          ).join('');
+
+          const vfdBadgeClass = c.hoistVfd
+            ? 'bg-blue-100 text-[#0B4EA2] border-blue-200'
+            : 'bg-amber-100 text-amber-900 border-amber-300';
+          const vfdBadgeText = c.hoistVfd ? 'VFD' : 'DOL';
+
+          rowsHtml.push(`
+            <tr data-crane-idx="${i}" class="hover:bg-slate-50/90">
+              <td class="text-center font-extrabold text-[#0B4EA2] font-mono-tech">C${i + 1}</td>
+              <td>
+                <select data-field="type" class="w-full h-6 text-[11px] font-semibold bg-white border border-slate-300 rounded px-1 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]">
+                  <option value="Single Girder" ${c.type === 'Single Girder' ? 'selected' : ''}>Single Girder</option>
+                  <option value="Double Girder" ${c.type === 'Double Girder' ? 'selected' : ''}>Double Girder</option>
+                </select>
+              </td>
+              <td>
+                <select data-field="swl" class="w-full h-6 text-[11px] font-bold bg-white border border-slate-300 rounded px-1 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]">
+                  ${swlOptsHtml}
+                </select>
+              </td>
+              <td>
+                <input data-field="hoistKw" type="number" min="0.5" max="250" step="0.5" value="${c.hoistKw}" class="w-full h-6 text-[11px] font-bold bg-white border border-slate-300 rounded px-1.5 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]" />
+              </td>
+              <td>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <input data-field="hoistVfd" type="checkbox" ${c.hoistVfd ? 'checked' : ''} class="w-3.5 h-3.5 accent-[#0B4EA2] rounded cursor-pointer" />
+                  <span id="ctrl-vfd-badge-${i}" class="px-1.5 py-0.2 rounded border text-[9.5px] font-extrabold font-mono-tech ${vfdBadgeClass}">${vfdBadgeText}</span>
+                </label>
+              </td>
+              <td>
+                <input data-field="ctKw" type="number" min="0.1" max="50" step="0.05" value="${c.ctKw}" class="w-full h-6 text-[11px] font-semibold bg-white border border-slate-300 rounded px-1.5 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]" />
+              </td>
+              <td>
+                <select data-field="ctQty" class="w-full h-6 text-[11px] font-semibold bg-white border border-slate-300 rounded px-1 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]">
+                  <option value="1" ${Number(c.ctQty) === 1 ? 'selected' : ''}>1 mot</option>
+                  <option value="2" ${Number(c.ctQty) === 2 ? 'selected' : ''}>2 mot</option>
+                </select>
+              </td>
+              <td>
+                <input data-field="ltKw" type="number" min="0.1" max="50" step="0.05" value="${c.ltKw}" class="w-full h-6 text-[11px] font-semibold bg-white border border-slate-300 rounded px-1.5 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]" />
+              </td>
+              <td>
+                <select data-field="ltQty" class="w-full h-6 text-[11px] font-semibold bg-white border border-slate-300 rounded px-1 focus:outline-none focus:ring-1 focus:ring-[#0B4EA2]">
+                  <option value="2" ${Number(c.ltQty) === 2 ? 'selected' : ''}>2 mot</option>
+                  <option value="4" ${Number(c.ltQty) === 4 ? 'selected' : ''}>4 mot</option>
+                </select>
+              </td>
+              <td class="text-right pr-2 font-mono-tech text-[10.5px] font-bold text-slate-700" id="ctrl-summary-${i}">—</td>
+            </tr>
+          `);
+        }
+        el.craneControlsTbody.innerHTML = rowsHtml.join('');
+      }
+
+      // =======================================================================
+      // 4. UPDATE DATASHEET, KPI CARDS, BUSBAR PASS/FAIL & DESIGN BASIS
+      // =======================================================================
+      function updateAll() {
+        const calc = calculateBayElectrical();
+        const n = state.craneCount;
+        const dsl = calc.dslEval;
+        const pass = dsl.isPass;
+        // 4A. Header Metadata (Dates strictly dd/mm/yyyy)
+        const formattedDate = formatDateDDMMYYYY(state.date);
+        el.dsProject.textContent = state.project.trim() || '—';
+        el.dsBay.textContent = state.bayRef.trim() || '—';
+        el.dsBayMeta.textContent = `${calc.bayLen} m • ${n} ${n === 1 ? 'Crane' : 'Cranes'}`;
+        el.dsDate.textContent = formattedDate;
+        el.footerDate.textContent = formattedDate;
+        el.dsPlanBadge.textContent = `${n} ${n === 1 ? 'CRANE' : 'CRANES'} • ${calc.bayLen} m BAY • ${calc.feedInfo.label.toUpperCase()}`;
+
+        // 4B. Top Control Bar Live Busbar PASS/FAIL Pill
+        if (pass) {
+          el.ctrlDslPill.className = 'h-7 px-2 rounded border text-[10.5px] font-bold font-mono-tech flex items-center gap-1.5 bg-emerald-50 border-emerald-300 text-emerald-900';
+          el.ctrlDslBadge.className = 'px-1 py-0.2 rounded text-[9px] font-extrabold bg-emerald-600 text-white';
+          el.ctrlDslBadge.textContent = 'PASS';
+        } else {
+          el.ctrlDslPill.className = 'h-7 px-2 rounded border text-[10.5px] font-bold font-mono-tech flex items-center gap-1.5 bg-red-50 border-red-300 text-red-900';
+          el.ctrlDslBadge.className = 'px-1 py-0.2 rounded text-[9px] font-extrabold bg-red-600 text-white';
+          el.ctrlDslBadge.textContent = 'FAIL';
+        }
+        el.ctrlDslMetrics.textContent = `${dsl.amp}A • ΔV ${dsl.dvRunPct.toFixed(1)}%/${dsl.dvStartPct.toFixed(1)}%`;
+
+        // 4C. KPI Cards 1–3
+        el.kpiConnKw.textContent = `${calc.totalConnectedKw.toFixed(2)} kW`;
+        el.kpiConnA.textContent = `${calc.totalConnectedI.toFixed(1)} A`;
+
+        el.kpiDemKw.textContent = `${calc.demandKw.toFixed(2)} kW`;
+        el.kpiDemA.textContent = `${calc.demandI.toFixed(1)} A`;
+        const effDivPct = calc.totalConnectedKw > 0 ? Math.round((calc.demandKw / calc.totalConnectedKw) * 100) : 100;
+        el.kpiDemSub.textContent = `Hoist+LT diversity (${effDivPct}% of conn. kW)`;
+
+        el.kpiStartA.textContent = `${calc.bayStartI.toFixed(1)} A`;
+        el.kpiStartCrane.textContent = `Gov: ${calc.governingCrane.id} (${calc.governingCrane.isHoistVFD ? 'VFD' : 'DOL'})`;
+
+        // 4D. KPI Card 4: Feeder Breaker & Busbar (DSL) Verification
+        el.kpiBreaker.textContent = `${calc.recBreaker} A MCCB`;
+        el.kpiDsl.textContent = `${dsl.amp} A DSL`;
+        el.kpiFeedNote.textContent = pass
+          ? `ΔV Run ${dsl.dvRunPct.toFixed(2)}% / Start ${dsl.dvStartPct.toFixed(2)}% • ${calc.feedInfo.shortLabel}`
+          : `ΔV ${dsl.dvRunPct.toFixed(2)}%/${dsl.dvStartPct.toFixed(2)}% • ${calc.feedAdvice}`;
+
+        if (pass) {
+          el.kpiCardDsl.className = 'border border-emerald-300 rounded bg-emerald-50/60 px-3 py-2.5 flex flex-col justify-between';
+          el.kpiDslTitle.className = 'text-[8.2px] font-bold uppercase tracking-wider text-emerald-900';
+          el.kpiDslBadge.className = 'px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase bg-emerald-600 text-white';
+          el.kpiDslBadge.textContent = calc.isAutoDsl ? 'REC. PASS' : 'CHECK PASS';
+          el.kpiBreaker.className = 'text-[15.5px] font-extrabold text-emerald-950 font-mono-tech leading-none';
+          el.kpiDsl.className = 'text-[12px] font-extrabold text-emerald-800 font-mono-tech';
+          el.kpiFeedNote.className = 'text-[8.2px] font-semibold text-emerald-900/90 mt-1 font-mono-tech truncate';
+        } else {
+          el.kpiCardDsl.className = 'border border-red-400 rounded bg-red-50/80 px-3 py-2.5 flex flex-col justify-between';
+          el.kpiDslTitle.className = 'text-[8.2px] font-bold uppercase tracking-wider text-red-900';
+          el.kpiDslBadge.className = 'px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase bg-red-600 text-white';
+          el.kpiDslBadge.textContent = 'FAIL';
+          el.kpiBreaker.className = 'text-[15.5px] font-extrabold text-red-950 font-mono-tech leading-none';
+          el.kpiDsl.className = 'text-[12px] font-extrabold text-red-700 font-mono-tech';
+          el.kpiFeedNote.className = 'text-[7.8px] font-bold text-red-800 mt-1 font-mono-tech truncate';
+        }
+
+        // 4E. Update Inline Control Table Summaries & VFD Badges
+        calc.craneResults.forEach((r, idx) => {
+          const cell = document.getElementById(`ctrl-summary-${idx}`);
+          if (cell) {
+            cell.textContent = `${r.connectedKw.toFixed(2)} kW / ${r.singleCraneStartI.toFixed(1)} A`;
+          }
+          const badge = document.getElementById(`ctrl-vfd-badge-${idx}`);
+          if (badge) {
+            badge.textContent = r.isHoistVFD ? 'VFD' : 'DOL';
+            badge.className = r.isHoistVFD
+              ? 'px-1.5 py-0.2 rounded border text-[9.5px] font-extrabold font-mono-tech bg-blue-100 text-[#0B4EA2] border-blue-200'
+              : 'px-1.5 py-0.2 rounded border text-[9.5px] font-extrabold font-mono-tech bg-amber-100 text-amber-900 border-amber-300';
+          }
+        });
+
+        // 4F. Datasheet Schedule Table Body (using "mot" notation)
+        el.dsScheduleTbody.innerHTML = calc.craneResults.map((r) => {
+          const isGov = r.id === calc.governingCrane.id;
+          const ctrlTag = r.isHoistVFD
+            ? `<span class="inline-block px-1 py-0.2 rounded bg-blue-100 text-[#0B4EA2] font-bold text-[7.4px]">VFD</span>`
+            : `<span class="inline-block px-1 py-0.2 rounded bg-amber-100 text-amber-900 font-bold text-[7.4px]">DOL</span>`;
+          return `
+            <tr class="${isGov ? 'bg-amber-50/45' : ''}">
+              <td class="text-center font-extrabold text-[#0B4EA2] font-mono-tech">${r.id}${isGov ? '*' : ''}</td>
+              <td class="font-semibold text-slate-900">${r.type === 'Double Girder' ? 'DG' : 'SG'} &bull; <strong>${r.swl}t</strong></td>
+              <td class="font-mono-tech text-slate-800">${r.hoistKw.toFixed(2)}kW ${ctrlTag}</td>
+              <td class="text-center font-mono-tech text-slate-700">${r.ctQty}mot&times;${r.ctKw.toFixed(2)}</td>
+              <td class="text-center font-mono-tech text-slate-700">${r.ltQty}mot&times;${r.ltKw.toFixed(2)}</td>
+              <td class="text-right font-mono-tech font-bold text-slate-900">${r.connectedKw.toFixed(2)}</td>
+              <td class="text-right font-mono-tech font-semibold text-slate-700">${r.connectedI.toFixed(1)}</td>
+              <td class="text-right font-mono-tech font-extrabold ${isGov ? 'text-amber-950 bg-amber-100/75' : 'text-slate-800'}">${r.singleCraneStartI.toFixed(1)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        // 4G. Datasheet Schedule Table Footer
+        el.dsScheduleTfoot.innerHTML = `
+          <tr class="bg-slate-100 font-bold text-slate-900">
+            <td colspan="5" class="text-right uppercase text-[8px] tracking-wide">Bay Total Connected Load (Sum of All Motors &mdash; Ref. Only):</td>
+            <td class="text-right font-mono-tech font-extrabold text-slate-900">${calc.totalConnectedKw.toFixed(2)} kW</td>
+            <td class="text-right font-mono-tech font-bold text-slate-700">${calc.totalConnectedI.toFixed(1)} A</td>
+            <td class="text-right text-[7.5px] text-slate-500 font-normal">Non-simult.</td>
+          </tr>
+          <tr class="bg-amber-100/80 font-extrabold text-amber-950">
+            <td colspan="5" class="text-right uppercase text-[8px] tracking-wide">Diversified Running Demand &amp; Peak Bay Starting Current (${n} ${n === 1 ? 'Crane' : 'Cranes'}):</td>
+            <td class="text-right font-mono-tech text-[#0B4EA2]">${calc.demandKw.toFixed(2)} kW</td>
+            <td class="text-right font-mono-tech text-[#0B4EA2]">${calc.demandI.toFixed(1)} A</td>
+            <td class="text-right font-mono-tech text-[9.6px] text-amber-950">${calc.bayStartI.toFixed(1)} A</td>
+          </tr>
+        `;
+
+        // 4H. Dynamic Governing Crane, Diversity & Busbar Feed Notes in Right Panel
+        const gov = calc.governingCrane;
+        let bayStartBreakdown = '';
+        if (n === 1) {
+          bayStartBreakdown = `I<sub>start</sub>(${gov.id} Hoist) + I<sub>FL</sub>(${gov.id} LT) = <strong>${calc.bayStartI.toFixed(1)} A</strong>.`;
+        } else if (n === 2) {
+          bayStartBreakdown = `Peak Start of ${gov.id} (Hoist + LT) + 100% running (Hoist + LT) of Crane #2 = <strong>${calc.bayStartI.toFixed(1)} A</strong>.`;
+        } else {
+          bayStartBreakdown = `Peak Start of ${gov.id} (Hoist + LT) + 100% Crane #2 + 50% of Cranes #3&ndash;#${n} = <strong>${calc.bayStartI.toFixed(1)} A</strong>.`;
+        }
+
+        el.assumpGoverning.innerHTML = `<strong>${gov.id} (${gov.swl}t ${gov.isHoistVFD ? 'VFD' : 'DOL'})</strong> has the highest individual starting current (${gov.singleCraneStartI.toFixed(1)} A) and governs the bay peak start. Hoists do not start simultaneously: ${bayStartBreakdown}`;
+
+        el.assumpDiversity.innerHTML = `Cranes sharing a runway rarely run all motions simultaneously at 100% load. Running demand applies diversity to 2-motion (Hoist+LT) duty: <strong>${gov.id} (100%)</strong>${n >= 2 ? ', <strong>Crane #2 (80%)</strong>' : ''}${n >= 3 ? `, <strong>Cranes #3&ndash;#${n} (50%)</strong>` : ''} = <strong>${calc.demandKw.toFixed(2)} kW (${calc.demandI.toFixed(1)} A)</strong>.`;
+
+        const statusBadgeHtml = pass
+          ? `<span class="inline-block px-1 py-0.2 rounded bg-emerald-600 text-white font-bold text-[7.2px]">PASS</span>`
+          : `<span class="inline-block px-1 py-0.2 rounded bg-red-600 text-white font-bold text-[7.2px]">FAIL (${dsl.failReasonText})</span>`;
+
+        el.assumpFeedDetail.innerHTML = `
+          <strong>Feed &amp; Busbar Check:</strong> ${calc.feedInfo.label} (L<sub>eff</sub>=${calc.lEff.toFixed(1)} m) on <strong>${dsl.amp}A Copper DSL</strong> &rarr;
+          &Delta;V<sub>run</sub>=<strong>${dsl.dvRunPct.toFixed(2)}%</strong> (&le;2.5%), &Delta;V<sub>start</sub>=<strong>${dsl.dvStartPct.toFixed(2)}%</strong> (&le;5.0%) ${statusBadgeHtml}
+          ${!pass && calc.feedAdvice ? `<div class="mt-0.5 text-red-700 font-bold">Advice: ${calc.feedAdvice}</div>` : ''}
+          ${pass && calc.feedInfo.key === 'end_center' ? '<span class="text-slate-500"> (split load; tail at L/2).</span>' : ''}
+        `;
+
+        // 4I. Render Live Bay Plan SVG
+        renderBayPlanSvg(calc);
+      }
+
+      // =======================================================================
+      // 5. RESPONSIVE A4 LANDSCAPE PREVIEW SCALER
+      // =======================================================================
+      function fitA4Preview() {
+        const baseW = 1070;
+        const baseH = 741;
+        const style = window.getComputedStyle(el.previewStage);
+        const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+        const availW = Math.max(280, el.previewStage.clientWidth - padX);
+        const scale = Math.min(1, availW / baseW);
+
+        el.a4Datasheet.style.transform = `scale(${scale})`;
+        el.sheetScaler.style.width = `${Math.round(baseW * scale)}px`;
+        el.sheetScaler.style.height = `${Math.round(baseH * scale)}px`;
+        el.zoomIndicator.textContent = `Preview Scale: ${Math.round(scale * 100)}%`;
+      }
+
+      // =======================================================================
+      // 6. EVENT BINDINGS & BOOTSTRAP
+      // =======================================================================
+      function bindEvents() {
+        el.inpProject.addEventListener('input', (e) => {
+          state.project = e.target.value;
+          updateAll();
+        });
+
+        el.inpBay.addEventListener('input', (e) => {
+          state.bayRef = e.target.value;
+          updateAll();
+        });
+
+        el.inpDate.addEventListener('change', (e) => {
+          state.date = e.target.value || getTodayISO();
+          updateAll();
+        });
+
+        el.inpCount.addEventListener('change', (e) => {
+          state.craneCount = Math.max(1, Math.min(6, parseInt(e.target.value, 10) || 2));
+          renderCraneControlRows();
+          updateAll();
+        });
+
+        el.inpLength.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          if (!isNaN(val)) {
+            state.bayLength = Math.max(10, Math.min(300, val));
+            updateAll();
+          }
+        });
+
+        el.inpFeed.addEventListener('change', (e) => {
+          state.feedPoint = e.target.value;
+          updateAll();
+        });
+
+        el.inpDslCheck.addEventListener('change', (e) => {
+          state.dslCheck = e.target.value;
+          updateAll();
+        });
+
+        // Collapsible Control Panel Toggle
+        el.btnToggleCtrl.addEventListener('click', () => {
+          state.controlsCollapsed = !state.controlsCollapsed;
+          el.ctrlRow1Inputs.classList.toggle('hidden', state.controlsCollapsed);
+          el.ctrlRow2Wrap.classList.toggle('hidden', state.controlsCollapsed);
+          el.toggleCtrlLabel.textContent = state.controlsCollapsed ? 'Show Controls' : 'Hide Controls';
+          el.toggleCtrlIcon.style.transform = state.controlsCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+
+        // Delegated input/change handler for all per-crane rows
+        const handleCraneInput = (e) => {
+          const field = e.target.getAttribute('data-field');
+          if (!field) return;
+          const row = e.target.closest('tr[data-crane-idx]');
+          if (!row) return;
+          const idx = parseInt(row.getAttribute('data-crane-idx'), 10);
+          const crane = state.cranes[idx];
+          if (!crane) return;
+
+          if (field === 'type') {
+            crane.type = e.target.value;
+          } else if (field === 'hoistVfd') {
+            crane.hoistVfd = e.target.checked;
+          } else if (field === 'swl') {
+            crane.swl = parseFloat(e.target.value);
+          } else if (field === 'ctQty' || field === 'ltQty') {
+            crane[field] = parseInt(e.target.value, 10);
+          } else {
+            const num = parseFloat(e.target.value);
+            if (!isNaN(num) && num >= 0) {
+              crane[field] = num;
+            }
+          }
+          updateAll();
+        };
+
+        el.craneControlsTbody.addEventListener('input', handleCraneInput);
+        el.craneControlsTbody.addEventListener('change', handleCraneInput);
+
+        // Sync Crane 1 configuration to all cranes in bay
+        el.btnSync.addEventListener('click', () => {
+          const c1 = state.cranes[0];
+          for (let i = 1; i < state.cranes.length; i++) {
+            state.cranes[i] = {
+              ...c1,
+              id: `C${i + 1}`
+            };
+          }
+          renderCraneControlRows();
+          updateAll();
+          showToast(`Synced Crane C1 (${c1.swl}t ${c1.type}, ${c1.hoistVfd ? 'VFD' : 'DOL'}) to all ${state.craneCount} cranes.`);
+        });
+
+        // Print A4 Landscape PDF
+        el.btnPrint.addEventListener('click', () => window.print());
+
+        window.addEventListener('resize', fitA4Preview);
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(fitA4Preview).observe(el.previewStage);
+        }
+      }
+
+      // Initialize Inputs & Render
+      el.inpProject.value = state.project;
+      el.inpBay.value = state.bayRef;
+      el.inpDate.value = state.date;
+      el.inpCount.value = String(state.craneCount);
+      el.inpLength.value = String(state.bayLength);
+      el.inpFeed.value = state.feedPoint;
+      el.inpDslCheck.value = state.dslCheck;
+
+      renderCraneControlRows();
+      bindEvents();
+      updateAll();
+      fitA4Preview();
+    })();
+  </script>
+</body>
+</html>
