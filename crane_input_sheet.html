@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crane Input Sheet &amp; Constellation | HEBENER CRANES</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2canvas & jsPDF for direct A4 Landscape PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            hebener: {
+              blue: '#1D5BB8',
+              dark: '#0F172A',
+              yellow: '#F5B800',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim {
+      animation: toastIn 0.22s ease forwards;
+    }
+
+    /* Dedicated A4 Landscape PDF/Print Export Sheet */
+    #pdfExportSheet {
+      position: fixed;
+      left: -99999px;
+      top: 0;
+      width: 1122px;
+      min-height: 793px;
+      background: #ffffff;
+      color: #0f172a;
+      z-index: -1;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 6mm;
+      }
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #screenApp, #toastContainer {
+        display: none !important;
+      }
+      #pdfExportSheet {
+        position: static !important;
+        left: auto !important;
+        top: auto !important;
+        width: 100% !important;
+        min-height: auto !important;
+        z-index: 1 !important;
+        display: flex !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- ==================== FULL-WIDTH SCREEN APPLICATION ==================== -->
+  <div id="screenApp" class="flex flex-col min-h-screen w-full">
+
+    <!-- 1. COMPACT FULL-WIDTH HEADER BAR -->
+    <header class="w-full bg-white border-b-2 border-hebener-blue shadow-xs px-3 sm:px-4 py-2">
+      <div class="w-full flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div id="headerLogo" class="shrink-0"></div>
+          <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
+          <div>
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight leading-none">
+              Crane Input Sheet &amp; Constellation
+            </h1>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-none">Hebener Lifting Equipment LLC</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Fixed Read-Only Power Supply Detail (Clean, No Black Box/Border) -->
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100/80 text-slate-900 text-[11px] font-mono font-bold">
+            <span class="w-2 h-2 rounded-full bg-hebener-blue"></span>
+            <span>Power Supply: <span class="text-hebener-blue">400V / 50 Hz / 3 Ph</span> (Standard)</span>
+          </div>
+
+          <button type="button" id="printBtn" class="px-2.5 py-1.5 rounded-md bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-xs">
+            <svg class="w-3.5 h-3.5 text-slate-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            <span>Print</span>
+          </button>
+
+          <button type="button" id="downloadPdfBtn" class="px-3 py-1.5 rounded-md bg-hebener-blue hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-xs">
+            <svg class="w-3.5 h-3.5 text-hebener-yellow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span>Download PDF</span>
+          </button>
+    <!-- 2. CUSTOMER & PROJECT BAR (6 Separate Empty Inputs incl. Project Location) -->
+    <section class="w-full px-3 sm:px-4 pt-2.5" aria-label="Customer and Project Information">
+      <div class="w-full bg-white rounded-lg border border-slate-200 shadow-xs px-3 py-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 items-end">
+        <div>
+          <label for="customerName" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Company / Customer Name</label>
+          <input id="customerName" type="text" placeholder="Enter name" class="w-full px-2.5 py-1 text-xs rounded border border-slate-300 focus:ring-1 focus:ring-hebener-blue focus:border-hebener-blue outline-none" />
+        </div>
+        <div>
+          <label for="contactPerson" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Contact Person</label>
+          <input id="contactPerson" type="text" placeholder="Enter contact person" class="w-full px-2.5 py-1 text-xs rounded border border-slate-300 focus:ring-1 focus:ring-hebener-blue focus:border-hebener-blue outline-none" />
+        </div>
+        <div>
+          <label for="projectName" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Project Name</label>
+          <input id="projectName" type="text" placeholder="Enter project name" class="w-full px-2.5 py-1 text-xs rounded border border-slate-300 focus:ring-1 focus:ring-hebener-blue focus:border-hebener-blue outline-none" />
+        </div>
+        <div>
+          <label for="projectLocation" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Project Location</label>
+          <input id="projectLocation" type="text" placeholder="Enter project location" class="w-full px-2.5 py-1 text-xs rounded border border-slate-300 focus:ring-1 focus:ring-hebener-blue focus:border-hebener-blue outline-none" />
+        </div>
+        <div>
+          <label for="telephoneNumber" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Telephone Number</label>
+          <input id="telephoneNumber" type="tel" placeholder="Enter telephone number" class="w-full px-2.5 py-1 text-xs rounded border border-slate-300 focus:ring-1 focus:ring-hebener-blue focus:border-hebener-blue outline-none" />
+        </div>
+        <div>
+          <label for="customerEmail" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Email</label>
+          <input id="customerEmail" type="email" placeholder="Enter email" class="w-full px-2.5 py-1 text-xs rounded border border-slate-300 focus:ring-1 focus:ring-hebener-blue focus:border-hebener-blue outline-none" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MAIN CONTENT GRID (100% Width: Left Inputs / Right Schematics) -->
+    <main class="flex-1 w-full px-3 sm:px-4 py-2.5">
+      <div class="w-full grid grid-cols-1 xl:grid-cols-12 gap-3 items-start">
+
+        <!-- LEFT PANEL (7 of 12 cols): BAY TOGGLE, NESTED CRANE TABLES & NOTES -->
+        <section class="xl:col-span-7 space-y-2.5" aria-label="Bay and Crane Configuration">
+          <!-- Bay Toggle Bar -->
+          <div class="bg-white rounded-lg border border-slate-200 shadow-xs px-3 py-1.5 flex items-center justify-between gap-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Bay &amp; Crane Configuration</span>
+            <div class="inline-grid grid-cols-2 rounded-md bg-slate-100 p-0.5 border border-slate-300 w-44">
+              <button type="button" data-bay-mode="1" class="bay-mode-btn py-1 text-xs font-bold rounded bg-hebener-blue text-white transition cursor-pointer">1 Bay</button>
+              <button type="button" data-bay-mode="2" class="bay-mode-btn py-1 text-xs font-bold rounded text-slate-700 hover:text-slate-900 transition cursor-pointer">2 Bays</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Bay Cards -->
+          <div id="baysInputContainer" class="space-y-2.5"></div>
+
+          <!-- Enlarged Additional Notes & Project Remarks -->
+          <div class="bg-white rounded-lg border border-slate-200 shadow-xs p-2.5">
+            <div class="flex items-center justify-between mb-1">
+              <label for="additionalNotes" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-800">
+                Additional Notes &amp; Project Remarks
+              </label>
+              <span class="text-[10px] text-slate-400">Included prominently in PDF &amp; Print output</span>
+            </div>
+            <textarea id="additionalNotes" rows="4" placeholder="Enter special requirements, building clearances, tandem operation, radio remote control, hazardous area classification, or delivery schedule..." class="w-full px-2.5 py-2 text-xs text-slate-800 rounded border border-slate-300 focus:ring-1 focus:ring-hebener-blue focus:border-hebener-blue outline-none resize-y leading-relaxed"></textarea>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL (5 of 12 cols): CONDITIONAL FRONT ELEVATION (ABOVE) + TOP-DOWN RUNWAY SCHEMATIC -->
+        <section class="xl:col-span-5 space-y-2.5" aria-label="Live Engineering Infographics">
+
+          <!-- 1. Conditional Front Elevation (ONLY shown when 1 Bay & 1 Crane, positioned ABOVE Top-Down) -->
+          <div id="frontElevationCard" class="bg-white rounded-lg border border-slate-200 shadow-xs overflow-hidden">
+            <div class="px-3 py-1.5 bg-slate-900 text-white flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider">Front Elevation</span>
+              <span id="elevationSummaryBadge" class="text-[10px] font-mono font-bold text-hebener-yellow">10t · Single Girder</span>
+            </div>
+            <div class="bg-white px-2 py-1.5">
+              <svg id="frontElevationSvg" viewBox="0 0 680 215" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+          </div>
+
+          <!-- 2. Top-Down Bay Runway Schematic (Always Visible, Clean Solid White Background) -->
+          <div class="bg-white rounded-lg border border-slate-200 shadow-xs overflow-hidden">
+            <div class="px-3 py-1.5 bg-slate-900 text-white flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider">Top-Down Bay Runway Schematic</span>
+              <span id="constellationBadge" class="text-[10px] font-mono font-bold text-hebener-yellow">1 BAY · 1 CRANE</span>
+            </div>
+            <div id="topDownContainer" class="bg-white p-3 space-y-3"></div>
+          </div>
+
+        </section>
+      </div>
+    </main>
+
+    <!-- 4. COMPACT CORPORATE FOOTER -->
+    <footer class="w-full bg-white border-t border-slate-200 px-3 sm:px-4 py-2 mt-auto">
+      <div class="w-full flex flex-wrap items-center justify-between gap-2">
+        <div id="footerLogo" class="shrink-0"></div>
+        <div class="text-right text-[11px] text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+          <span class="font-bold text-slate-900">&copy; Hebener Lifting Equipment LLC &mdash; All Rights Reserved</span>
+          <span class="text-slate-300">|</span>
+          <span class="font-semibold text-hebener-blue">Hari Krishnan</span>
+          <span class="text-slate-300">|</span>
+          <span class="font-mono">sales@hebener.ae</span>
+          <span class="text-slate-300">|</span>
+          <span class="font-mono">+971 55 6330182</span>
+          <span class="text-slate-300">|</span>
+          <span class="font-mono text-hebener-blue">www.hebener.ae</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== DEDICATED A4 LANDSCAPE PDF / PRINT SHEET ==================== -->
+  <div id="pdfExportSheet" class="p-6 flex flex-col justify-between bg-white">
+    <div>
+      <!-- PDF Header -->
+      <div class="flex items-center justify-between pb-2.5 border-b-2 border-hebener-blue">
+        <div class="flex items-center gap-4">
+          <div id="pdfLogo"></div>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div>
+            <h1 class="text-lg font-extrabold text-slate-900 uppercase tracking-tight leading-tight">Crane Input Sheet &amp; Constellation</h1>
+            <p class="text-xs text-slate-600 font-medium">Hebener Lifting Equipment LLC &mdash; Customer Requirement Specification</p>
+          </div>
+        </div>
+        <div class="text-right font-mono text-[10.5px] space-y-0.5">
+          <div class="text-slate-900 font-bold">Power Supply: <span class="text-hebener-blue">400V / 50 Hz / 3 Ph</span> (Standard)</div>
+          <div class="text-slate-600 font-semibold">Date: <span id="pdfDate"></span></div>
+        </div>
+      </div>
+
+      <!-- PDF Real-Address Style Customer & Project Block -->
+      <div class="mt-2.5 bg-slate-50/80 border border-slate-200 rounded-md px-3.5 py-2.5 flex items-start justify-between gap-6 text-[11px] leading-snug">
+        <div id="pdfAddressBlock" class="text-slate-800 space-y-0.5"></div>
+        <div id="pdfProjectBlock" class="text-right text-slate-800 space-y-0.5 shrink-0"></div>
+      </div>
+
+      <!-- PDF Main Grid -->
+      <div class="mt-3 grid grid-cols-12 gap-3 items-stretch">
+        <!-- Left: Bay-Separated Technical Schedule + Enlarged Notes -->
+        <div class="col-span-6 flex flex-col gap-2.5">
+          <div>
+            <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-800 mb-1.5">Bay &amp; Crane Technical Schedule</div>
+            <div id="pdfScheduleContainer" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Enlarged Additional Notes Box (Clean Light Border) -->
+          <div class="flex-1 border border-slate-200 rounded-md p-2.5 bg-slate-50/60 flex flex-col">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
+              Additional Notes &amp; Project Remarks
+            </div>
+            <div id="pdfNotesContent" class="text-[11px] text-slate-800 whitespace-pre-wrap leading-relaxed flex-1 min-h-[115px]"></div>
+          </div>
+        </div>
+
+        <!-- Right: Conditional Front Elevation (ABOVE) + Top-Down Bay Runway Schematic -->
+        <div class="col-span-6 flex flex-col gap-2.5">
+          <!-- Conditional PDF Front Elevation (ONLY shown when 1 Bay & 1 Crane) -->
+          <div id="pdfFrontElevationBox" class="border border-slate-200 rounded-md overflow-hidden bg-white">
+            <div class="px-3 py-1.5 bg-slate-100 border-b border-slate-200 text-slate-900 flex items-center justify-between text-[10px] font-bold uppercase leading-none">
+              <span>Front Elevation</span>
+              <span id="pdfElevationBadge" class="font-mono text-hebener-blue">10t · Single Girder</span>
+            </div>
+            <div id="pdfFrontElevationContainer" class="bg-white p-1.5"></div>
+          </div>
+
+          <!-- PDF Top-Down Runway Schematic (Clean Light Header, Solid White Background) -->
+          <div class="border border-slate-200 rounded-md overflow-hidden flex-1 flex flex-col bg-white">
+            <div class="px-3 py-1.5 bg-slate-100 border-b border-slate-200 text-slate-900 flex items-center justify-between text-[10px] font-bold uppercase leading-none">
+              <span>Top-Down Bay Runway Schematic</span>
+              <span id="pdfBayCountBadge" class="font-mono text-hebener-blue">1 BAY</span>
+            </div>
+            <div id="pdfTopDownContainer" class="bg-white p-2.5 flex-1 flex flex-col justify-center space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PDF Footer -->
+    <div class="mt-4 pt-2 border-t border-slate-200 flex items-center justify-between">
+      <div id="pdfFooterLogo"></div>
+      <div class="text-right text-[10px] text-slate-700">
+        <span class="font-bold text-slate-900">&copy; Hebener Lifting Equipment LLC &mdash; All Rights Reserved</span>
+        <span class="mx-1 text-slate-300">|</span>
+        <span class="font-semibold text-hebener-blue">Hari Krishnan</span>
+        <span class="mx-1 text-slate-300">|</span>
+        <span class="font-mono">sales@hebener.ae</span>
+        <span class="mx-1 text-slate-300">|</span>
+        <span class="font-mono">+971 55 6330182</span>
+        <span class="mx-1 text-slate-300">|</span>
+        <span class="font-mono text-hebener-blue">www.hebener.ae</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-md"></div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Dropdown Options ----------
+      const SWL_OPTIONS = ['1t', '2t', '3.2t', '4t', '5t', '6.3t', '8t', '10t', '12.5t', '15t', '16t', '20t', '25t', '32t', '40t', '50t', '63t', '80t', '100t'];
+      const DUTY_OPTIONS = ['No Choice', 'M4', 'M5', 'M6'];
+      const TYPE_OPTIONS = ['Single Girder', 'Double Girder', 'No Choice'];
+      const ENV_OPTIONS = ['Indoor', 'Outdoor', 'Indoor/Outdoor'];
+      const TEMP_OPTIONS = ['45°C', '50°C with AC', '55°C with AC'];
+
+      // Exact HEBENER CRANES Inline SVG Logo Generator
+      function createHebenerLogoSvg(heightPx = 30) {
+        const widthPx = Math.round(heightPx * (276 / 68));
+        return `
+          <svg width="${widthPx}" height="${heightPx}" viewBox="0 0 276 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HEBENER CRANES">
+            <text x="2" y="39" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="900" font-style="italic" fill="#000000" letter-spacing="-1.2">HEBEN<tspan fill="#1D5BB8">ER</tspan></text>
+            <polygon points="5,48 172,48 166,64 0,64" fill="#1D5BB8" />
+            <text x="177" y="64" font-family="Inter, Arial, sans-serif" font-size="20.5" font-weight="900" fill="#000000" letter-spacing="1.4">CRANES</text>
+          </svg>
+        `;
+      }
+
+      function makeCrane(swl = '10t', duty = 'No Choice', type = 'Single Girder', env = 'Indoor', temp = '45°C', platform = false) {
+        return { name: '', swl, duty, type, env, temp, platform };
+      }
+
+      // ---------- Application State ----------
+      const state = {
+        customerName: '',
+        contactPerson: '',
+        projectName: '',
+        projectLocation: '',
+        telephoneNumber: '',
+        customerEmail: '',
+        notes: '',
+        bayCount: 1,
+        bays: [
+          {
+            id: 1,
+            name: '', // defaults to B1
+            span: 20,
+            liftingHeight: 8,
+            longTravel: 60,
+            craneCount: 1,
+            cranes: [
+              makeCrane('10t', 'No Choice', 'Single Girder', 'Indoor', '45°C', false),
+              makeCrane('20t', 'No Choice', 'Double Girder', 'Indoor', '45°C', false),
+              makeCrane('5t', 'No Choice', 'Single Girder', 'Indoor', '45°C', false),
+              makeCrane('10t', 'No Choice', 'Single Girder', 'Indoor', '45°C', false)
+            ]
+          },
+          {
+            id: 2,
+            name: '', // defaults to B2
+            span: 25,
+            liftingHeight: 10,
+            longTravel: 80,
+            craneCount: 1,
+            cranes: [
+              makeCrane('16t', 'No Choice', 'Double Girder', 'Indoor', '45°C', false),
+              makeCrane('10t', 'No Choice', 'Single Girder', 'Indoor', '45°C', false),
+              makeCrane('5t', 'No Choice', 'Single Girder', 'Indoor', '45°C', false),
+              makeCrane('10t', 'No Choice', 'Single Girder', 'Indoor', '45°C', false)
+            ]
+          }
+        ]
+      };
+
+      // ---------- DOM References ----------
+      const el = {
+        headerLogo: document.getElementById('headerLogo'),
+        footerLogo: document.getElementById('footerLogo'),
+        pdfLogo: document.getElementById('pdfLogo'),
+        pdfFooterLogo: document.getElementById('pdfFooterLogo'),
+
+        customerName: document.getElementById('customerName'),
+        contactPerson: document.getElementById('contactPerson'),
+        projectName: document.getElementById('projectName'),
+        projectLocation: document.getElementById('projectLocation'),
+        telephoneNumber: document.getElementById('telephoneNumber'),
+        customerEmail: document.getElementById('customerEmail'),
+        additionalNotes: document.getElementById('additionalNotes'),
+
+        baysInputContainer: document.getElementById('baysInputContainer'),
+        frontElevationCard: document.getElementById('frontElevationCard'),
+        elevationSummaryBadge: document.getElementById('elevationSummaryBadge'),
+        frontElevationSvg: document.getElementById('frontElevationSvg'),
+        topDownContainer: document.getElementById('topDownContainer'),
+        constellationBadge: document.getElementById('constellationBadge'),
+
+        printBtn: document.getElementById('printBtn'),
+        downloadPdfBtn: document.getElementById('downloadPdfBtn'),
+        toastContainer: document.getElementById('toastContainer'),
+
+        // PDF Export Elements
+        pdfExportSheet: document.getElementById('pdfExportSheet'),
+        pdfDate: document.getElementById('pdfDate'),
+        pdfAddressBlock: document.getElementById('pdfAddressBlock'),
+        pdfProjectBlock: document.getElementById('pdfProjectBlock'),
+        pdfScheduleContainer: document.getElementById('pdfScheduleContainer'),
+        pdfNotesContent: document.getElementById('pdfNotesContent'),
+        pdfFrontElevationBox: document.getElementById('pdfFrontElevationBox'),
+        pdfElevationBadge: document.getElementById('pdfElevationBadge'),
+        pdfFrontElevationContainer: document.getElementById('pdfFrontElevationContainer'),
+        pdfBayCountBadge: document.getElementById('pdfBayCountBadge'),
+        pdfTopDownContainer: document.getElementById('pdfTopDownContainer')
+      };
+
+      // ---------- Helpers & Engineering Constraints ----------
+      function parseSwl(swlStr) {
+        return parseFloat(String(swlStr).replace(/[^\d.]/g, '')) || 0;
+      }
+
+      // Auto-validate crane type based on SWL (>12.5t => Double Girder only) and Span (>=30m => no Single Girder)
+      function enforceCraneConstraints(bay, crane) {
+        const swlVal = parseSwl(crane.swl);
+        if (swlVal > 12.5) {
+          crane.type = 'Double Girder';
+        } else if (bay.span >= 30 && crane.type === 'Single Girder') {
+          crane.type = 'Double Girder';
+        }
+        if (crane.type !== 'Double Girder') {
+          crane.platform = false;
+        }
+      }
+
+      function enforceAllConstraints() {
+        state.bays.forEach(bay => {
+          bay.cranes.forEach(crane => enforceCraneConstraints(bay, crane));
+        });
+      }
+
+      function getBayLabel(bay) {
+        return bay.name.trim() || `B${bay.id}`;
+      }
+
+      function getCraneLabel(bay, craneIdx) {
+        const custom = bay.cranes[craneIdx].name.trim();
+        return custom || `${getBayLabel(bay)} C${craneIdx + 1}`;
+      }
+
+      function getActiveBays() {
+        return state.bays.slice(0, state.bayCount);
+      }
+
+      function shouldShowFrontElevation() {
+        return state.bayCount === 1 && state.bays[0].craneCount === 1;
+      }
+
+      function shortType(type) {
+        if (type === 'Single Girder') return 'SG';
+        if (type === 'Double Girder') return 'DG';
+        return 'No Choice';
+      }
+
+      function shortTemp(temp) {
+        if (temp === '50°C with AC') return '50°C/AC';
+        if (temp === '55°C with AC') return '55°C/AC';
+        return '45°C';
+      }
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getFormattedDate() {
+        const d = new Date();
+        return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+      }
+
+      function showToast(msg, variant = 'info') {
+        const styles = {
+          info: 'bg-slate-900 text-white border-hebener-blue',
+          success: 'bg-emerald-900 text-white border-emerald-400',
+          warning: 'bg-amber-900 text-white border-amber-400'
+        };
+        const t = document.createElement('div');
+        t.className = `toast-anim px-3.5 py-2.5 rounded-lg shadow-lg border-l-4 text-xs font-medium ${styles[variant] || styles.info}`;
+        t.textContent = msg;
+        el.toastContainer.appendChild(t);
+        setTimeout(() => {
+          t.style.opacity = '0';
+          t.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => t.remove(), 220);
+        }, 4500);
+      }
+
+      // ---------- Render Compact Nested Bay & Crane Inputs ----------
+      function renderBaysInput() {
+        enforceAllConstraints();
+        const activeBays = getActiveBays();
+        el.baysInputContainer.innerHTML = activeBays.map((bay, bIdx) => {
+          const craneRows = bay.cranes.slice(0, bay.craneCount).map((crane, cIdx) => {
+            const swlVal = parseSwl(crane.swl);
+            const forceDoubleOnly = swlVal > 12.5;
+            const disallowSingle = forceDoubleOnly || bay.span >= 30;
+            const isDG = crane.type === 'Double Girder';
+
+            return `
+              <tr class="border-t border-slate-200 hover:bg-slate-50/80">
+                <td class="py-1 px-1">
+                  <input type="text" value="${escapeHtml(crane.name)}" placeholder="Enter crane name" data-bay="${bIdx}" data-crane="${cIdx}" data-field="name" class="crane-text-input w-full px-1.5 py-1 text-[11px] font-mono font-bold text-slate-900 bg-white border border-slate-300 rounded focus:ring-1 focus:ring-hebener-blue outline-none" />
+                </td>
+                <td class="py-1 px-1">
+                  <select data-bay="${bIdx}" data-crane="${cIdx}" data-field="swl" class="crane-select w-full px-1 py-1 text-[11px] font-mono font-bold text-hebener-blue bg-white border border-slate-300 rounded focus:ring-1 focus:ring-hebener-blue outline-none tabular-nums">
+                    ${SWL_OPTIONS.map(opt => `<option value="${opt}" ${crane.swl === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                  </select>
+                </td>
+                <td class="py-1 px-1">
+                  <select data-bay="${bIdx}" data-crane="${cIdx}" data-field="duty" class="crane-select w-full px-1 py-1 text-[11px] font-mono font-semibold text-slate-800 bg-white border border-slate-300 rounded focus:ring-1 focus:ring-hebener-blue outline-none">
+                    ${DUTY_OPTIONS.map(opt => `<option value="${opt}" ${crane.duty === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                  </select>
+                </td>
+                <td class="py-1 px-1">
+                  <select data-bay="${bIdx}" data-crane="${cIdx}" data-field="type" class="crane-select w-full px-1 py-1 text-[11px] font-semibold text-slate-800 bg-white border border-slate-300 rounded focus:ring-1 focus:ring-hebener-blue outline-none">
+                    ${TYPE_OPTIONS.map(opt => {
+                      const disabled = (opt === 'Single Girder' && disallowSingle) || (opt === 'No Choice' && forceDoubleOnly);
+                      return `<option value="${opt}" ${crane.type === opt ? 'selected' : ''} ${disabled ? 'disabled' : ''}>${opt}</option>`;
+                    }).join('')}
+                  </select>
+                </td>
+                <td class="py-1 px-1 text-center">
+                  <label class="inline-flex items-center justify-center gap-1 ${isDG ? 'cursor-pointer text-slate-800' : 'cursor-not-allowed text-slate-300'} select-none text-[11px] font-semibold">
+                    <input type="checkbox" data-bay="${bIdx}" data-crane="${cIdx}" class="crane-platform-chk w-3.5 h-3.5 rounded accent-hebener-blue ${isDG ? 'cursor-pointer' : 'cursor-not-allowed'}" ${crane.platform && isDG ? 'checked' : ''} ${isDG ? '' : 'disabled'} />
+                    <span>Platform</span>
+                  </label>
+                </td>
+                <td class="py-1 px-1">
+                  <select data-bay="${bIdx}" data-crane="${cIdx}" data-field="env" class="crane-select w-full px-1 py-1 text-[11px] font-semibold text-slate-800 bg-white border border-slate-300 rounded focus:ring-1 focus:ring-hebener-blue outline-none">
+                    ${ENV_OPTIONS.map(opt => `<option value="${opt}" ${crane.env === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                  </select>
+                </td>
+                <td class="py-1 px-1">
+                  <select data-bay="${bIdx}" data-crane="${cIdx}" data-field="temp" class="crane-select w-full px-1 py-1 text-[11px] font-mono font-semibold text-slate-800 bg-white border border-slate-300 rounded focus:ring-1 focus:ring-hebener-blue outline-none">
+                    ${TEMP_OPTIONS.map(opt => `<option value="${opt}" ${crane.temp === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                  </select>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+          return `
+            <div class="bg-white rounded-lg border border-slate-200 shadow-xs overflow-hidden">
+              <!-- Compact Bay Header Row -->
+              <div class="px-2.5 py-2 bg-slate-900 text-white grid grid-cols-2 sm:grid-cols-12 gap-2 items-end">
+                <div class="sm:col-span-3">
+                  <label class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-300 mb-0.5">Bay ${bay.id} Name</label>
+                  <input type="text" value="${escapeHtml(bay.name)}" placeholder="Enter bay name" data-bay="${bIdx}" data-bay-field="name" class="bay-header-input w-full px-2 py-1 text-xs font-mono font-bold text-slate-900 bg-white rounded border border-slate-600 focus:ring-1 focus:ring-hebener-yellow outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-300 mb-0.5">Span (m)</label>
+                  <input type="number" min="4" max="50" step="0.5" value="${bay.span}" data-bay="${bIdx}" data-bay-field="span" class="bay-header-input w-full px-2 py-1 text-xs font-mono font-bold text-slate-900 bg-white rounded border border-slate-600 focus:ring-1 focus:ring-hebener-yellow outline-none tabular-nums" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-300 mb-0.5">Lifting Ht / HOL (m)</label>
+                  <input type="number" min="3" max="40" step="0.5" value="${bay.liftingHeight}" data-bay="${bIdx}" data-bay-field="liftingHeight" class="bay-header-input w-full px-2 py-1 text-xs font-mono font-bold text-slate-900 bg-white rounded border border-slate-600 focus:ring-1 focus:ring-hebener-yellow outline-none tabular-nums" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-300 mb-0.5">Long Travel (m)</label>
+                  <input type="number" min="10" max="300" step="1" value="${bay.longTravel}" data-bay="${bIdx}" data-bay-field="longTravel" class="bay-header-input w-full px-2 py-1 text-xs font-mono font-bold text-slate-900 bg-white rounded border border-slate-600 focus:ring-1 focus:ring-hebener-yellow outline-none tabular-nums" />
+                </div>
+                <div class="col-span-2 sm:col-span-2">
+                  <label class="block text-[9.5px] font-bold uppercase tracking-wider text-hebener-yellow mb-0.5">Cranes in Bay</label>
+                  <select data-bay="${bIdx}" class="bay-crane-count w-full px-2 py-1 text-xs font-mono font-bold text-slate-900 bg-amber-50 rounded border border-hebener-yellow focus:ring-1 focus:ring-hebener-yellow outline-none">
+                    ${[1, 2, 3, 4].map(n => `<option value="${n}" ${bay.craneCount === n ? 'selected' : ''}>${n}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <!-- Nested Compact Crane Table -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-100 text-[9.5px] font-bold uppercase tracking-wider text-slate-600">
+                      <th class="py-1.5 px-1 w-[14%]">Crane Name</th>
+                      <th class="py-1.5 px-1 w-[10%]">SWL</th>
+                      <th class="py-1.5 px-1 w-[13%]">Crane Duty</th>
+                      <th class="py-1.5 px-1 w-[18%]">Type</th>
+                      <th class="py-1.5 px-1 w-[12%] text-center">Platform</th>
+                      <th class="py-1.5 px-1 w-[17%]">Environment</th>
+                      <th class="py-1.5 px-1 w-[16%]">Ambient Temp</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${craneRows}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Bind Bay Header Events
+        el.baysInputContainer.querySelectorAll('.bay-header-input').forEach(inp => {
+          inp.addEventListener('input', (e) => {
+            const bIdx = parseInt(e.target.dataset.bay, 10);
+            const field = e.target.dataset.bayField;
+            if (field === 'name') {
+              state.bays[bIdx].name = e.target.value;
+            } else {
+              const val = parseFloat(e.target.value);
+              if (!isNaN(val) && val > 0) {
+                const prevSpan = state.bays[bIdx].span;
+                state.bays[bIdx][field] = val;
+                if (field === 'span' && ((prevSpan < 30 && val >= 30) || (prevSpan >= 30 && val < 30))) {
+                  enforceAllConstraints();
+                  // Re-render crane rows to update disabled options without losing focus on span input
+                  const activeFocus = e.target;
+                  const selStart = activeFocus.selectionStart;
+                  renderBaysInput();
+                  const newInp = el.baysInputContainer.querySelector(`.bay-header-input[data-bay="${bIdx}"][data-bay-field="span"]`);
+                  if (newInp) {
+                    newInp.focus();
+                    try { newInp.setSelectionRange(selStart, selStart); } catch (_) {}
+                  }
+                }
+              }
+            }
+            renderAllOutputs();
+          });
+        });
+
+        el.baysInputContainer.querySelectorAll('.bay-crane-count').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            const bIdx = parseInt(e.target.dataset.bay, 10);
+            state.bays[bIdx].craneCount = parseInt(e.target.value, 10);
+            renderBaysInput();
+            renderAllOutputs();
+          });
+        });
+
+        // Bind Crane Row Events
+        el.baysInputContainer.querySelectorAll('.crane-text-input').forEach(inp => {
+          inp.addEventListener('input', (e) => {
+            const bIdx = parseInt(e.target.dataset.bay, 10);
+            const cIdx = parseInt(e.target.dataset.crane, 10);
+            state.bays[bIdx].cranes[cIdx].name = e.target.value;
+            renderAllOutputs();
+          });
+        });
+
+        el.baysInputContainer.querySelectorAll('.crane-select').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            const bIdx = parseInt(e.target.dataset.bay, 10);
+            const cIdx = parseInt(e.target.dataset.crane, 10);
+            const field = e.target.dataset.field;
+            state.bays[bIdx].cranes[cIdx][field] = e.target.value;
+            if (field === 'swl' || field === 'type') {
+              enforceCraneConstraints(state.bays[bIdx], state.bays[bIdx].cranes[cIdx]);
+              renderBaysInput();
+            }
+            renderAllOutputs();
+          });
+        });
+
+        el.baysInputContainer.querySelectorAll('.crane-platform-chk').forEach(chk => {
+          chk.addEventListener('change', (e) => {
+            const bIdx = parseInt(e.target.dataset.bay, 10);
+            const cIdx = parseInt(e.target.dataset.crane, 10);
+            state.bays[bIdx].cranes[cIdx].platform = e.target.checked;
+            renderAllOutputs();
+          });
+        });
+      }
+
+      // ---------- Build Dynamic Front Elevation SVG (ONLY for 1 Bay & 1 Crane) ----------
+      function buildFrontElevationSvgMarkup() {
+        const bay = state.bays[0];
+        const crane = bay.cranes[0];
+        const isDG = crane.type === 'Double Girder';
+        const hasPlatform = isDG && crane.platform;
+
+        // Girder geometry
+        const girderX = 108;
+        const girderW = 464;
+        const girderY = isDG ? 54 : 58;
+        const girderH = 30;
+
+        // Double girder back girder shadow/offset + top-running crab vs Single girder underhung hoist
+        const girderGraphic = isDG
+          ? `
+            <!-- Rear Box Girder (Double Girder Representation) -->
+            <rect x="${girderX + 6}" y="${girderY - 8}" width="${girderW - 12}" height="10" rx="1.5" fill="#D99B00" stroke="#0F172A" stroke-width="1.2" />
+            <!-- Top-Running Crab Trolley -->
+            <rect x="176" y="${girderY - 22}" width="56" height="16" rx="2" fill="#1D5BB8" stroke="#0F172A" stroke-width="1.4" />
+            <rect x="184" y="${girderY - 27}" width="18" height="6" rx="1" fill="#0F172A" />
+            <circle cx="184" cy="${girderY - 6}" r="3.5" fill="#0F172A" />
+            <circle cx="224" cy="${girderY - 6}" r="3.5" fill="#0F172A" />
+            <!-- Front Main Yellow Box Girder -->
+            <rect x="${girderX}" y="${girderY}" width="${girderW}" height="${girderH}" rx="2" fill="#F5B800" stroke="#0F172A" stroke-width="1.6" />
+          `
+          : `
+            <!-- Single Yellow Box Girder -->
+            <rect x="${girderX}" y="${girderY}" width="${girderW}" height="${girderH}" rx="2" fill="#F5B800" stroke="#0F172A" stroke-width="1.6" />
+            <!-- Underhung Hoist Trolley -->
+            <rect x="184" y="${girderY + girderH}" width="42" height="14" rx="2" fill="#1D5BB8" stroke="#0F172A" stroke-width="1.3" />
+          `;
+
+        // Service Platform & Safety Handrail (when Double Girder + Platform checked)
+        const platformGraphic = hasPlatform
+          ? `
+            <!-- Service Walkway Deck -->
+            <rect x="${girderX + 12}" y="${girderY + girderH - 2}" width="${girderW - 24}" height="5" fill="#94A3B8" stroke="#334155" stroke-width="1" />
+            <!-- Safety Handrail Posts & Rails -->
+            <line x1="${girderX + 14}" y1="${girderY - 14}" x2="${girderX + girderW - 14}" y2="${girderY - 14}" stroke="#334155" stroke-width="1.3" />
+            <line x1="${girderX + 14}" y1="${girderY - 7}" x2="${girderX + girderW - 14}" y2="${girderY - 7}" stroke="#334155" stroke-width="1" />
+            ${[122, 178, 234, 290, 346, 402, 458, 514, 558].map(px => `<line x1="${px}" y1="${girderY - 14}" x2="${px}" y2="${girderY}" stroke="#334155" stroke-width="1.1" />`).join('')}
+            <rect x="444" y="${girderY - 27}" width="112" height="15" rx="3" fill="#EFF6FF" stroke="#1D5BB8" stroke-width="0.9" />
+            <text x="500" y="${girderY - 19.5}" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#1D5BB8">SERVICE PLATFORM</text>
+          `
+          : '';
+
+        const ropeStartY = isDG ? girderY + girderH : girderY + girderH + 14;
+
+        return `
+          <defs>
+            <marker id="elevArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D5BB8" />
+            </marker>
+            <pattern id="elevColHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#94A3B8" stroke-width="1.2" />
+            </pattern>
+          </defs>
+
+          <!-- Floor Line -->
+          <line x1="36" y1="194" x2="644" y2="194" stroke="#334155" stroke-width="2" />
+          <rect x="36" y="194" width="608" height="6" fill="#E2E8F0" />
+
+          <!-- Runway Columns -->
+          <rect x="82" y="34" width="16" height="160" fill="url(#elevColHatch)" stroke="#475569" stroke-width="1.4" />
+          <rect x="582" y="34" width="16" height="160" fill="url(#elevColHatch)" stroke="#475569" stroke-width="1.4" />
+
+          <!-- Corbels -->
+          <polygon points="98,92 116,92 116,102 98,112" fill="#64748B" stroke="#334155" stroke-width="1.1" />
+          <polygon points="582,92 564,92 564,102 582,112" fill="#64748B" stroke="#334155" stroke-width="1.1" />
+
+          <!-- Runway Rails -->
+          <rect x="104" y="85" width="9" height="7" fill="#334155" />
+          <rect x="567" y="85" width="9" height="7" fill="#334155" />
+
+          <!-- SPAN Dimension Line with Actual Value -->
+          <line x1="108.5" y1="12" x2="108.5" y2="83" stroke="#1D5BB8" stroke-width="0.9" stroke-dasharray="3 2" />
+          <line x1="571.5" y1="12" x2="571.5" y2="83" stroke="#1D5BB8" stroke-width="0.9" stroke-dasharray="3 2" />
+          <line x1="112" y1="18" x2="568" y2="18" stroke="#1D5BB8" stroke-width="1.4" marker-start="url(#elevArrowBlue)" marker-end="url(#elevArrowBlue)" />
+          <rect x="292" y="9" width="96" height="18" rx="3" fill="#EFF6FF" stroke="#1D5BB8" stroke-width="1" />
+          <text x="340" y="18" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1D5BB8">Span: ${bay.span} m</text>
+
+          <!-- End Carriages -->
+          <rect x="100" y="75" width="16" height="10" rx="1.5" fill="#475569" stroke="#334155" stroke-width="1.1" />
+          <rect x="564" y="75" width="16" height="10" rx="1.5" fill="#475569" stroke="#334155" stroke-width="1.1" />
+
+          <!-- Crane Girder + Trolley/Crab -->
+          ${girderGraphic}
+
+          <!-- Optional Platform & Handrail -->
+          ${platformGraphic}
+
+          <!-- HEBENER CRANES Logo neatly fitted INSIDE the yellow crane girder -->
+          <g transform="translate(292, ${girderY + 4}) scale(0.35)">
+            <text x="0" y="38" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="900" font-style="italic" fill="#000000" letter-spacing="-1.2">HEBEN<tspan fill="#1D5BB8">ER</tspan></text>
+            <polygon points="3,47 170,47 164,63 -2,63" fill="#1D5BB8" />
+            <text x="175" y="63" font-family="Inter, Arial, sans-serif" font-size="20.5" font-weight="900" fill="#000000" letter-spacing="1.4">CRANES</text>
+          </g>
+
+          <!-- Wire Ropes & Hook Block -->
+          <line x1="199" y1="${ropeStartY}" x2="199" y2="128" stroke="#334155" stroke-width="1.6" />
+          <line x1="211" y1="${ropeStartY}" x2="211" y2="128" stroke="#334155" stroke-width="1.6" />
+          <rect x="193" y="128" width="24" height="16" rx="2.5" fill="#F5B800" stroke="#334155" stroke-width="1.3" />
+          <line x1="195" y1="136" x2="215" y2="136" stroke="#334155" stroke-width="1.4" />
+          <!-- Forged Hook -->
+          <path d="M 205 144 L 205 151 C 205 156, 211 157, 211 162 C 211 166, 206 168, 203 167 C 200 166, 199 164, 200 161" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" />
+
+          <!-- SWL Load Badge (Clean Light Style, Properly Centered) -->
+          <rect x="128" y="129" width="56" height="19" rx="3" fill="#EFF6FF" stroke="#1D5BB8" stroke-width="1" />
+          <text x="156" y="138.5" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#1D5BB8">${escapeHtml(crane.swl)}</text>
+
+          <!-- LIFTING HEIGHT (UNDER HOOK) Dimension Line with Actual Value -->
+          <line x1="210" y1="166" x2="544" y2="166" stroke="#1D5BB8" stroke-width="0.9" stroke-dasharray="3 2" />
+          <line x1="538" y1="168" x2="538" y2="191" stroke="#1D5BB8" stroke-width="1.4" marker-start="url(#elevArrowBlue)" marker-end="url(#elevArrowBlue)" />
+          <rect x="336" y="169" width="194" height="19" rx="3" fill="#EFF6FF" stroke="#1D5BB8" stroke-width="1" />
+          <text x="433" y="178.5" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1D5BB8">Lifting Height (Under Hook): ${bay.liftingHeight} m</text>
+        `;
+      }
+
+      // ---------- Build Proportional Top-Down Bay Runway HTML+SVG (Full Names + Span Visual Arrow) ----------
+      function buildTopDownBaysHtml(prefix = 'scr') {
+        const activeBays = getActiveBays();
+
+        return activeBays.map((bay) => {
+          const bayLabel = escapeHtml(getBayLabel(bay));
+          const svgW = 680;
+          const leftDimSpace = 58; // Dedicated space on left for vertical Span dimension arrow
+          const rightPad = 14;
+          const maxRunwayW = svgW - leftDimSpace - rightPad; // 608px
+
+          // Proportional visual scaling:
+          // Long Travel (15m–150m -> 55%–100% of available runway width)
+          const ltNorm = (clamp(bay.longTravel, 15, 150) - 15) / (150 - 15);
+          const runwayW = Math.round(maxRunwayW * (0.55 + ltNorm * 0.45));
+          const runwayX = leftDimSpace + Math.round((maxRunwayW - runwayW) / 2);
+
+          // Span (8m–45m -> 90px–152px height)
+          const spanNorm = (clamp(bay.span, 8, 45) - 8) / (45 - 8);
+          const bayH = Math.round(90 + spanNorm * 62);
+
+          const yTop = 10;
+          const yBot = yTop + bayH;
+          const yMid = yTop + bayH / 2;
+          const railTop = yTop + 10;
+          const railBot = yBot - 10;
+          const ltY = yBot + 17;
+          const svgH = ltY + 15;
+          const arrowId = `${prefix}Arrow_${bay.id}`;
+
+          // Vertical Span Dimension Arrow on the left of the bay runway
+          const dimX = runwayX - 16;
+          let svgInner = `
+            <defs>
+              <marker id="${arrowId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D5BB8" />
+              </marker>
+            </defs>
+
+            <!-- Vertical Crane Span Visual Dimension Arrow -->
+            <line x1="${dimX - 5}" y1="${railTop}" x2="${runwayX}" y2="${railTop}" stroke="#1D5BB8" stroke-width="0.9" stroke-dasharray="2 2" />
+            <line x1="${dimX - 5}" y1="${railBot}" x2="${runwayX}" y2="${railBot}" stroke="#1D5BB8" stroke-width="0.9" stroke-dasharray="2 2" />
+            <line x1="${dimX}" y1="${railTop + 3}" x2="${dimX}" y2="${railBot - 3}" stroke="#1D5BB8" stroke-width="1.4" marker-start="url(#${arrowId})" marker-end="url(#${arrowId})" />
+            <g transform="translate(${dimX - 11}, ${yMid}) rotate(-90)">
+              <rect x="-38" y="-8.5" width="76" height="17" rx="3" fill="#EFF6FF" stroke="#1D5BB8" stroke-width="0.9" />
+              <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#1D5BB8">Span: ${bay.span} m</text>
+            </g>
+
+            <!-- Bay Floor & Runway Rails -->
+            <rect x="${runwayX}" y="${yTop}" width="${runwayW}" height="${bayH}" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+            <line x1="${runwayX}" y1="${railTop}" x2="${runwayX + runwayW}" y2="${railTop}" stroke="#334155" stroke-width="2.6" />
+            <line x1="${runwayX}" y1="${railBot}" x2="${runwayX + runwayW}" y2="${railBot}" stroke="#334155" stroke-width="2.6" />
+          `;
+
+          // Cranes on Runway (ONLY Crane Name & SWL Capacity, no truncation, properly centered)
+          const count = bay.craneCount;
+          const padX = Math.min(40, runwayW * 0.11);
+          const usableW = runwayW - padX * 2;
+          const step = usableW / (count + 1);
+
+          for (let i = 0; i < count; i++) {
+            const crane = bay.cranes[i];
+            const rawName = getCraneLabel(bay, i);
+            const cLabel = escapeHtml(rawName);
+            const cx = runwayX + padX + step * (i + 1);
+            const gY = railTop - 4;
+            const gH = railBot - railTop + 8;
+
+            if (crane.type === 'Double Girder') {
+              svgInner += `
+                <rect x="${cx - 13}" y="${gY}" width="8.5" height="${gH}" rx="1.5" fill="#F5B800" stroke="#475569" stroke-width="1.1" />
+                <rect x="${cx + 4.5}" y="${gY}" width="8.5" height="${gH}" rx="1.5" fill="#F5B800" stroke="#475569" stroke-width="1.1" />
+                ${crane.platform ? `<rect x="${cx + 13}" y="${gY + 3}" width="4.5" height="${gH - 6}" fill="#94A3B8" stroke="#475569" stroke-width="0.9" />` : ''}
+                <rect x="${cx - 9}" y="${yMid - 9}" width="18" height="18" rx="2" fill="#1D5BB8" stroke="#334155" stroke-width="1" />
+              `;
+            } else if (crane.type === 'Single Girder') {
+              svgInner += `
+                <rect x="${cx - 5.5}" y="${gY}" width="11" height="${gH}" rx="1.5" fill="#F5B800" stroke="#475569" stroke-width="1.1" />
+                <rect x="${cx - 7.5}" y="${yMid - 7.5}" width="15" height="15" rx="2" fill="#1D5BB8" stroke="#334155" stroke-width="1" />
+              `;
+            } else {
+              svgInner += `
+                <rect x="${cx - 8}" y="${gY}" width="16" height="${gH}" rx="2" fill="#DBEAFE" stroke="#1D5BB8" stroke-width="1.3" stroke-dasharray="4 2" />
+              `;
+            }
+
+            // Dynamic width badge so full Crane Name + SWL never truncates
+            const estTextW = Math.max(rawName.length * 5.8 + 18, 66);
+            const badgeW = Math.min(estTextW, Math.max(78, step - 4));
+            const badgeH = 32;
+            const bx = cx - badgeW / 2;
+            const by = yMid - badgeH / 2;
+
+            svgInner += `
+              <rect x="${bx}" y="${by}" width="${badgeW}" height="${badgeH}" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" />
+              <text x="${cx}" y="${by + 10.5}" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-size="8.8" font-weight="800" fill="#0F172A">${cLabel}</text>
+              <text x="${cx}" y="${by + 22.5}" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="800" fill="#1D5BB8">${escapeHtml(crane.swl)}</text>
+            `;
+          }
+
+          // Bottom Long Travel Dimension Arrow (Clean Light Pill, Properly Centered)
+          svgInner += `
+            <line x1="${runwayX + 4}" y1="${ltY}" x2="${runwayX + runwayW - 4}" y2="${ltY}" stroke="#1D5BB8" stroke-width="1.3" marker-start="url(#${arrowId})" marker-end="url(#${arrowId})" />
+            <rect x="${runwayX + runwayW / 2 - 52}" y="${ltY - 9}" width="104" height="18" rx="3" fill="#EFF6FF" stroke="#1D5BB8" stroke-width="0.9" />
+            <text x="${runwayX + runwayW / 2}" y="${ltY}" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#1D5BB8">LT: ${bay.longTravel} m</text>
+          `;
+
+          return `
+            <div class="w-full">
+              <!-- Flexible Full-Name Bay Header Strip (Light Readable Pill, No Black Background) -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5 px-1">
+                <div class="px-2.5 py-1 rounded bg-blue-50 border border-blue-200 text-hebener-blue text-[11px] font-extrabold tracking-tight leading-none break-words max-w-full">
+                  ${bayLabel}
+                </div>
+                <div class="px-2.5 py-1 rounded bg-slate-50 border border-slate-200 text-slate-800 font-mono text-[10px] font-bold leading-none shrink-0">
+                  Span: ${bay.span} m &nbsp;|&nbsp; HOL: ${bay.liftingHeight} m &nbsp;|&nbsp; LT: ${bay.longTravel} m
+                </div>
+              </div>
+              <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto block select-none bg-white" xmlns="http://www.w3.org/2000/svg">
+                ${svgInner}
+              </svg>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ---------- Render Screen Visuals + Sync PDF Export Sheet ----------
+      function renderAllOutputs() {
+        enforceAllConstraints();
+        const activeBays = getActiveBays();
+        const totalCranes = activeBays.reduce((sum, b) => sum + b.craneCount, 0);
+        const bayBadgeText = `${state.bayCount} ${state.bayCount === 1 ? 'BAY' : 'BAYS'} · ${totalCranes} ${totalCranes === 1 ? 'CRANE' : 'CRANES'}`;
+        el.constellationBadge.textContent = bayBadgeText;
+
+        // Conditional Front Elevation (ONLY when 1 Bay & 1 Crane)
+        const showElev = shouldShowFrontElevation();
+        if (showElev) {
+          const c = state.bays[0].cranes[0];
+          const elevText = `${c.swl} · ${c.type}${c.type === 'Double Girder' && c.platform ? ' · Platform' : ''}`;
+          const elevMarkup = buildFrontElevationSvgMarkup();
+
+          el.frontElevationCard.classList.remove('hidden');
+          el.elevationSummaryBadge.textContent = elevText;
+          el.frontElevationSvg.innerHTML = elevMarkup;
+
+          el.pdfFrontElevationBox.classList.remove('hidden');
+          el.pdfElevationBadge.textContent = elevText;
+          el.pdfFrontElevationContainer.innerHTML = `<svg viewBox="0 0 680 215" class="w-full h-auto block bg-white" xmlns="http://www.w3.org/2000/svg">${elevMarkup}</svg>`;
+        } else {
+          el.frontElevationCard.classList.add('hidden');
+          el.pdfFrontElevationBox.classList.add('hidden');
+        }
+
+        // Top-Down Runway Schematic (Screen + PDF, Clean White Background, Full Names, Span Arrows)
+        el.topDownContainer.innerHTML = buildTopDownBaysHtml('scr');
+        el.pdfBayCountBadge.textContent = bayBadgeText;
+        el.pdfTopDownContainer.innerHTML = buildTopDownBaysHtml('pdf');
+
+        // Sync PDF Real-Address Style Customer & Project Block
+        el.pdfDate.textContent = getFormattedDate();
+
+        const custName = state.customerName.trim();
+        const contact = state.contactPerson.trim();
+        const location = state.projectLocation.trim();
+        const phone = state.telephoneNumber.trim();
+        const email = state.customerEmail.trim();
+        const projName = state.projectName.trim();
+
+        const addressLines = [];
+        addressLines.push(
+          `<div class="text-[9px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Customer &amp; Site Address</div>`
+        );
+        addressLines.push(
+          `<div class="text-[12.5px] font-extrabold text-slate-900">${custName ? escapeHtml(custName) : '<span class="text-slate-400 font-semibold">Customer Name Not Specified</span>'}</div>`
+        );
+        if (contact) {
+          addressLines.push(`<div class="text-slate-800"><span class="font-semibold text-slate-600">Attn:</span> ${escapeHtml(contact)}</div>`);
+        }
+        if (location) {
+          addressLines.push(`<div class="text-slate-800"><span class="font-semibold text-slate-600">Location:</span> ${escapeHtml(location)}</div>`);
+        }
+        const contactParts = [];
+        if (phone) contactParts.push(`<span><span class="font-semibold text-slate-600">Tel:</span> <span class="font-mono">${escapeHtml(phone)}</span></span>`);
+        if (email) contactParts.push(`<span><span class="font-semibold text-slate-600">Email:</span> <span class="font-mono text-hebener-blue">${escapeHtml(email)}</span></span>`);
+        if (contactParts.length > 0) {
+          addressLines.push(`<div class="text-slate-800">${contactParts.join(' &nbsp;|&nbsp; ')}</div>`);
+        }
+        el.pdfAddressBlock.innerHTML = addressLines.join('');
+
+        el.pdfProjectBlock.innerHTML = `
+          <div class="text-[9px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">Project Reference</div>
+          <div class="text-[12px] font-extrabold text-hebener-blue">${projName ? escapeHtml(projName) : '<span class="text-slate-400 font-semibold">Project Not Specified</span>'}</div>
+          ${location ? `<div class="text-[10.5px] font-semibold text-slate-700">${escapeHtml(location)}</div>` : ''}
+        `;
+
+        // Sync Bay-Separated PDF Technical Schedule (Clean Light Header Bar, No Black Background/Borders)
+        el.pdfScheduleContainer.innerHTML = activeBays.map((bay) => {
+          const bayLabel = escapeHtml(getBayLabel(bay));
+          const cranes = bay.cranes.slice(0, bay.craneCount);
+          const rows = cranes.map((c, idx) => {
+            const cLabel = escapeHtml(getCraneLabel(bay, idx));
+            const platText = c.type === 'Double Girder' ? (c.platform ? 'Yes' : 'No') : '—';
+            return `
+              <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}">
+                <td class="py-1.5 px-1.5 font-mono font-bold text-slate-900 border-r border-slate-200">${cLabel}</td>
+                <td class="py-1.5 px-1.5 font-mono font-bold text-hebener-blue border-r border-slate-200">${c.swl}</td>
+                <td class="py-1.5 px-1.5 font-mono font-semibold text-slate-800 border-r border-slate-200">${c.duty}</td>
+                <td class="py-1.5 px-1.5 font-semibold text-slate-800 border-r border-slate-200">${c.type}</td>
+                <td class="py-1.5 px-1.5 font-semibold text-slate-700 border-r border-slate-200">${c.env}</td>
+                <td class="py-1.5 px-1.5 font-mono font-semibold text-slate-700 border-r border-slate-200">${shortTemp(c.temp)}</td>
+                <td class="py-1.5 px-1.5 font-semibold ${c.type === 'Double Girder' && c.platform ? 'text-emerald-700' : 'text-slate-500'}">${platText}</td>
+              </tr>
+            `;
+          }).join('');
+
+          return `
+            <div class="border border-slate-200 rounded-md overflow-hidden">
+              <!-- Clean Light Bay Header Bar (Full Bay Name + Dimensions) -->
+              <div class="px-2.5 py-1.5 bg-blue-50 border-b border-blue-200 flex flex-wrap items-center justify-between gap-2 leading-none">
+                <span class="text-[10.5px] font-extrabold text-hebener-blue break-words">${bayLabel}</span>
+                <span class="font-mono text-[9.5px] font-bold text-slate-700 shrink-0">Span: ${bay.span} m &nbsp;|&nbsp; HOL: ${bay.liftingHeight} m &nbsp;|&nbsp; LT: ${bay.longTravel} m</span>
+              </div>
+              <!-- Crane Details Table for This Bay -->
+              <table class="w-full text-left border-collapse text-[10px]">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-700 uppercase text-[8.5px] font-bold border-b border-slate-200">
+                    <th class="py-1.5 px-1.5 border-r border-slate-200">Crane Name</th>
+                    <th class="py-1.5 px-1.5 border-r border-slate-200">SWL</th>
+                    <th class="py-1.5 px-1.5 border-r border-slate-200">Crane Duty</th>
+                    <th class="py-1.5 px-1.5 border-r border-slate-200">Type</th>
+                    <th class="py-1.5 px-1.5 border-r border-slate-200">Environment</th>
+                    <th class="py-1.5 px-1.5 border-r border-slate-200">Ambient Temp</th>
+                    <th class="py-1.5 px-1.5">Platform</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${rows}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }).join('');
+
+        // Sync Additional Notes
+        el.pdfNotesContent.textContent = state.notes.trim() || 'No additional project remarks specified.';
+      }
+
+      // ---------- Direct A4 Landscape PDF Generator ----------
+      async function generatePdfFile() {
+        renderAllOutputs();
+
+        if (typeof window.html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
+          showToast('PDF library still loading — opening Print dialog instead.', 'warning');
+          window.print();
+          return false;
+        }
+
+        try {
+          const canvas = await window.html2canvas(el.pdfExportSheet, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#ffffff',
+            width: 1122,
+            windowWidth: 1122
+          });
+
+          const imgData = canvas.toDataURL('image/png');
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({
+            orientation: 'landscape',
+            unit: 'mm',
+            format: 'a4'
+          });
+
+          const pageW = pdf.internal.pageSize.getWidth();
+          const pageH = pdf.internal.pageSize.getHeight();
+          const imgProps = pdf.getImageProperties(imgData);
+          const ratio = Math.min((pageW - 10) / imgProps.width, (pageH - 10) / imgProps.height);
+          const renderW = imgProps.width * ratio;
+          const renderH = imgProps.height * ratio;
+          const offsetX = (pageW - renderW) / 2;
+          const offsetY = (pageH - renderH) / 2;
+
+          pdf.addImage(imgData, 'PNG', offsetX, offsetY, renderW, renderH);
+
+          const fileName = 'Hebener_Crane_Input_Sheet.pdf';
+          pdf.save(fileName);
+          return fileName;
+        } catch (err) {
+          showToast('Direct PDF generation encountered an issue. Opening Print / Save as PDF.', 'warning');
+          window.print();
+          return false;
+        }
+      }
+
+      // ---------- Bind Events ----------
+      function bindEvents() {
+        [
+          [el.customerName, 'customerName'],
+          [el.contactPerson, 'contactPerson'],
+          [el.projectName, 'projectName'],
+          [el.projectLocation, 'projectLocation'],
+          [el.telephoneNumber, 'telephoneNumber'],
+          [el.customerEmail, 'customerEmail'],
+          [el.additionalNotes, 'notes']
+        ].forEach(([input, key]) => {
+          input.addEventListener('input', (e) => {
+            state[key] = e.target.value;
+            renderAllOutputs();
+          });
+        });
+
+        // 1 Bay / 2 Bays Toggle
+        document.querySelectorAll('.bay-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.bayCount = parseInt(btn.dataset.bayMode, 10);
+            document.querySelectorAll('.bay-mode-btn').forEach(b => {
+              const active = parseInt(b.dataset.bayMode, 10) === state.bayCount;
+              b.className = `bay-mode-btn py-1 text-xs font-bold rounded transition cursor-pointer ${
+                active ? 'bg-hebener-blue text-white' : 'text-slate-700 hover:text-slate-900'
+              }`;
+            });
+            renderBaysInput();
+            renderAllOutputs();
+          });
+        });
+
+        // Print Button
+        el.printBtn.addEventListener('click', () => {
+          renderAllOutputs();
+          window.print();
+        });
+
+        // Download PDF Button
+        el.downloadPdfBtn.addEventListener('click', async () => {
+          el.downloadPdfBtn.disabled = true;
+          const fileName = await generatePdfFile();
+          el.downloadPdfBtn.disabled = false;
+          if (fileName) {
+            showToast(`Downloaded ${fileName} (A4 Landscape).`, 'success');
+          }
+        });
+      }
+
+      // ---------- Initialize ----------
+      el.headerLogo.innerHTML = createHebenerLogoSvg(32);
+      el.footerLogo.innerHTML = createHebenerLogoSvg(22);
+      el.pdfLogo.innerHTML = createHebenerLogoSvg(32);
+      el.pdfFooterLogo.innerHTML = createHebenerLogoSvg(22);
+
+      bindEvents();
+      renderBaysInput();
+      renderAllOutputs();
+    })();
+  </script>
+</body>
+</html>
