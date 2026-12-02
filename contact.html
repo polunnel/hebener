@@ -6,6 +6,97 @@
     <meta name="description" content="Contact HEBENER Lifting Solutions in Musaffah, Abu Dhabi.">
     <title>Contact Us | HEBENER Lifting Equipment</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Override browser default italic styling on <address> */
+        .company-address {
+            font-style: normal;
+            line-height: 1.6;
+        }
+        /* Smart Fast-Track Crane Enquiry Banner (scoped to contact.html) */
+        .crane-enquiry-banner {
+            max-width: 1200px;
+            margin: 30px auto 10px;
+            padding: 24px 28px;
+            background: linear-gradient(135deg, #0d233a 0%, #163a5f 100%);
+            color: #ffffff;
+            border-radius: 8px;
+            border-left: 6px solid #f57c00;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            box-shadow: 0 6px 18px rgba(13, 35, 58, 0.14);
+        }
+        .crane-enquiry-banner-text {
+            flex: 1;
+        }
+        .crane-enquiry-badge {
+            display: inline-block;
+            background: rgba(245, 124, 0, 0.2);
+            color: #ffb74d;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        .crane-enquiry-banner h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.35rem;
+            color: #ffffff;
+        }
+        .crane-enquiry-banner p {
+            margin: 0;
+            font-size: 0.96rem;
+            line-height: 1.5;
+            color: #dce6f0;
+        }
+        .crane-enquiry-cta {
+            display: inline-block;
+            background-color: #f57c00;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.98rem;
+            padding: 14px 24px;
+            border-radius: 6px;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .crane-enquiry-cta:hover {
+            background-color: #e06d00;
+            transform: translateY(-1px);
+        }
+        .form-helper-note {
+            font-size: 0.88rem;
+            color: #4a5a6a;
+            background: #f4f7fa;
+            border-left: 3px solid #0d233a;
+            padding: 10px 12px;
+            margin-bottom: 18px;
+            border-radius: 4px;
+        }
+        .form-helper-note a {
+            color: #0d233a;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .crane-enquiry-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                margin: 20px 16px 0;
+                padding: 20px;
+            }
+            .crane-enquiry-cta {
+                width: 100%;
+                text-align: center;
+                box-sizing: border-box;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -18,7 +109,7 @@
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About us</a></li>
-                <li><a href="products.html">Products & services</a></li>
+                <li><a href="products.html">Products &amp; services</a></li>
                 <li><a href="engineering.html">Engineering</a></li>
                 <li><a href="services.html">Services</a></li>
                 <li><a href="contact.html" class="active">Contact us</a></li>
@@ -32,10 +123,24 @@
             <p>Get in touch for expert material handling solutions</p>
         </section>
 
+        <!-- Smart Fast-Track Invitation to Crane Enquiry Input Data Sheet -->
+        <section class="crane-enquiry-banner" aria-label="Crane Quotation Input Data Sheet">
+            <div class="crane-enquiry-banner-text">
+                <span class="crane-enquiry-badge">Fast-Track Technical Quotation</span>
+                <h3>Requesting an EOT Crane Quote? Use Our Interactive Input Data Sheet</h3>
+                <p>Skip the back-and-forth emails. Enter your SWL, span, hook height, long travel, bay layout, duty class, and operating environment with live crane schematics—and generate a structured PDF enquiry sheet ready for our engineering team.</p>
+            </div>
+            <a href="crane_input_sheet.html" class="crane-enquiry-cta">Open Crane Input Sheet &rarr;</a>
+        </section>
+
         <section class="content-section contact-layout">
             <!-- Contact Form -->
             <div class="contact-form-container">
-                <h3>Send an Inquiry</h3>
+                <h3>Send a General Inquiry</h3>
+                <p class="form-helper-note">
+                    For multi-bay or detailed EOT crane specifications, we recommend our <a href="crane_input_sheet.html">Crane Enquiry Input Data Sheet</a>. For general questions, spare parts, or service requests, use the form below.
+                </p>
+
                 <form action="https://api.web3forms.com/submit" method="POST" id="hebener-contact-form" class="hebener-form">
     
     <!-- Web3Forms Standard Configuration Fields -->
