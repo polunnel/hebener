@@ -6,6 +6,31 @@
     <meta name="description" content="Engineering and Structural Analysis for Crane Systems in the UAE. FEM, CAD, and Standards compliance.">
     <title>Engineering | HEBENER Lifting Equipment</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Keep the 4 Engineering Calculator & Design Tool tiles in a single row on desktop */
+        .capabilities-grid.tools-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .capabilities-grid.tools-grid-4 .capability-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            color: inherit;
+        }
+        @media (max-width: 1024px) {
+            .capabilities-grid.tools-grid-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 600px) {
+            .capabilities-grid.tools-grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -52,7 +77,13 @@
             <h2 class="section-title">Our Technical Capabilities</h2>
             <div class="capabilities-grid">
 
-                    <div class="capability-card">
+                <div class="capability-card">
+                    <div class="cap-icon">📐</div>
+                    <h3>3D CAD Modeling &amp; Kinematics</h3>
+                    <p>Utilizing high-precision software to build comprehensive 3D models of crane assemblies, hoist machinery, and structural interfaces. We meticulously detail hoist trolley clearances, girder web-and-flange geometries, and travel drives, simulating exact kinematic motions to prevent installation interference and ensure smooth operational tolerances.</p>
+                </div>
+
+                <div class="capability-card">
                     <div class="cap-icon">⚙️</div>
                     <h3>Structural FEM &amp; Stress Analysis</h3>
                     <p>Our engineers perform Finite Element Method (FEM) stress and deformation simulations to analyze complex load behaviors. We isolate and evaluate critical stress concentrations, shear forces, bending moments, and fatigue thresholds across the girder. This prevents deflection under dynamic loading and ensures the ultimate integrity of structural welding and joints.</p>
@@ -79,29 +110,44 @@
             </div>
         </section>
 
-        <!-- Interactive Engineering Calculators (3-Tile Row) -->
+        <!-- Interactive Engineering Calculators & Design Tools (4-Tile Single Row) -->
         <section class="capabilities-section">
             <h2 class="section-title">Engineering Calculators &amp; Design Tools</h2>
-            <div class="capabilities-grid">
+            <div class="capabilities-grid tools-grid-4">
 
-                <a href="reactions.html" class="capability-card" style="text-decoration: none; color: inherit; display: block;">
-                    <div class="cap-icon">📊</div>
-                    <h3>Crane Wheel Load Calculator</h3>
-                    <p>Calculate maximum and minimum vertical wheel loads, horizontal lateral and longitudinal forces, and crane runway reactions per EN 1991-3 / EN 13001 for single and double girder EOT cranes.</p>
+                <a href="crane_input_sheet.html" class="capability-card">
+                    <div>
+                        <div class="cap-icon">📝</div>
+                        <h3>Crane Enquiry Input Data Sheet</h3>
+                        <p>Submit complete EOT crane specifications—SWL, span, hook height, long travel, bay layout, girder type, duty class, and ambient operating environment—with live crane schematics and instant PDF export for quotation.</p>
+                    </div>
+                    <p><strong>Open Input Data Sheet &rarr;</strong></p>
+                </a>
+
+                <a href="wheel_loads.html" class="capability-card">
+                    <div>
+                        <div class="cap-icon">📊</div>
+                        <h3>Crane Wheel Load Calculator</h3>
+                        <p>Calculate maximum and minimum vertical wheel loads, horizontal lateral and longitudinal forces, and crane runway reactions per EN 1991-3 / EN 13001 for single and double girder EOT cranes.</p>
+                    </div>
                     <p><strong>Open Wheel Load Calculator &rarr;</strong></p>
                 </a>
 
-                <a href="connected_loads.html" class="capability-card" style="text-decoration: none; color: inherit; display: block;">
-                    <div class="cap-icon">⚡</div>
-                    <h3>Connected Load &amp; Isolator Sizing</h3>
-                    <p>Estimate total connected kW, diversity-adjusted demand current, main isolator rating, and busbar feed sizing for single or multiple overhead cranes operating in the same bay.</p>
+                <a href="connected_load.html" class="capability-card">
+                    <div>
+                        <div class="cap-icon">⚡</div>
+                        <h3>Connected Load &amp; Isolator Sizing</h3>
+                        <p>Estimate total connected kW, diversity-adjusted demand current, main isolator rating, and busbar feed sizing for single or multiple overhead cranes operating in the same bay.</p>
+                    </div>
                     <p><strong>Open Connected Load Calculator &rarr;</strong></p>
                 </a>
 
-                <a href="fem.html" class="capability-card" style="text-decoration: none; color: inherit; display: block;">
-                    <div class="cap-icon">⏱️</div>
-                    <h3>Hoist FEM Duty Classification</h3>
-                    <p>Determine the required hoist mechanism group (FEM 9.511 / ISO 4301) and crane structure duty class based on safe working load, load spectrum factor, lifting height, and daily operating cycles.</p>
+                <a href="fem.html" class="capability-card">
+                    <div>
+                        <div class="cap-icon">⏱️</div>
+                        <h3>Hoist FEM Duty Classification</h3>
+                        <p>Determine the required hoist mechanism group (FEM 9.511 / ISO 4301) and crane structure duty class based on safe working load, load spectrum factor, lifting height, and daily operating cycles.</p>
+                    </div>
                     <p><strong>Open FEM Duty Calculator &rarr;</strong></p>
                 </a>
 
