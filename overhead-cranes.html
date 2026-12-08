@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Overhead Travelling Cranes (EOT) | HEBENER Lifting Solutions UAE</title>
-  <meta name="description" content="Engineered Electric Overhead Travelling (EOT) cranes and Demag crane sets in Abu Dhabi & UAE. Box-girder and profile-girder cranes up to 80t with DC, DHR, and DVR hoists." />
+  <meta name="description" content="Engineered Electric Overhead Travelling (EOT) cranes and Demag crane kits in Abu Dhabi & UAE. Box-girder and profile-girder cranes up to 80t with DC, DHR, and DVR hoists." />
+  <link rel="stylesheet" href="style.css" />
   <style>
     :root {
       --navy: #0B1F3A;
@@ -31,7 +32,7 @@
       background-color: var(--white);
     }
 
-    /* Navigation */
+    /* Header & Navigation (Consistent with hebener.ae pages) */
     header {
       background-color: var(--navy);
       color: var(--white);
@@ -46,15 +47,26 @@
     }
 
     .logo {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       letter-spacing: 1px;
       color: var(--white);
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
-    .logo span {
+    .logo .pipe {
       color: var(--orange);
+      font-weight: 400;
+    }
+
+    .logo .sub {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #CBD5E1;
     }
 
     nav a {
@@ -63,11 +75,15 @@
       margin-left: 1.5rem;
       font-size: 0.95rem;
       font-weight: 500;
-      transition: color 0.2s;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
     }
 
-    nav a:hover {
+    nav a:hover,
+    nav a.active {
       color: var(--orange);
+      border-bottom-color: var(--orange);
     }
 
     /* Breadcrumb & Hero */
@@ -93,20 +109,6 @@
       grid-template-columns: 1.2fr 1fr;
       gap: 3rem;
       align-items: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background-color: rgba(242, 101, 34, 0.2);
-      border: 1px solid var(--orange);
-      color: #FF9E70;
-      padding: 0.3rem 0.8rem;
-      border-radius: 4px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 1rem;
     }
 
     .hero h1 {
@@ -138,7 +140,7 @@
 
     .hero-image-box {
       background-color: rgba(255, 255, 255, 0.08);
-      border: 1px dashed rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 8px;
       overflow: hidden;
       min-height: 300px;
@@ -253,7 +255,7 @@
       color: #CBD5E1;
     }
 
-    /* Application Gallery (Mirrors Demag Page Examples) */
+    /* Application Gallery (6 Tiles) */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -350,40 +352,40 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Header (Consistent Navigation & HEBENER | CRANES Logo) -->
   <header>
-    <a href="index.html" class="logo">HEBENER<span>.</span></a>
+    <a href="index.html" class="logo">HEBENER <span class="pipe">|</span> <span class="sub">CRANES</span></a>
     <nav>
       <a href="index.html">Home</a>
-      <a href="overhead-cranes.html" style="color: var(--orange);">Overhead Cranes</a>
-      <a href="index.html#products">All Products</a>
-      <a href="index.html#engineering">Engineering</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="about.html">About</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="engineering.html">Engineering</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
   <!-- Breadcrumb -->
   <div class="breadcrumb">
-    <a href="index.html">Home</a> &nbsp;/&nbsp; <a href="index.html#products">Products &amp; Solutions</a> &nbsp;/&nbsp; Overhead Travelling Cranes (EOT)
+    <a href="index.html">Home</a> &nbsp;/&nbsp; <a href="products.html">Products</a> &nbsp;/&nbsp; Overhead Travelling Cranes (EOT)
   </div>
 
-  <!-- Hero Section -->
+  <!-- Hero Section (Badge Box Removed, CTA Pointing to contact.html) -->
   <div class="hero">
     <div>
-      <div class="badge">German Hoist Technology &bull; UAE Engineered Steelwork</div>
       <h1>Overhead Travelling Cranes in Optimised Design</h1>
       <p>
         HEBENER Lifting Solutions designs, fabricates, and commissions single-girder and double-girder Electric Overhead Travelling (EOT) cranes across Abu Dhabi and the UAE—combining precision Demag crane sets with locally fabricated structural steel girders for maximum hook approach, low deadweight, and high operational reliability.
       </p>
-      <a href="index.html#contact" class="btn-primary">Request a Crane Datasheet &amp; Quote</a>
+      <a href="contact.html" class="btn-primary">Request a Crane Datasheet &amp; Quote</a>
     </div>
 
     <div class="hero-image-box">
-      <!-- Replace src with your main EOT crane photo (e.g., images/eot-crane-hero.jpg) -->
+      <!-- HERO IMAGE -->
       <img src="images/eot-crane-hero.jpg" alt="HEBENER Overhead Travelling Crane with Demag Rope Hoist" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
       <div class="img-placeholder-note" style="display:none;">
-        <strong>[Hero Image: Single/Double Girder EOT Crane]</strong><br />
-        Save image as <code>images/eot-crane-hero.jpg</code>
+        <strong>[Hero Image]</strong><br />
+        <code>images/eot-crane-hero.jpg</code>
       </div>
     </div>
   </div>
@@ -424,7 +426,7 @@
       </div>
     </div>
 
-    <!-- Hoist Configurations -->
+    <!-- Hoist Configurations (DHR Updated to Up to 12.5 t) -->
     <div class="hoist-strip">
       <div class="hoist-box">
         <div class="capacity">Up to 5 t</div>
@@ -432,7 +434,7 @@
         <p>Compact, high-duty electric chain hoists ideal for light workshop bays, maintenance stations, and assembly lines.</p>
       </div>
       <div class="hoist-box">
-        <div class="capacity">Up to 20 t</div>
+        <div class="capacity">Up to 12.5 t</div>
         <h4>Demag DHR Rope Hoist</h4>
         <p>Versatile modular wire rope hoists engineered for universal EOT applications, fast lifting speeds, and minimal C-dimensions.</p>
       </div>
@@ -444,15 +446,15 @@
     </div>
   </section>
 
-  <!-- Industrial Application Examples (Tuned from Demag Page) -->
+  <!-- Industrial Application Examples & Crane Kits (6 Tiles) -->
   <section class="section-alt">
-    <h2 class="section-title">Industrial Application Examples</h2>
+    <h2 class="section-title">Industrial Applications &amp; Demag Crane Kits</h2>
     <p class="section-subtitle">
-      Proven overhead crane configurations adaptable to UAE fabrication yards, precast concrete facilities, steel service centers, and heavy workshops.
+      Proven overhead crane configurations and complete OEM crane sets adaptable to UAE fabrication yards, precast concrete facilities, steel service centers, and heavy workshops.
     </p>
 
     <div class="gallery-grid">
-      <!-- Example 1 -->
+      <!-- Tile 1 -->
       <div class="app-card">
         <div class="app-img-wrapper">
           <img src="images/app-tandem-precast.jpg" alt="Reliable tandem crane operation for precast concrete" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -467,7 +469,7 @@
         </div>
       </div>
 
-      <!-- Example 2 -->
+      <!-- Tile 2 -->
       <div class="app-card">
         <div class="app-img-wrapper">
           <img src="images/app-magnet-spreader.jpg" alt="Overhead crane with magnet spreader for long steel" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -482,7 +484,7 @@
         </div>
       </div>
 
-      <!-- Example 3 -->
+      <!-- Tile 3 -->
       <div class="app-card">
         <div class="app-img-wrapper">
           <img src="images/app-steel-coil-chook.jpg" alt="Overhead crane with C-hook for steel coils" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -497,7 +499,7 @@
         </div>
       </div>
 
-      <!-- Example 4 -->
+      <!-- Tile 4 -->
       <div class="app-card">
         <div class="app-img-wrapper">
           <img src="images/app-heavy-maintenance.jpg" alt="10-tonne rope hoist for heavy equipment maintenance" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -512,7 +514,7 @@
         </div>
       </div>
 
-      <!-- Example 5 -->
+      <!-- Tile 5 -->
       <div class="app-card">
         <div class="app-img-wrapper">
           <img src="images/app-machine-shop.jpg" alt="5-tonne EOT crane serving CNC machine tools" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -526,16 +528,31 @@
           <p>Standard overhead travelling crane equipped with a 5-tonne wire rope hoist and stepless inverter travel to gently load and unload heavy workpieces onto CNC machining centers.</p>
         </div>
       </div>
+
+      <!-- Tile 6 (New: Crane Kits from Demag) -->
+      <div class="app-card">
+        <div class="app-img-wrapper">
+          <img src="images/demag-crane-kits.jpg" alt="Complete Demag Crane Kits for crane builders and fabricators" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="img-placeholder-note" style="display:none;">
+            <strong>Photo 6: Crane Kits from Demag</strong><br />
+            <code>images/demag-crane-kits.jpg</code>
+          </div>
+        </div>
+        <div class="app-content">
+          <h3>Crane Kits from Demag</h3>
+          <p>Complete, perfectly matched OEM crane sets—including Demag wire rope or chain hoists, torsionally rigid end carriages, geared travel drives, and control panels—supplied ready for local girder fabrication.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
+  <!-- CTA Section (Pointing to contact.html) -->
   <div class="cta-section">
     <h2>Planning a New Bay or Crane Upgrade in the UAE?</h2>
     <p>
-      Share your required Safe Working Load (SWL), span, hook height, and duty class—or try our interactive Crane Input Sheet to receive an engineered proposal from our Musaffah team.
+      Share your required Safe Working Load (SWL), span, hook height, and duty class—or use our interactive Crane Input Sheet to receive an engineered proposal from our Musaffah team.
     </p>
-    <a href="index.html#contact" class="btn-primary">Submit Crane Inquiry</a>
+    <a href="contact.html" class="btn-primary">Submit Crane Inquiry</a>
   </div>
 
   <!-- Footer -->
