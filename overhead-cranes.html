@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Overhead Travelling Cranes (EOT) | HEBENER Lifting Solutions UAE</title>
-  <meta name="description" content="Engineered Electric Overhead Travelling (EOT) cranes and Demag crane kits in Abu Dhabi & UAE. Box-girder and profile-girder cranes up to 80t with DC, DHR, and DVR hoists." />
+  <title>Overhead Travelling Cranes (EOT) | HEBENER Lifting Equipment LLC</title>
+  <meta name="description" content="Precision-engineered Electric Overhead Travelling (EOT) cranes, Demag crane kits, and hoists in Abu Dhabi & UAE. Box-girder and profile-girder cranes up to 80t with DC, DHR (up to 12.5t), and DVR hoists." />
   <link rel="stylesheet" href="style.css" />
   <style>
     :root {
       --navy: #0B1F3A;
-      --navy-light: #15325B;
+      --navy-deep: #071930;
+      --navy-mid: #102B4F;
       --orange: #F26522;
       --orange-hover: #D95314;
-      --bg-light: #F4F6F9;
+      --white: #FFFFFF;
+      --bg-soft: #F5F7FA;
       --text-dark: #1E293B;
       --text-muted: #475569;
       --border: #E2E8F0;
-      --white: #FFFFFF;
     }
 
     * {
@@ -28,71 +29,90 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text-dark);
-      line-height: 1.6;
       background-color: var(--white);
+      line-height: 1.6;
     }
 
-    /* Header & Navigation (Consistent with hebener.ae pages) */
-    header {
-      background-color: var(--navy);
-      color: var(--white);
-      padding: 1rem 5%;
+    /* White Top Bar matching main hebener.ae header */
+    .top-header {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 3px solid var(--orange);
     }
 
-    .logo {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--white);
-      text-decoration: none;
+    .brand-mark {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-    }
-
-    .logo .pipe {
-      color: var(--orange);
-      font-weight: 400;
-    }
-
-    .logo .sub {
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      color: #CBD5E1;
-    }
-
-    nav a {
-      color: var(--white);
+      gap: 0.65rem;
       text-decoration: none;
-      margin-left: 1.5rem;
-      font-size: 0.95rem;
-      font-weight: 500;
-      padding-bottom: 4px;
+      color: var(--navy);
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: var(--navy);
+    }
+
+    .brand-pipe {
+      color: #CBD5E1;
+      font-size: 1.35rem;
+      font-weight: 300;
+    }
+
+    .brand-tagline {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding-bottom: 3px;
       border-bottom: 2px solid transparent;
       transition: color 0.2s, border-color 0.2s;
     }
 
-    nav a:hover,
-    nav a.active {
+    .main-nav a:hover,
+    .main-nav a.active {
       color: var(--orange);
       border-bottom-color: var(--orange);
     }
 
-    /* Breadcrumb & Hero */
-    .breadcrumb {
-      background-color: var(--bg-light);
-      padding: 0.75rem 5%;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    /* White Sub-Menu / Breadcrumb Strip */
+    .sub-menu-bar {
+      background-color: var(--white);
       border-bottom: 1px solid var(--border);
+      padding: 0.65rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+    }
+
+    .breadcrumb {
+      color: var(--text-muted);
     }
 
     .breadcrumb a {
@@ -101,78 +121,134 @@
       font-weight: 600;
     }
 
+    .breadcrumb a:hover {
+      color: var(--orange);
+    }
+
+    .sub-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .sub-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .sub-links a:hover {
+      color: var(--orange);
+    }
+
+    /* Deep Navy Hero matching screenshot */
     .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      background: linear-gradient(90deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-mid) 100%);
       color: var(--white);
-      padding: 4rem 5%;
+      padding: 3.5rem 5%;
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 3rem;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2.5rem;
       align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.85rem;
     }
 
     .hero h1 {
-      font-size: 2.5rem;
-      line-height: 1.2;
-      margin-bottom: 1rem;
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.3px;
+      margin-bottom: 1.1rem;
+      text-transform: uppercase;
     }
 
     .hero p {
-      font-size: 1.1rem;
       color: #CBD5E1;
-      margin-bottom: 2rem;
+      font-size: 1rem;
+      max-width: 580px;
+      margin-bottom: 1.75rem;
     }
 
-    .btn-primary {
-      display: inline-block;
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-orange {
       background-color: var(--orange);
       color: var(--white);
-      padding: 0.85rem 1.75rem;
-      border-radius: 4px;
+      padding: 0.75rem 1.4rem;
+      border-radius: 3px;
       text-decoration: none;
       font-weight: 700;
-      transition: background 0.2s;
+      font-size: 0.9rem;
+      transition: background-color 0.2s;
     }
 
-    .btn-primary:hover {
+    .btn-orange:hover {
       background-color: var(--orange-hover);
     }
 
-    .hero-image-box {
-      background-color: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 8px;
-      overflow: hidden;
-      min-height: 300px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
+    .btn-outline-light {
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: var(--white);
+      padding: 0.75rem 1.35rem;
+      border-radius: 3px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color 0.2s, border-color 0.2s;
     }
 
-    .hero-image-box img {
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: var(--white);
+    }
+
+    .hero-media {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background-color: var(--navy-deep);
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-media img {
       width: 100%;
       height: 100%;
+      max-height: 360px;
       object-fit: cover;
       display: block;
     }
 
     /* Sections */
     section {
-      padding: 4rem 5%;
+      padding: 3.5rem 5%;
     }
 
-    .section-alt {
-      background-color: var(--bg-light);
+    .section-soft {
+      background-color: var(--bg-soft);
     }
 
     .section-title {
-      font-size: 1.85rem;
+      font-size: 1.75rem;
+      font-weight: 800;
       color: var(--navy);
-      margin-bottom: 0.75rem;
-      position: relative;
+      margin-bottom: 0.5rem;
       padding-bottom: 0.5rem;
+      position: relative;
     }
 
     .section-title::after {
@@ -180,171 +256,159 @@
       position: absolute;
       left: 0;
       bottom: 0;
-      width: 60px;
-      height: 4px;
+      width: 54px;
+      height: 3px;
       background-color: var(--orange);
     }
 
     .section-subtitle {
       color: var(--text-muted);
-      max-width: 800px;
-      margin-bottom: 2.5rem;
+      max-width: 820px;
+      margin-bottom: 2.25rem;
     }
 
-    /* Technical Advantages Grid */
-    .features-grid {
+    /* Engineering Pillars */
+    .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1.5rem;
     }
 
-    .feature-card {
+    .pillar-card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--navy);
-      border-radius: 6px;
-      padding: 1.75rem;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-    }
-
-    .feature-card h3 {
-      color: var(--navy);
-      font-size: 1.15rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .feature-card ul {
-      padding-left: 1.2rem;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .feature-card ul li {
-      margin-bottom: 0.4rem;
-    }
-
-    /* Hoist Range Highlight Bar */
-    .hoist-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 2.5rem;
-    }
-
-    .hoist-box {
-      background: var(--navy);
-      color: var(--white);
+      border-top: 3px solid var(--navy);
+      border-radius: 4px;
       padding: 1.5rem;
-      border-radius: 6px;
-      border-left: 5px solid var(--orange);
     }
 
-    .hoist-box .capacity {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--orange);
-    }
-
-    .hoist-box h4 {
-      font-size: 1.1rem;
-      margin: 0.25rem 0;
-    }
-
-    .hoist-box p {
-      font-size: 0.9rem;
-      color: #CBD5E1;
-    }
-
-    /* Application Gallery (6 Tiles) */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.75rem;
-    }
-
-    .app-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .app-img-wrapper {
-      height: 210px;
-      background-color: #E2E8F0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .app-img-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .img-placeholder-note {
-      padding: 1rem;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .app-content {
-      padding: 1.5rem;
-      flex-grow: 1;
-    }
-
-    .app-content h3 {
+    .pillar-card h3 {
       color: var(--navy);
       font-size: 1.1rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.65rem;
     }
 
-    .app-content p {
+    .pillar-card ul {
+      padding-left: 1.15rem;
       color: var(--text-muted);
       font-size: 0.92rem;
     }
 
-    /* CTA Banner */
-    .cta-section {
-      background-color: var(--navy);
+    .pillar-card ul li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Hoist Range Strip (DHR capped at 12.5t) */
+    .hoist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .hoist-card {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 4px;
+      border-left: 4px solid var(--orange);
+      padding: 1.4rem;
+    }
+
+    .hoist-swl {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .hoist-card h4 {
+      font-size: 1.05rem;
+      margin: 0.2rem 0 0.4rem;
+    }
+
+    .hoist-card p {
+      font-size: 0.88rem;
+      color: #CBD5E1;
+    }
+
+    /* 6-Tile Application & Crane Kit Grid */
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .tile-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(11, 31, 58, 0.04);
+    }
+
+    .tile-img {
+      height: 205px;
+      background-color: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .tile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tile-body {
+      padding: 1.35rem;
+      flex-grow: 1;
+    }
+
+    .tile-body h3 {
+      color: var(--navy);
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .tile-body p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      background: var(--navy);
       color: var(--white);
       text-align: center;
-      padding: 3.5rem 5%;
+      padding: 3rem 5%;
     }
 
-    .cta-section h2 {
-      font-size: 2rem;
-      margin-bottom: 0.75rem;
+    .bottom-cta h2 {
+      font-size: 1.85rem;
+      margin-bottom: 0.65rem;
     }
 
-    .cta-section p {
+    .bottom-cta p {
       color: #CBD5E1;
-      max-width: 650px;
-      margin: 0 auto 1.75rem auto;
+      max-width: 660px;
+      margin: 0 auto 1.5rem;
     }
 
-    /* Footer */
     footer {
-      background-color: #071426;
+      background-color: var(--navy-deep);
       color: #94A3B8;
-      padding: 2rem 5%;
       text-align: center;
-      font-size: 0.88rem;
-      border-top: 1px solid #1E293B;
+      padding: 1.5rem 5%;
+      font-size: 0.86rem;
     }
 
-    @media (max-width: 850px) {
+    @media (max-width: 960px) {
       .hero {
         grid-template-columns: 1fr;
       }
-      .hoist-strip {
+      .tiles-grid,
+      .hoist-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -352,212 +416,189 @@
 </head>
 <body>
 
-  <!-- Header (Consistent Navigation & HEBENER | CRANES Logo) -->
-  <header>
-    <a href="index.html" class="logo">HEBENER <span class="pipe">|</span> <span class="sub">CRANES</span></a>
-    <nav>
+  <!-- White Top Navigation Bar -->
+  <header class="top-header">
+    <a href="index.html" class="brand-mark">
+      <span class="brand-name">HEBENER</span>
+      <span class="brand-pipe">|</span>
+      <span class="brand-tagline">INDUSTRIAL LIFTING SOLUTIONS</span>
+    </a>
+    <nav class="main-nav">
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="products.html" class="active">Products</a>
+      <a href="about.html">About us</a>
+      <a href="products.html" class="active">Products &amp; services</a>
       <a href="engineering.html">Engineering</a>
       <a href="services.html">Services</a>
-      <a href="contact.html">Contact</a>
+      <a href="contact.html">Contact us</a>
     </nav>
   </header>
 
-  <!-- Breadcrumb -->
-  <div class="breadcrumb">
-    <a href="index.html">Home</a> &nbsp;/&nbsp; <a href="products.html">Products</a> &nbsp;/&nbsp; Overhead Travelling Cranes (EOT)
+  <!-- White Sub-Menu & Breadcrumb Bar -->
+  <div class="sub-menu-bar">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> &nbsp;/&nbsp; <a href="products.html">Products &amp; services</a> &nbsp;/&nbsp; Overhead Travelling Cranes
+    </div>
+    <div class="sub-links">
+      <a href="#engineering-specs">Design &amp; Hoists</a>
+      <a href="#applications">Applications &amp; Crane Kits</a>
+      <a href="crane_input_sheet.html">Crane Input Sheet</a>
+    </div>
   </div>
 
-  <!-- Hero Section (Badge Box Removed, CTA Pointing to contact.html) -->
-  <div class="hero">
+  <!-- Navy Hero Section -->
+  <section class="hero">
     <div>
-      <h1>Overhead Travelling Cranes in Optimised Design</h1>
+      <div class="hero-eyebrow">HEBENER LIFTING EQUIPMENT LLC</div>
+      <h1>OVERHEAD TRAVELLING CRANES IN OPTIMISED DESIGN</h1>
       <p>
-        HEBENER Lifting Solutions designs, fabricates, and commissions single-girder and double-girder Electric Overhead Travelling (EOT) cranes across Abu Dhabi and the UAE—combining precision Demag crane sets with locally fabricated structural steel girders for maximum hook approach, low deadweight, and high operational reliability.
+        Single-girder and double-girder Electric Overhead Travelling (EOT) cranes engineered for UAE workshops, precast yards, steel bays, and industrial facilities—pairing precision Demag hoisting technology with locally fabricated girders for low deadweight and close hook approaches.
       </p>
-      <a href="contact.html" class="btn-primary">Request a Crane Datasheet &amp; Quote</a>
-    </div>
-
-    <div class="hero-image-box">
-      <!-- HERO IMAGE -->
-      <img src="images/eot-crane-hero.jpg" alt="HEBENER Overhead Travelling Crane with Demag Rope Hoist" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-      <div class="img-placeholder-note" style="display:none;">
-        <strong>[Hero Image]</strong><br />
-        <code>images/eot-crane-hero.jpg</code>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn-orange">Request a Crane Datasheet &amp; Quote</a>
+        <a href="crane_input_sheet.html" class="btn-outline-light">Open Crane Input Sheet</a>
       </div>
     </div>
-  </div>
+    <div class="hero-media">
+      <img src="images/eot-crane-hero.webp" alt="Overhead Travelling Crane with Demag Rope Hoist" />
+    </div>
+  </section>
 
-  <!-- Core Engineering & Benefits -->
-  <section>
-    <h2 class="section-title">Engineered for Efficiency &amp; Ease of Operation</h2>
+  <!-- Design & Hoist Range -->
+  <section id="engineering-specs">
+    <h2 class="section-title">Optimised Crane Geometry &amp; Hoist Range</h2>
     <p class="section-subtitle">
-      Every HEBENER overhead crane features optimized crane geometry that guarantees superior travel characteristics, minimal wheel loads on your building runway, and smooth, low-sway load positioning.
+      Designed around EN 13001 / FEM standards for smooth travel dynamics, controlled wheel loads on runway beams, and dependable day-to-day duty across industrial environments.
     </p>
 
-    <div class="features-grid">
-      <div class="feature-card">
-        <h3>1. Optimised Girder Construction</h3>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <h3>Girder &amp; End-Carriage Design</h3>
         <ul>
-          <li><strong>Box-Type Girder Section:</strong> Torsionally rigid welded box girders fabricated in the UAE to EN 13001 / FEM 1.001 standards for medium-to-heavy spans and capacities.</li>
-          <li><strong>Profile-Section Girder:</strong> Sturdy rolled DIN/European I-beam and H-beam profiles for optimal load distribution on compact spans.</li>
-          <li><strong>Tailored Building Adaptation:</strong> Custom end-carriage connections (top-running or flush/side connection) to maximize lifting height under existing roof trusses.</li>
+          <li><strong>Box-Girder &amp; Profile-Girder Options:</strong> Welded box girders or rolled profiles tailored to span, SWL, and headroom constraints.</li>
+          <li><strong>Torsionally Stiff End Carriages:</strong> Precision end carriages and travel drives engineered for low load sway and smooth tracking.</li>
+          <li><strong>Building-Adapted Connections:</strong> Top-running or flush girder end connections to maximize hook lift height.</li>
         </ul>
       </div>
 
-      <div class="feature-card">
-        <h3>2. Torsionally Stiff End Carriages</h3>
+      <div class="pillar-card">
+        <h3>Drives, Controls &amp; Safety</h3>
         <ul>
-          <li>Precision-machined Demag crane end carriages in torsionally stiff box-section design.</li>
-          <li>Direct-drive travel units with hardened, maintenance-free gearboxes and self-aligning wheel blocks.</li>
-          <li>Stepless inverter-controlled long-travel and cross-travel motions for gentle acceleration and minimal load sway.</li>
+          <li><strong>Stepless Travel Control:</strong> Inverter-driven long-travel and cross-travel motions for accurate load positioning.</li>
+          <li><strong>Ergonomic Operation:</strong> Pendant control or wireless radio remote control with safety interlocks and overload protection.</li>
+          <li><strong>UAE Commissioning:</strong> Site installation, load testing, and inspection support across Abu Dhabi, Dubai, and the wider UAE.</li>
         </ul>
       </div>
 
-      <div class="feature-card">
-        <h3>3. Smart Controls &amp; Safety</h3>
+      <div class="pillar-card">
+        <h3>Application Flexibility</h3>
         <ul>
-          <li>Ergonomic pendant control (DSE) or bi-directional wireless radio remote control with live load display.</li>
-          <li>Integrated overload protection, anti-collision sensors for multi-crane bays, and tandem synchronization.</li>
-          <li>Full UAE third-party inspection, load testing, and commissioning from our Musaffah, Abu Dhabi facility.</li>
+          <li>Configured for single-hoist, twin-hoist tandem lifting, or specialized below-the-hook attachments.</li>
+          <li>Built for continuous shift duty in fabrication shops, logistics warehouses, and process plants.</li>
+          <li>Backed by local spares availability and lifecycle maintenance support from HEBENER.</li>
         </ul>
       </div>
     </div>
 
-    <!-- Hoist Configurations (DHR Updated to Up to 12.5 t) -->
-    <div class="hoist-strip">
-      <div class="hoist-box">
-        <div class="capacity">Up to 5 t</div>
+    <div class="hoist-grid">
+      <div class="hoist-card">
+        <div class="hoist-swl">Up to 5 t</div>
         <h4>Demag DC Chain Hoist</h4>
-        <p>Compact, high-duty electric chain hoists ideal for light workshop bays, maintenance stations, and assembly lines.</p>
+        <p>Compact electric chain hoists for light-to-medium bays, assembly stations, and service workshops.</p>
       </div>
-      <div class="hoist-box">
-        <div class="capacity">Up to 12.5 t</div>
+      <div class="hoist-card">
+        <div class="hoist-swl">Up to 12.5 t</div>
         <h4>Demag DHR Rope Hoist</h4>
-        <p>Versatile modular wire rope hoists engineered for universal EOT applications, fast lifting speeds, and minimal C-dimensions.</p>
+        <p>Versatile modular wire rope hoists for universal EOT cranes with compact approach dimensions and reliable lifting speeds.</p>
       </div>
-      <div class="hoist-box">
-        <div class="capacity">Up to 80 t</div>
+      <div class="hoist-card">
+        <div class="hoist-swl">Up to 80 t</div>
         <h4>Demag DVR Rope Hoist</h4>
-        <p>Heavy-duty double-girder wire rope hoists built for continuous industrial duty, steel plants, precast yards, and heavy fabrication.</p>
+        <p>Heavy-duty wire rope hoists engineered for demanding double-girder cranes and high-capacity industrial handling.</p>
       </div>
     </div>
   </section>
 
-  <!-- Industrial Application Examples & Crane Kits (6 Tiles) -->
-  <section class="section-alt">
-    <h2 class="section-title">Industrial Applications &amp; Demag Crane Kits</h2>
+  <!-- 6 Application & Crane Kit Tiles -->
+  <section id="applications" class="section-soft">
+    <h2 class="section-title">Industrial Applications &amp; Crane Kits</h2>
     <p class="section-subtitle">
-      Proven overhead crane configurations and complete OEM crane sets adaptable to UAE fabrication yards, precast concrete facilities, steel service centers, and heavy workshops.
+      Proven EOT crane arrangements and Demag crane sets adapted for industrial handling across the UAE and GCC.
     </p>
 
-    <div class="gallery-grid">
-      <!-- Tile 1 -->
-      <div class="app-card">
-        <div class="app-img-wrapper">
-          <img src="images/app-tandem-precast.jpg" alt="Reliable tandem crane operation for precast concrete" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <div class="img-placeholder-note" style="display:none;">
-            <strong>Photo 1: Tandem Operation</strong><br />
-            <code>images/app-tandem-precast.jpg</code>
-          </div>
+    <div class="tiles-grid">
+      <div class="tile-card">
+        <div class="tile-img">
+          <img src="images/app-tandem-precast.jpg" alt="Reliable Tandem Operation for Precast Concrete" />
         </div>
-        <div class="app-content">
+        <div class="tile-body">
           <h3>Reliable Tandem Operation</h3>
-          <p>Two standard single-girder EOT cranes equipped with synchronized wire rope hoists for safe, coordinated handling of long structural elements in precast concrete production facilities.</p>
+          <p>Synchronized overhead cranes working together for controlled handling of long precast elements and heavy structural assemblies.</p>
         </div>
       </div>
 
-      <!-- Tile 2 -->
-      <div class="app-card">
-        <div class="app-img-wrapper">
-          <img src="images/app-magnet-spreader.jpg" alt="Overhead crane with magnet spreader for long steel" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <div class="img-placeholder-note" style="display:none;">
-            <strong>Photo 2: Magnet Spreader Handling</strong><br />
-            <code>images/app-magnet-spreader.jpg</code>
-          </div>
+      <div class="tile-card">
+        <div class="tile-img">
+          <img src="images/app-magnet-spreader.webp" alt="Long-Material Handling with Magnet Spreader" />
         </div>
-        <div class="app-content">
+        <div class="tile-body">
           <h3>Long-Material Handling with Magnet Spreader</h3>
-          <p>Overhead travelling crane fitted with twin 4-tonne wire rope hoists operating in tandem with an electro-permanent lifting magnet spreader for rapid, damage-free steel bar and plate handling.</p>
+          <p>Overhead crane configuration paired with a spreader beam and lifting magnets for safe handling of steel profiles, bars, and plates.</p>
         </div>
       </div>
 
-      <!-- Tile 3 -->
-      <div class="app-card">
-        <div class="app-img-wrapper">
-          <img src="images/app-steel-coil-chook.jpg" alt="Overhead crane with C-hook for steel coils" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <div class="img-placeholder-note" style="display:none;">
-            <strong>Photo 3: Steel Coil C-Hook</strong><br />
-            <code>images/app-steel-coil-chook.jpg</code>
-          </div>
+      <div class="tile-card">
+        <div class="tile-img">
+          <img src="images/app-steel-coil-chook.webp" alt="Steel Coil Handling with C-Hooks" />
         </div>
-        <div class="app-content">
+        <div class="tile-body">
           <h3>Steel Coil Handling with C-Hooks</h3>
-          <p>Standard EOT cranes fitted with heavy-duty C-hooks for efficient steel coil logistics, featuring crane girder end-connections custom-profiled to maximize hook height under existing hall roofs.</p>
+          <p>EOT cranes fitted with coil C-hooks and tailored girder end connections to maximize vertical hook travel in coil bays.</p>
         </div>
       </div>
 
-      <!-- Tile 4 -->
-      <div class="app-card">
-        <div class="app-img-wrapper">
-          <img src="images/app-heavy-maintenance.jpg" alt="10-tonne rope hoist for heavy equipment maintenance" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <div class="img-placeholder-note" style="display:none;">
-            <strong>Photo 4: Heavy Maintenance Hoisting</strong><br />
-            <code>images/app-heavy-maintenance.jpg</code>
-          </div>
+      <div class="tile-card">
+        <div class="tile-img">
+          <img src="images/app-heavy-maintenance.jpg" alt="Heavy Plant and Utility Maintenance" />
         </div>
-        <div class="app-content">
+        <div class="tile-body">
           <h3>Heavy Plant &amp; Utility Maintenance</h3>
-          <p>Single-girder EOT crane outfitted with a 10-tonne wire rope hoist engineered for high-precision positioning during turbine, pump, and heavy mechanical maintenance operations.</p>
+          <p>Dependable hoisting for equipment overhauls, plant maintenance bays, and precision component placement.</p>
         </div>
       </div>
 
-      <!-- Tile 5 -->
-      <div class="app-card">
-        <div class="app-img-wrapper">
-          <img src="images/app-machine-shop.jpg" alt="5-tonne EOT crane serving CNC machine tools" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <div class="img-placeholder-note" style="display:none;">
-            <strong>Photo 5: Machine Tool Workshop</strong><br />
-            <code>images/app-machine-shop.jpg</code>
-          </div>
+      <div class="tile-card">
+        <div class="tile-img">
+          <img src="images/tandem.webp" alt="Precision Machine Tool and Bay Handling" />
         </div>
-        <div class="app-content">
-          <h3>Precision Machine Tool Feeding</h3>
-          <p>Standard overhead travelling crane equipped with a 5-tonne wire rope hoist and stepless inverter travel to gently load and unload heavy workpieces onto CNC machining centers.</p>
+        <div class="tile-body">
+          <h3>Precision Workshop &amp; Bay Handling</h3>
+          <p>Smooth, controlled crane travel for loading workpieces, fixtures, and assemblies in machine shops and production bays.</p>
         </div>
       </div>
 
-      <!-- Tile 6 (New: Crane Kits from Demag) -->
-      <div class="app-card">
-        <div class="app-img-wrapper">
-          <img src="images/demag-crane-kits.jpg" alt="Complete Demag Crane Kits for crane builders and fabricators" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <div class="img-placeholder-note" style="display:none;">
-            <strong>Photo 6: Crane Kits from Demag</strong><br />
-            <code>images/demag-crane-kits.jpg</code>
-          </div>
+      <div class="tile-card">
+        <div class="tile-img">
+          <img src="images/app-demag-kit.webp" alt="Crane Kits from Demag" />
         </div>
-        <div class="app-content">
+        <div class="tile-body">
           <h3>Crane Kits from Demag</h3>
-          <p>Complete, perfectly matched OEM crane sets—including Demag wire rope or chain hoists, torsionally rigid end carriages, geared travel drives, and control panels—supplied ready for local girder fabrication.</p>
+          <p>Matched crane sets—hoists, end carriages, travel drives, and electrical controls—supplied for local girder integration and crane builders.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA Section (Pointing to contact.html) -->
-  <div class="cta-section">
-    <h2>Planning a New Bay or Crane Upgrade in the UAE?</h2>
+  <!-- Bottom CTA -->
+  <div class="bottom-cta">
+    <h2>Need an Overhead Crane or Demag Crane Kit?</h2>
     <p>
-      Share your required Safe Working Load (SWL), span, hook height, and duty class—or use our interactive Crane Input Sheet to receive an engineered proposal from our Musaffah team.
+      Send your span, safe working load, hook height, and duty requirements directly to our team for a tailored technical and commercial proposal.
     </p>
-    <a href="contact.html" class="btn-primary">Submit Crane Inquiry</a>
+    <a href="contact.html" class="btn-orange">Request a Crane Datasheet &amp; Quote</a>
   </div>
 
-  <!-- Footer -->
   <footer>
-    <p>&copy; 2026 HEBENER Lifting Solutions LLC &bull; Musaffah, Abu Dhabi, United Arab Emirates &bull; www.hebener.ae</p>
+    <p>&copy; 2026 HEBENER Lifting Equipment LLC &bull; Abu Dhabi, United Arab Emirates &bull; www.hebener.ae</p>
   </footer>
 
 </body>
