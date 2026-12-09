@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PTCM47W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HEBENER Lifting Equipment - Demag Cranes & Components GmbH Distributor in UAE">
+    <title>HEBENER LIFTING EQUIPMENT LLC | Demag Crane Distrbutor</title>
+    <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "IndustrialGoodsCompany",
+  "name": "HEBENER LIFTING EQUIPMENT LLC",
+  "alternateName": "Hebener Cranes",
+  "url": "https://www.hebener.ae",
+  "logo": "https://www.hebener.ae/favicon.png",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Office 7, Musaffah 37",
+    "addressLocality": "Abu Dhabi",
+    "addressRegion": "Abu Dhabi",
+    "addressCountry": "AE"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 24.3533,
+    "longitude": 54.5164
+  },
+  "areaServed": ["United Arab Emirates", "Abu Dhabi", "Dubai", "Sharjah", "GCC"],
+  "knowsAbout": [
+    "EOT Cranes UAE",
+    "Electric Overhead Cranes",
+    "Wire Rope Hoists",
+    "Demag Cranes",
+    "Konecranes",
+    "Material Handling Equipment"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Industrial Lifting & Crane Solutions",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Electric Overhead Traveling (EOT) Cranes"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Wire Rope and Chain Hoists"
+        }
+      }
+    ]
+  }
+}
+</script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <h1 class="logo">HEBENER</h1>
+            <span class="partner-badge">DEMAG CRANES DISTRIBUTOR</span>
+        </div>
+        
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="products.html">Products & services</a></li>
+                <li><a href="engineering.html">Engineering</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <style>
+            .hero {
+                position: relative;
+                background-color: #012143; 
+                
+                /* 
+                   Layer 1: Gradient stays solid navy exactly to the 50% mark, 
+                            then gradually fades out to clear by the 85% mark.
+                   Layer 2: The landing.jpg image set to the right. 
+                */
+                background-image: 
+                    linear-gradient(to right, #012143 50%, rgba(1, 33, 67, 0) 85%), 
+                    url('landing.jpg');
+                
+                background-position: left center, right center;
+                background-repeat: no-repeat, no-repeat;
+                background-size: 100% 100%, 60% auto;
+                
+                color: #ffffff;
+                padding: 70px 10%; 
+                display: flex;
+                align-items: center;
+                min-height: 400px; 
+            }
+
+            .hero-content {
+                max-width: 650px; 
+                z-index: 2;
+                position: relative;
+            }
+
+            .hero h3 {
+                color: #ff6600; 
+                font-size: 1.1rem;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                margin-bottom: 15px;
+                font-weight: 700;
+            }
+
+            .hero p {
+                font-size: 2.2rem; 
+                font-weight: 800;
+                line-height: 1.2;
+                margin-bottom: 25px;
+                text-transform: uppercase;
+                color: #ffffff;
+            }
+
+            .hero-actions {
+                display: flex;
+                gap: 15px;
+                margin-top: 20px;
+            }
+
+            .hero .btn-primary {
+                background-color: #ff6600;
+                border: 2px solid #ff6600;
+                color: white;
+                padding: 12px 28px;
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 4px;
+                transition: background-color 0.3s ease, border-color 0.3s ease;
+            }
+
+            .hero .btn-primary:hover {
+                background-color: #e05500;
+                border-color: #e05500;
+            }
+
+            .hero .btn-secondary {
+                background-color: transparent;
+                border: 2px solid #ffffff;
+                color: #ffffff;
+                padding: 12px 28px;
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 4px;
+                transition: background-color 0.3s ease, color 0.3s ease;
+            }
+
+            .hero .btn-secondary:hover {
+                background-color: #ffffff;
+                color: #012143; 
+            }
+
+            /* Partner Section Image Tiles */
+            .partner-section .card {
+                position: relative;
+                display: flex;
+                align-items: flex-end;
+                justify-content: center;
+                min-height: 220px;
+                padding: 24px 20px;
+                color: #ffffff;
+                text-decoration: none;
+                font-weight: 700;
+                font-size: 1.15rem;
+                text-align: center;
+                background-color: #012143;
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                border-radius: 6px;
+                overflow: hidden;
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
+            }
+
+            .partner-section .card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to top, rgba(1, 33, 67, 0.9) 10%, rgba(1, 33, 67, 0.3) 100%);
+                transition: background 0.25s ease;
+                z-index: 1;
+            }
+
+            .partner-section .card span {
+                position: relative;
+                z-index: 2;
+                color: #ffffff;
+                text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+            }
+
+            .partner-section .card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(1, 33, 67, 0.22);
+            }
+
+            .partner-section .card:hover::before {
+                background: linear-gradient(to top, rgba(1, 33, 67, 0.85) 15%, rgba(255, 102, 0, 0.25) 100%);
+            }
+
+            @media (max-width: 768px) {
+                .hero {
+                    padding: 50px 5%;
+                    min-height: auto;
+                    background-image: 
+                        linear-gradient(rgba(1, 33, 67, 0.85) 0%, rgba(1, 33, 67, 0.85) 100%), 
+                        url('landing.jpg');
+                    background-position: center, center;
+                    background-size: 100% 100%, 100% auto;
+                }
+                .hero p {
+                    font-size: 1.8rem;
+                }
+                .hero-actions {
+                    flex-direction: column;
+                    gap: 10px;
+                }
+                .hero .btn-primary, .hero .btn-secondary {
+                    text-align: center;
+                }
+            }
+        </style>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h3>HEBENER LIFTING EQUIPMENT LLC</h3>
+                <p>Precision-Engineered EOT Cranes, Hoists, and Heavy Lifting Systems</p>
+                <div class="hero-actions">
+                    <a href="products.html" class="btn-primary">Explore Our Cranes</a>
+                    <a href="contact.html" class="btn-secondary">Contact Our Team</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="partner-section">
+            <h3> Authorized Distributor of Demag Cranes & Components GmbH</h3>
+            <div class="product-grid">
+                <a href="https://www.demagcranes.com/en/products/cranes-and-cranes-sets/crane-sets-universal-cranes" target="_blank" rel="noopener noreferrer" class="card" style="background-image: url('images/crane.webp');">
+                    <span>Crane</span>
+                </a>
+                <a href="https://www.demagcranes.com/en/products/cranes-and-cranes-sets/kbk-light-crane-system" target="_blank" rel="noopener noreferrer" class="card" style="background-image: url('images/kbk.webp');">
+                    <span>KBK</span>
+                </a>
+                <a href="https://www.demagcranes.com/en/products/drives/wheel-range" target="_blank" rel="noopener noreferrer" class="card" style="background-image: url('images/drive.webp');">
+                    <span>Drives</span>
+                </a>
+                <a href="https://www.demagcranes.com/en/services/spare-parts" target="_blank" rel="noopener noreferrer" class="card" style="background-image: url('images/spares.jpg');">
+                    <span>Spare Parts</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 HEBENER LIFTING EQUIPMENT LLC. All rights reserved.</p>
+    </footer>
+ 
+<script>
+fetch('https://api.counterapi.dev/v1/hebener/visits/up')
+  .catch(error => console.error('Visitor count error:', error));
+</script>
+</body>
+</html>
