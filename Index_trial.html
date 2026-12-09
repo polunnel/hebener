@@ -182,26 +182,39 @@
                 align-items: flex-end;
                 justify-content: center;
                 min-height: 220px;
-                padding: 24px 20px;
+                padding: 22px 18px;
                 color: #ffffff;
                 text-decoration: none;
                 font-weight: 700;
                 font-size: 1.15rem;
                 text-align: center;
                 background-color: #012143;
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
                 border-radius: 6px;
                 overflow: hidden;
+                box-shadow: 0 2px 8px rgba(1, 33, 67, 0.12);
                 transition: transform 0.25s ease, box-shadow 0.25s ease;
             }
 
-            .partner-section .card::before {
+            .partner-section .card .tile-bg {
+                position: absolute;
+                inset: 0;
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                transition: transform 0.35s ease, filter 0.3s ease;
+                z-index: 0;
+            }
+
+            .partner-section .card::after {
                 content: "";
                 position: absolute;
                 inset: 0;
-                background: linear-gradient(to top, rgba(1, 33, 67, 0.9) 10%, rgba(1, 33, 67, 0.3) 100%);
+                background: linear-gradient(
+                    to top,
+                    rgba(1, 33, 67, 0.72) 0%,
+                    rgba(1, 33, 67, 0.22) 38%,
+                    rgba(1, 33, 67, 0.04) 100%
+                );
                 transition: background 0.25s ease;
                 z-index: 1;
             }
@@ -210,16 +223,32 @@
                 position: relative;
                 z-index: 2;
                 color: #ffffff;
-                text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+                text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+                transition: transform 0.25s ease, color 0.25s ease;
             }
 
             .partner-section .card:hover {
                 transform: translateY(-4px);
-                box-shadow: 0 8px 20px rgba(1, 33, 67, 0.22);
+                box-shadow: 0 10px 22px rgba(1, 33, 67, 0.25);
             }
 
-            .partner-section .card:hover::before {
-                background: linear-gradient(to top, rgba(1, 33, 67, 0.85) 15%, rgba(255, 102, 0, 0.25) 100%);
+            .partner-section .card:hover .tile-bg {
+                transform: scale(1.06);
+                filter: brightness(1.06);
+            }
+
+            .partner-section .card:hover::after {
+                background: linear-gradient(
+                    to top,
+                    rgba(1, 33, 67, 0.82) 0%,
+                    rgba(255, 102, 0, 0.14) 55%,
+                    rgba(255, 102, 0, 0.22) 100%
+                );
+            }
+
+            .partner-section .card:hover span {
+                transform: translateY(-2px);
+                color: #ffffff;
             }
 
             @media (max-width: 768px) {
@@ -247,8 +276,7 @@
 
         <section class="hero">
             <div class="hero-content">
-                <h3>HEBENER LIFTING EQUIPMENT LLC</h3>
-                <p>Precision-Engineered EOT Cranes, Hoists, and Heavy Lifting Systems</p>
+                <p>Precision-Engineered EOT Cranes, Hoists & Heavy Lifting Systems</p>
                 <div class="hero-actions">
                     <a href="products.html" class="btn-primary">Explore Our Cranes</a>
                     <a href="contact.html" class="btn-secondary">Contact Our Team</a>
@@ -259,16 +287,20 @@
         <section class="partner-section">
             <h3> Authorized Distributor of Demag Cranes & Components GmbH</h3>
             <div class="product-grid">
-                <a href="https://www.demagcranes.com/en/products/cranes-and-cranes-sets/crane-sets-universal-cranes" target="_blank" rel="noopener noreferrer" class="card" style="background-image: url('images/crane.webp');">
+                <a href="https://www.demagcranes.com/en/products/cranes-and-cranes-sets/crane-sets-universal-cranes" target="_blank" rel="noopener noreferrer" class="card">
+                    <div class="tile-bg" style="background-image: url('images/crane.webp');"></div>
                     <span>Crane</span>
                 </a>
-                <a href="https://www.demagcranes.com/en/products/cranes-and-cranes-sets/kbk-light-crane-system" target="_blank" rel="noopener noreferrer" class="card" style="background-image: url('images/kbk.webp');">
+                <a href="https://www.demagcranes.com/en/products/cranes-and-cranes-sets/kbk-light-crane-system" target="_blank" rel="noopener noreferrer" class="card">
+                    <div class="tile-bg" style="background-image: url('images/kbk.webp');"></div>
                     <span>KBK</span>
                 </a>
-                <a href="https://www.demagcranes.com/en/products/drives/wheel-range" target="_blank" rel="noopener noreferrer" class="card" style="background-image: url('images/drive.webp');">
+                <a href="https://www.demagcranes.com/en/products/drives/wheel-range" target="_blank" rel="noopener noreferrer" class="card">
+                    <div class="tile-bg" style="background-image: url('images/drive.webp');"></div>
                     <span>Drives</span>
                 </a>
-                <a href="https://www.demagcranes.com/en/services/spare-parts" target="_blank" rel="noopener noreferrer" class="card" style="background-image: url('images/spares.jpg');">
+                <a href="https://www.demagcranes.com/en/services/spare-parts" target="_blank" rel="noopener noreferrer" class="card">
+                    <div class="tile-bg" style="background-image: url('images/spares.jpg');"></div>
                     <span>Spare Parts</span>
                 </a>
             </div>
