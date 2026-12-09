@@ -178,7 +178,6 @@
                 color: #012143; 
             }
 
-            /* Reduced top spacing above Authorized Distributor heading */
             .partner-section {
                 padding-top: 24px;
             }
@@ -226,4 +225,20 @@
                     to top,
                     rgba(1, 33, 67, 0.72) 0%,
                     rgba(1, 33, 67, 0.22) 38%,
-                    rgba(1, 33, 67,
+                    rgba(1, 33, 67, 0.04) 100%
+                );
+                transition: background 0.25s ease;
+                z-index: 1;
+            }
+
+            .partner-section .card span {
+                position: relative;
+                z-index: 2;
+                color: #ffffff;
+                text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+                transition: transform 0.25s ease, color 0.25s ease;
+            }
+
+            .partner-section .card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 10px 22
