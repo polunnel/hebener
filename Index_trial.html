@@ -91,8 +91,8 @@
         <style>
             .hero {
                 position: relative;
-                width: 90%;
-                margin: 0 auto;
+                width: 100%;
+                margin: 0;
                 background-color: #012143; 
                 
                 /* 
@@ -109,11 +109,11 @@
                 background-size: 100% 100%, 60% auto;
                 
                 color: #ffffff;
-                padding: 55px 6%; 
+                padding: 55px 10%; 
                 display: flex;
                 align-items: center;
                 min-height: 360px;
-                border-radius: 6px;
+                border-radius: 0;
             }
 
             .hero-content {
@@ -263,9 +263,23 @@
                 color: #ffffff;
             }
 
+            @media (min-width: 769px) {
+                .partner-section .product-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: 16px;
+                }
+
+                .partner-section .card {
+                    min-height: 0;
+                    aspect-ratio: 4 / 3;
+                    width: 100%;
+                }
+            }
+
             @media (max-width: 768px) {
                 .hero {
-                    width: 94%;
+                    width: 100%;
                     padding: 45px 5%;
                     min-height: auto;
                     background-image: 
@@ -289,7 +303,7 @@
 
         <section class="hero">
             <div class="hero-content">
-              
+         
                 <p>Precision-Engineered EOT Cranes, Hoists, and Heavy Lifting Systems</p>
                 <div class="hero-actions">
                     <a href="products.html" class="btn-primary">Explore Our Cranes</a>
