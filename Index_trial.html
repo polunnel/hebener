@@ -91,6 +91,8 @@
         <style>
             .hero {
                 position: relative;
+                width: 90%;
+                margin: 0 auto;
                 background-color: #012143; 
                 
                 /* 
@@ -107,10 +109,11 @@
                 background-size: 100% 100%, 60% auto;
                 
                 color: #ffffff;
-                padding: 70px 10%; 
+                padding: 55px 6%; 
                 display: flex;
                 align-items: center;
-                min-height: 400px; 
+                min-height: 360px;
+                border-radius: 6px;
             }
 
             .hero-content {
@@ -124,15 +127,15 @@
                 font-size: 1.1rem;
                 text-transform: uppercase;
                 letter-spacing: 2px;
-                margin-bottom: 15px;
+                margin-bottom: 12px;
                 font-weight: 700;
             }
 
             .hero p {
-                font-size: 2.2rem; 
+                font-size: 2.1rem; 
                 font-weight: 800;
                 line-height: 1.2;
-                margin-bottom: 25px;
+                margin-bottom: 22px;
                 text-transform: uppercase;
                 color: #ffffff;
             }
@@ -140,7 +143,7 @@
             .hero-actions {
                 display: flex;
                 gap: 15px;
-                margin-top: 20px;
+                margin-top: 18px;
             }
 
             .hero .btn-primary {
@@ -173,6 +176,16 @@
             .hero .btn-secondary:hover {
                 background-color: #ffffff;
                 color: #012143; 
+            }
+
+            /* Reduced top spacing above Authorized Distributor heading */
+            .partner-section {
+                padding-top: 24px;
+            }
+
+            .partner-section h3 {
+                margin-top: 0;
+                margin-bottom: 18px;
             }
 
             /* Partner Section Image Tiles */
@@ -213,107 +226,4 @@
                     to top,
                     rgba(1, 33, 67, 0.72) 0%,
                     rgba(1, 33, 67, 0.22) 38%,
-                    rgba(1, 33, 67, 0.04) 100%
-                );
-                transition: background 0.25s ease;
-                z-index: 1;
-            }
-
-            .partner-section .card span {
-                position: relative;
-                z-index: 2;
-                color: #ffffff;
-                text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
-                transition: transform 0.25s ease, color 0.25s ease;
-            }
-
-            .partner-section .card:hover {
-                transform: translateY(-4px);
-                box-shadow: 0 10px 22px rgba(1, 33, 67, 0.25);
-            }
-
-            .partner-section .card:hover .tile-bg {
-                transform: scale(1.06);
-                filter: brightness(1.06);
-            }
-
-            .partner-section .card:hover::after {
-                background: linear-gradient(
-                    to top,
-                    rgba(1, 33, 67, 0.82) 0%,
-                    rgba(255, 102, 0, 0.14) 55%,
-                    rgba(255, 102, 0, 0.22) 100%
-                );
-            }
-
-            .partner-section .card:hover span {
-                transform: translateY(-2px);
-                color: #ffffff;
-            }
-
-            @media (max-width: 768px) {
-                .hero {
-                    padding: 50px 5%;
-                    min-height: auto;
-                    background-image: 
-                        linear-gradient(rgba(1, 33, 67, 0.85) 0%, rgba(1, 33, 67, 0.85) 100%), 
-                        url('landing.jpg');
-                    background-position: center, center;
-                    background-size: 100% 100%, 100% auto;
-                }
-                .hero p {
-                    font-size: 1.8rem;
-                }
-                .hero-actions {
-                    flex-direction: column;
-                    gap: 10px;
-                }
-                .hero .btn-primary, .hero .btn-secondary {
-                    text-align: center;
-                }
-            }
-        </style>
-
-        <section class="hero">
-            <div class="hero-content">
-                <p>Precision-Engineered EOT Cranes, Hoists & Heavy Lifting Systems</p>
-                <div class="hero-actions">
-                    <a href="products.html" class="btn-primary">Explore Our Cranes</a>
-                    <a href="contact.html" class="btn-secondary">Contact Our Team</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="partner-section">
-            <h3> Authorized Distributor of Demag Cranes & Components GmbH</h3>
-            <div class="product-grid">
-                <a href="https://www.demagcranes.com/en/products/cranes-and-cranes-sets/crane-sets-universal-cranes" target="_blank" rel="noopener noreferrer" class="card">
-                    <div class="tile-bg" style="background-image: url('images/crane.webp');"></div>
-                    <span>Crane</span>
-                </a>
-                <a href="https://www.demagcranes.com/en/products/cranes-and-cranes-sets/kbk-light-crane-system" target="_blank" rel="noopener noreferrer" class="card">
-                    <div class="tile-bg" style="background-image: url('images/kbk.webp');"></div>
-                    <span>KBK</span>
-                </a>
-                <a href="https://www.demagcranes.com/en/products/drives/wheel-range" target="_blank" rel="noopener noreferrer" class="card">
-                    <div class="tile-bg" style="background-image: url('images/drive.webp');"></div>
-                    <span>Drives</span>
-                </a>
-                <a href="https://www.demagcranes.com/en/services/spare-parts" target="_blank" rel="noopener noreferrer" class="card">
-                    <div class="tile-bg" style="background-image: url('images/spares.jpg');"></div>
-                    <span>Spare Parts</span>
-                </a>
-            </div>
-        </section>
-    </main>
-
-   <footer>
-    <p>&copy; 2026 HEBENER LIFTING EQUIPMENT LLC. All rights reserved. &nbsp;|&nbsp; D-U-N-S&reg; Number: 57-125-7439</p>
-</footer>
- 
-<script>
-fetch('https://api.counterapi.dev/v1/hebener/visits/up')
-  .catch(error => console.error('Visitor count error:', error));
-</script>
-</body>
-</html>
+                    rgba(1, 33, 67,
