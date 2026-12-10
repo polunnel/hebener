@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hebener Lifting Equipment LLC - PO Cashflow Dashboard</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- React, ReactDOM, PropTypes, Recharts & Babel for standalone execution -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/prop-types@15.8.1/prop-types.min.js"></script>
+  <script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .print-only { display: none; }
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+      html, body {
+        width: 100%;
+        height: 100%;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: flex !important;
+      }
+      .print-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo, useRef } = React;
+    const {
+      XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+      Area, Bar, ReferenceLine, Line, ComposedChart, LabelList
+    } = Recharts;
+
+    const App = () => {
+      // --- STATE ---
+      const [inputs, setInputs] = useState({
+        customerName: '',
+        location: 'Dubai, UAE',
+        projectRef: '',
+        orderValue: 500000,
+        grossMargin: 25,
+        financeRate: 10,
+        readinessWeeks: 6,
+        transportMode: 'sea', // 'air' (2 weeks) or 'sea' (13 weeks / 3.0 months)
+        transitWeeks: 13,
+        custAdv: 10,
+        custReady: 40,
+        custDelivery: 40,
+        custHandover: 10,
+        deliveryCreditDays: 0, // 0, 30, 60, 90 days credit on delivery portion
+        kitCost: 250000,
+        kitAdv: 30,
+        kitPreShip: 70,
+        localAdv: 20,
+        localFinal: 80
+      });
+
+      // Helper to cleanly convert string/number inputs to numbers for math
+      const num = (v) => (v === '' || v === null || v === undefined ? 0 : parseFloat(v) || 0);
+
+      // --- CALCULATIONS ---
+      const calculations = useMemo(() => {
+        const orderValue = num(inputs.orderValue);
+        const grossMargin = num(inputs.grossMargin);
+        const financeRate = num(inputs.financeRate);
+        const readinessWeeks = num(inputs.readinessWeeks);
+        const transitWeeks = num(inputs.transitWeeks);
+        const custAdv = num(inputs.custAdv);
+        const custReady = num(inputs.custReady);
+        const custDelivery = num(inputs.custDelivery);
+        const custHandover = num(inputs.custHandover);
+        const creditWeeks = Math.round(num(inputs.deliveryCreditDays) / 7);
+        const kitCost = num(inputs.kitCost);
+        const kitAdv = num(inputs.kitAdv);
+        const kitPreShip = num(inputs.kitPreShip);
+        const localAdv = num(inputs.localAdv);
+        const localFinal = num(inputs.localFinal);
+
+        const grossProfit = orderValue * (grossMargin / 100);
+        const totalProjectCost = orderValue - grossProfit;
+        const localCost = totalProjectCost - kitCost;
+
+        // Kit reaches UAE = readiness at Demag factory + transit (2w Air or 13w Sea)
+        const uaeArrivalWeek = readinessWeeks + transitWeeks;
+        // Delivery payment occurs at UAE arrival + optional credit period (0, 30, 60, 90 days)
+        const deliveryPaymentWeek = uaeArrivalWeek + creditWeeks;
+        // Handover takes 4 weeks after the kit reaches the UAE
+        const handoverWeek = uaeArrivalWeek + 4;
+        const projectEndWeek = Math.max(handoverWeek, deliveryPaymentWeek);
+
+        const events = [
+          { week: 0, amount: orderValue * (custAdv / 100), type: 'inflow', label: 'Cust. Advance' },
+          { week: readinessWeeks, amount: orderValue * (custReady / 100), type: 'inflow', label: 'Cust. Readiness' },
+          { week: deliveryPaymentWeek, amount: orderValue * (custDelivery / 100), type: 'inflow', label: 'Cust. Delivery' },
+          { week: handoverWeek, amount: orderValue * (custHandover / 100), type: 'inflow', label: 'Cust. Handover' },
+          { week: 0, amount: kitCost * (kitAdv / 100), type: 'outflow', label: 'Kit Advance' },
+          { week: Math.max(0, readinessWeeks - 1), amount: kitCost * (kitPreShip / 100), type: 'outflow', label: 'Kit Pre-Shipment' },
+          { week: readinessWeeks, amount: localCost * (localAdv / 100), type: 'outflow', label: 'Local Advance' },
+          { week: Math.max(0, uaeArrivalWeek - 1), amount: localCost * (localFinal / 100), type: 'outflow', label: 'Local Final' }
+        ];
+
+        const weeklyData = [];
+        let runningCash = 0;
+        let totalFinanceCost = 0;
+
+        for (let w = 0; w <= projectEndWeek; w++) {
+          const weekEvents = events.filter(e => e.week === w);
+          const weekInflow = weekEvents.filter(e => e.type === 'inflow').reduce((sum, e) => sum + e.amount, 0);
+          const weekOutflow = weekEvents.filter(e => e.type === 'outflow').reduce((sum, e) => sum + e.amount, 0);
+          const prevCash = runningCash;
+          const net = weekInflow - weekOutflow;
+          runningCash += net;
+          const weeklyRate = (financeRate / 100) / 52;
+          // Only calculate interest on negative cash balances (never compensate for cash-positive periods)
+          const negativeExposure =
+            prevCash < 0 && runningCash < 0
+              ? Math.abs((prevCash + runningCash) / 2)
+              : runningCash < 0
+                ? Math.abs(runningCash)
+                : prevCash < 0
+                  ? Math.abs(prevCash) / 2
+                  : 0;
+          const interest = negativeExposure * weeklyRate;
+          totalFinanceCost += interest;
+
+          weeklyData.push({
+            week: `Week ${w}`,
+            weekNum: w,
+            inflow: weekInflow,
+            outflow: weekOutflow,
+            net: net,
+            cumulative: runningCash,
+            inflowPoint: weekInflow > 0 ? runningCash : null,
+            outflowPoint: weekOutflow > 0 ? runningCash : null,
+            inflowLabel: weekInflow > 0 ? `+${(weekInflow / 1000).toFixed(0)}k` : '',
+            outflowLabel: weekOutflow > 0 ? `-${(weekOutflow / 1000).toFixed(0)}k` : ''
+          });
+        }
+
+        const peakFunding = Math.abs(Math.min(...weeklyData.map(d => d.cumulative), 0));
+        return {
+          weeklyData, totalFinanceCost, peakFunding, grossProfit,
+          localCost, totalProjectCost, projectEndWeek, uaeArrivalWeek, handoverWeek, deliveryPaymentWeek
+        };
+      }, [inputs]);
+
+      const formatAED = (val) => new Intl.NumberFormat('en-AE', { style: 'currency', currency: 'AED', maximumFractionDigits: 0 }).format(val);
+
+      const reportDate = useMemo(() => {
+        return new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      }, []);
+
+      const handleTextChange = (e) => {
+        const { name, value } = e.target;
+        setInputs(prev => ({ ...prev, [name]: value }));
+      };
+
+      // Allows clearing input completely ('') and strips leading zeros (e.g., "0500" -> "500")
+      const handleInputChange = (e) => {
+        const { name, value } = e.target;
+        const cleaned = value === '' ? '' : value.replace(/^0+(?=\d)/, '');
+
+        setInputs(prev => {
+          const updated = { ...prev, [name]: cleaned };
+          // Automatically balance Customer Terms so Handover % makes total always equal 100%
+          if (name === 'custAdv' || name === 'custReady' || name === 'custDelivery') {
+            const adv = num(name === 'custAdv' ? cleaned : prev.custAdv);
+            const ready = num(name === 'custReady' ? cleaned : prev.custReady);
+            const deliv = num(name === 'custDelivery' ? cleaned : prev.custDelivery);
+            const rem = Math.max(0, Math.round((100 - (adv + ready + deliv)) * 100) / 100);
+            updated.custHandover = rem;
+          }
+          return updated;
+        });
+      };
+
+      const handleTransportChange = (mode) => {
+        setInputs(prev => ({
+          ...prev,
+          transportMode: mode,
+          transitWeeks: mode === 'air' ? 2 : 13
+        }));
+      };
+
+      const totals = {
+        cust: Math.round((num(inputs.custAdv) + num(inputs.custReady) + num(inputs.custDelivery) + num(inputs.custHandover)) * 100) / 100,
+        kit: num(inputs.kitAdv) + num(inputs.kitPreShip),
+        local: num(inputs.localAdv) + num(inputs.localFinal)
+      };
+
+      const CustomMarkerLabel = (props) => {
+        const { x, y, value, color, offset = 20 } = props;
+        if (!value) return null;
+        return (
+          <g>
+            <rect x={x - 22} y={y - offset - 14} width={44} height={18} rx={4} fill={color} />
+            <text x={x} y={y - offset - 1} fill="#fff" fontSize={10} fontWeight="bold" textAnchor="middle">{value}</text>
+            <line x1={x} y1={y} x2={x} y2={y - offset + 4} stroke={color} strokeWidth={2} strokeDasharray="3 3" />
+          </g>
+        );
+      };
+
+      return (
+        <div className="min-h-screen bg-slate-50 p-4 md:p-6 font-sans text-slate-900 print-container">
+          
+          {/* ================= DEDICATED SINGLE-PAGE A4 LANDSCAPE PRINT VIEW ================= */}
+          <div className="print-only flex-col justify-between h-[186mm] w-full bg-white text-slate-900">
+            {/* Print Header */}
+            <div className="flex items-center justify-between border-b-2 border-slate-900 pb-3">
+              <div className="flex items-center gap-4">
+                <svg viewBox="0 0 380 95" className="h-10 w-auto" xmlns="http://www.w3.org/2000/svg">
+                  <text x="8" y="54" fontFamily="Arial Black, Impact, sans-serif" fontWeight="900" fontStyle="italic" fontSize="54" letterSpacing="-1.5" fill="#0f172a">HEBEN<tspan fill="#1d63b8">ER</tspan></text>
+                  <polygon points="10,64 202,64 195,84 3,84" fill="#1d63b8" />
+                  <text x="206" y="84" fontFamily="Arial Black, sans-serif" fontWeight="900" fontSize="24" letterSpacing="1.5" fill="#0f172a">CRANES</text>
+                </svg>
+                <div className="border-l border-slate-300 pl-4">
+                  <h1 className="text-base font-extrabold uppercase tracking-tight text-slate-900">Hebener Lifting Equipment LLC</h1>
+                  <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">PO Cashflow &amp; Liquidity Assessment Report</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Report Date</p>
+                <p className="text-sm font-bold text-slate-800">{reportDate}</p>
+              </div>
+            </div>
+
+            {/* Project & Customer Metadata Strip */}
+            <div className="grid grid-cols-3 gap-4 bg-slate-50 border border-slate-200 rounded-xl p-3 my-2">
+              <div>
+                <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Customer Name</p>
+                <p className="text-xs font-bold text-slate-900 mt-0.5">{inputs.customerName || '—'}</p>
+              </div>
+              <div className="border-l border-slate-200 pl-4">
+                <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Location</p>
+                <p className="text-xs font-bold text-slate-900 mt-0.5">{inputs.location || '—'}</p>
+              </div>
+              <div className="border-l border-slate-200 pl-4">
+                <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Project Details / Ref.</p>
+                <p className="text-xs font-bold text-slate-900 mt-0.5">{inputs.projectRef || '—'}</p>
+              </div>
+            </div>
+
+            {/* Executive KPI Summary Strip */}
+            <div className="grid grid-cols-5 gap-3 my-1">
+              <div className="border border-slate-200 rounded-xl p-2.5 bg-white">
+                <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Order Value</p>
+                <p className="text-base font-extrabold text-slate-900 mt-0.5">{formatAED(num(inputs.orderValue))}</p>
+              </div>
+              <div className="border border-emerald-200 rounded-xl p-2.5 bg-emerald-50/40">
+                <p className="text-[9px] font-bold text-emerald-700 uppercase tracking-wider">Gross Profit ({num(inputs.grossMargin)}%)</p>
+                <p className="text-base font-extrabold text-emerald-700 mt-0.5">{formatAED(calculations.grossProfit)}</p>
+              </div>
+              <div className="border border-red-200 rounded-xl p-2.5 bg-red-50/40">
+                <p className="text-[9px] font-bold text-red-600 uppercase tracking-wider">Peak Bank Funding</p>
+                <p className="text-base font-extrabold text-red-600 mt-0.5">{formatAED(calculations.peakFunding)}</p>
+              </div>
+              <div className="border border-blue-200 rounded-xl p-2.5 bg-blue-50/40">
+                <p className="text-[9px] font-bold text-blue-700 uppercase tracking-wider">Project Period</p>
+                <p className="text-base font-extrabold text-blue-800 mt-0.5">{calculations.projectEndWeek} Weeks <span className="text-[10px] font-semibold">({inputs.transportMode === 'air' ? 'Air' : 'Sea'})</span></p>
+              </div>
+              <div className="border border-orange-200 rounded-xl p-2.5 bg-orange-50/40">
+                <p className="text-[9px] font-bold text-orange-600 uppercase tracking-wider">Finance Cost ({num(inputs.financeRate)}% p.a.)</p>
+                <p className="text-base font-extrabold text-orange-600 mt-0.5">{formatAED(calculations.totalFinanceCost)}</p>
+              </div>
+            </div>
+
+            {/* Full-Width Weekly Liquidity Gap Chart for Print */}
+            <div className="flex-1 border border-slate-200 rounded-2xl p-4 my-2 flex flex-col justify-between bg-white">
+              <div className="flex items-center justify-between mb-2">
+                <div>
+                  <h3 className="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Weekly Liquidity Gap &amp; Cashflow Curve</h3>
+                  <p className="text-[10px] text-slate-500">
+                    Customer Terms: {num(inputs.custAdv)}% Adv / {num(inputs.custReady)}% Ready / {num(inputs.custDelivery)}% Deliv ({num(inputs.deliveryCreditDays)}d Credit) / {num(inputs.custHandover)}% Handover · Demag Factory: {num(inputs.readinessWeeks)}w Ready + {num(inputs.transitWeeks)}w Transit
+                  </p>
+                </div>
+                <div className="flex gap-3 text-[10px] font-bold">
+                  <span className="flex items-center gap-1 text-emerald-700"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Customer Inflow</span>
+                  <span className="flex items-center gap-1 text-rose-700"><span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Supplier Outflow</span>
+                  <span className="flex items-center gap-1 text-blue-700"><span className="w-3 h-1 bg-blue-600 inline-block"></span> Cumulative Cash</span>
+                </div>
+              </div>
+              <div className="w-full flex justify-center items-center overflow-hidden">
+                <ComposedChart width={980} height={355} data={calculations.weeklyData} margin={{ top: 38, right: 32, left: 8, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                  <XAxis dataKey="week" stroke="#64748b" fontSize={9} axisLine={false} tickLine={false} interval="preserveStartEnd" />
+                  <YAxis stroke="#64748b" fontSize={9} axisLine={false} tickLine={false} tickFormatter={(v) => `${v / 1000}k`} />
+                  <ReferenceLine y={0} stroke="#94a3b8" strokeWidth={1.5} />
+                  <Bar dataKey="inflow" fill="#10b981" barSize={10} opacity={0.25} isAnimationActive={false} />
+                  <Bar dataKey="outflow" fill="#ef4444" barSize={10} opacity={0.25} isAnimationActive={false} />
+                  <Area type="monotone" dataKey="cumulative" stroke="#2563eb" strokeWidth={3} fillOpacity={0.12} fill="#2563eb" isAnimationActive={false} />
+                  <Line type="monotone" dataKey="inflowPoint" stroke="none" dot={{ r: 6, fill: '#10b981', stroke: '#fff', strokeWidth: 2 }} isAnimationActive={false}>
+                    <LabelList dataKey="inflowLabel" content={(props) => <CustomMarkerLabel {...props} color="#059669" offset={22} />} />
+                  </Line>
+                  <Line type="monotone" dataKey="outflowPoint" stroke="none" dot={{ r: 6, fill: '#ef4444', stroke: '#fff', strokeWidth: 2 }} isAnimationActive={false}>
+                    <LabelList dataKey="outflowLabel" content={(props) => <CustomMarkerLabel {...props} color="#dc2626" offset={22} />} />
+                  </Line>
+                </ComposedChart>
+              </div>
+            </div>
+
+            {/* Print Footer */}
+            <div className="flex justify-between items-center text-[9px] text-slate-400 border-t border-slate-200 pt-1.5">
+              <span>Hebener Lifting Equipment LLC · Confidential Financial Projection</span>
+              <span>Factory Partner: Demag Cranes GmbH · Generated on {reportDate}</span>
+            </div>
+          </div>
+
+          {/* ================= INTERACTIVE SCREEN DASHBOARD ================= */}
+          <div className="max-w-7xl mx-auto space-y-3 no-print">
+
+            {/* Header Summary */}
+            <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+              <div className="shrink-0">
+                <svg viewBox="0 0 380 95" className="h-9 w-auto mb-1" xmlns="http://www.w3.org/2000/svg">
+                  <text x="8" y="54" fontFamily="Arial Black, Impact, sans-serif" fontWeight="900" fontStyle="italic" fontSize="54" letterSpacing="-1.5" fill="#0f172a">HEBEN<tspan fill="#1d63b8">ER</tspan></text>
+                  <polygon points="10,64 202,64 195,84 3,84" fill="#1d63b8" />
+                  <text x="206" y="84" fontFamily="Arial Black, sans-serif" fontWeight="900" fontSize="24" letterSpacing="1.5" fill="#0f172a">CRANES</text>
+                </svg>
+                <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Hebener Lifting Equipment LLC</p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1 lg:max-w-2xl">
+                <div className="border-l border-slate-100 pl-4">
+                  <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">Gross Profit</p>
+                  <p className="text-xl font-bold text-emerald-600">{formatAED(calculations.grossProfit)}</p>
+                </div>
+                <div className="border-l border-slate-100 pl-4">
+                  <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest">Peak Bank Funding</p>
+                  <p className="text-xl font-bold text-red-600">{formatAED(calculations.peakFunding)}</p>
+                  <p className="text-[10px] text-slate-400 font-medium">Duration: {calculations.projectEndWeek} Weeks</p>
+                </div>
+                <div className="border-l border-slate-100 pl-4">
+                  <p className="text-[10px] font-bold text-orange-500 uppercase tracking-widest">Finance Cost ({num(inputs.financeRate)}%)</p>
+                  <p className="text-xl font-bold text-orange-600">{formatAED(calculations.totalFinanceCost)}</p>
+                  <p className="text-[10px] text-slate-400 font-medium">Outflow deficit only</p>
+                </div>
+              </div>
+
+              <div className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold px-4 py-3 rounded-xl transition-colors shadow-sm"
+                >
+                  <span>🖨️ Print A4 PDF</span>
+                </button>
+              </div>
+            </header>
+
+            {/* Project & Customer Identification */}
+            <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="relative">
+                  <label className="text-[10px] text-slate-400 uppercase font-bold block mb-1">Customer Name</label>
+                  <input
+                    type="text"
+                    name="customerName"
+                    placeholder="Enter Customer Name..."
+                    value={inputs.customerName}
+                    onChange={handleTextChange}
+                    className="w-full px-2.5 py-1.5 border rounded-lg text-xs font-semibold bg-slate-50 outline-none focus:ring-1 focus:ring-blue-500"
+                  />
+                </div>
+                <div className="relative">
+                  <label className="text-[10px] text-slate-400 uppercase font-bold block mb-1">Location</label>
+                  <input
+                    type="text"
+                    name="location"
+                    placeholder="e.g. Jebel Ali, Dubai, UAE"
+                    value={inputs.location}
+                    onChange={handleTextChange}
+                    className="w-full px-2.5 py-1.5 border rounded-lg text-xs font-semibold bg-slate-50 outline-none focus:ring-1 focus:ring-blue-500"
+                  />
+                </div>
+                <div className="relative">
+                  <label className="text-[10px] text-slate-400 uppercase font-bold block mb-1">Project Name / Ref.</label>
+                  <input
+                    type="text"
+                    name="projectRef"
+                    placeholder="e.g. PO-2026-041 / Overhead Crane"
+                    value={inputs.projectRef}
+                    onChange={handleTextChange}
+                    className="w-full px-2.5 py-1.5 border rounded-lg text-xs font-semibold bg-slate-50 outline-none focus:ring-1 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Compact Input Controls */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {/* Financials */}
+              <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <h3 className="text-[11px] font-bold text-slate-400 uppercase">Financials</h3>
+                <div className="space-y-2">
+                  <div className="relative">
+                    <label className="text-[10px] text-slate-400 absolute top-1 left-2">Order Value</label>
+                    <input type="number" name="orderValue" value={inputs.orderValue} onChange={handleInputChange} className="w-full pt-4 pb-1 px-2 border rounded text-sm font-semibold bg-slate-50 outline-none focus:ring-1 focus:ring-blue-500" />
+                    <span className="absolute right-2 bottom-1.5 text-[10px] text-slate-400">AED</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="relative">
+                      <label className="text-[10px] text-slate-400 absolute top-1 left-2">GM%</label>
+                      <input type="number" name="grossMargin" value={inputs.grossMargin} onChange={handleInputChange} className="w-full pt-4 pb-1 px-2 border rounded text-sm font-semibold bg-slate-50 outline-none" />
+                      <span className="absolute right-2 bottom-1.5 text-[10px] text-slate-400">%</span>
+                    </div>
+                    <div className="relative">
+                      <label className="text-[10px] text-slate-400 absolute top-1 left-2">Int %</label>
+                      <input type="number" name="financeRate" value={inputs.financeRate} onChange={handleInputChange} className="w-full pt-4 pb-1 px-2 border rounded text-sm font-semibold bg-slate-50 outline-none" />
+                      <span className="absolute right-2 bottom-1.5 text-[10px] text-slate-400">%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Timelines (Demag Factory) */}
+              <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <h3 className="text-[11px] font-bold text-slate-400 uppercase">Timelines (Demag Factory)</h3>
+                <div className="space-y-2">
+                  <div className="relative">
+                    <label className="text-[10px] text-slate-400 absolute top-1 left-2">Kit Readiness</label>
+                    <input type="number" name="readinessWeeks" value={inputs.readinessWeeks} onChange={handleInputChange} className="w-full pt-4 pb-1 px-2 border rounded text-sm font-semibold outline-none" />
+                    <span className="absolute right-2 bottom-1.5 text-[10px] text-slate-400">weeks</span>
+                  </div>
+                  <div>
+                    <label className="text-[10px] text-slate-400 block mb-1">Transport from Demag ({num(inputs.transitWeeks)} weeks)</label>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleTransportChange('air')}
+                        className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold border transition-all ${
+                          inputs.transportMode === 'air'
+                            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                            : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                        }`}
+                      >
+                        <span>✈️ Air (2w)</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleTransportChange('sea')}
+                        className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold border transition-all ${
+                          inputs.transportMode === 'sea'
+                            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                            : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                        }`}
+                      >
+                        <span>🚢 Sea (13w)</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-[10px] text-slate-500 font-medium pt-0.5">
+                    UAE Arrival: <span className="font-bold text-slate-700">Week {calculations.uaeArrivalWeek}</span> · Handover (+4w): <span className="font-bold text-slate-700">Week {calculations.handoverWeek}</span>
+                  </p>
+                </div>
+              </div>
+
+              {/* Supplier: Demag Cranes GmbH */}
+              <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <h3 className="text-[11px] font-bold text-blue-600 uppercase">Supplier: Demag Cranes GmbH</h3>
+                <div className="relative">
+                  <label className="text-[10px] text-slate-400 absolute top-1 left-2">Kit Cost (Demag)</label>
+                  <input type="number" name="kitCost" value={inputs.kitCost} onChange={handleInputChange} className="w-full pt-4 pb-1 px-2 border rounded text-sm font-semibold bg-blue-50/30 outline-none" />
+                  <span className="absolute right-2 bottom-1.5 text-[10px] text-slate-400">AED</span>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="relative">
+                    <label className="text-[9px] text-slate-400 uppercase block">Adv %</label>
+                    <input type="number" name="kitAdv" value={inputs.kitAdv} onChange={handleInputChange} className="w-full p-1.5 border rounded text-xs outline-none font-semibold" />
+                  </div>
+                  <div className="relative">
+                    <label className="text-[9px] text-slate-400 uppercase block">Ship %</label>
+                    <input type="number" name="kitPreShip" value={inputs.kitPreShip} onChange={handleInputChange} className="w-full p-1.5 border rounded text-xs outline-none font-semibold" />
+                  </div>
+                </div>
+                {totals.kit !== 100 && <p className="text-[10px] text-red-500 font-bold">Sum: {totals.kit}% (Must be 100%)</p>}
+              </div>
+
+              {/* Supplier: Local */}
+              <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <h3 className="text-[11px] font-bold text-indigo-600 uppercase">Supplier: Local</h3>
+                <div className="relative">
+                  <label className="text-[10px] text-slate-400 absolute top-1 left-2">Local Cost (Auto)</label>
+                  <div className="w-full pt-4 pb-1 px-2 border rounded text-sm font-bold bg-slate-100 text-slate-700 min-h-[38px] flex items-center">
+                    {formatAED(calculations.localCost)}
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="relative">
+                    <label className="text-[9px] text-slate-400 uppercase block">Adv %</label>
+                    <input type="number" name="localAdv" value={inputs.localAdv} onChange={handleInputChange} className="w-full p-1.5 border rounded text-xs outline-none font-semibold" />
+                  </div>
+                  <div className="relative">
+                    <label className="text-[9px] text-slate-400 uppercase block">Final %</label>
+                    <input type="number" name="localFinal" value={inputs.localFinal} onChange={handleInputChange} className="w-full p-1.5 border rounded text-xs outline-none font-semibold" />
+                  </div>
+                </div>
+                {totals.local !== 100 && <p className="text-[10px] text-red-500 font-bold">Sum: {totals.local}% (Must be 100%)</p>}
+              </div>
+            </div>
+
+            {/* Customer Terms */}
+            <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-[11px] font-bold text-slate-400 uppercase">Customer Payment Terms (Auto-balances to 100%)</h3>
+                <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${totals.cust === 100 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600'}`}>
+                  Total: {totals.cust}%
+                </span>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+                <div className="flex flex-col">
+                  <label className="text-[10px] text-slate-400 mb-1">Advance % (Week 0)</label>
+                  <input type="number" name="custAdv" value={inputs.custAdv} onChange={handleInputChange} className="p-2 border rounded text-sm font-semibold outline-none" />
+                </div>
+                <div className="flex flex-col">
+                  <label className="text-[10px] text-slate-400 mb-1">Readiness % (Week {num(inputs.readinessWeeks)})</label>
+                  <input type="number" name="custReady" value={inputs.custReady} onChange={handleInputChange} className="p-2 border rounded text-sm font-semibold outline-none" />
+                </div>
+                <div className="flex flex-col">
+                  <label className="text-[10px] text-slate-400 mb-1">Delivery % (Week {calculations.deliveryPaymentWeek})</label>
+                  <input type="number" name="custDelivery" value={inputs.custDelivery} onChange={handleInputChange} className="p-2 border rounded text-sm font-semibold outline-none" />
+                </div>
+                <div className="flex flex-col">
+                  <label className="text-[10px] text-slate-400 mb-1">Delivery Credit Term</label>
+                  <select
+                    name="deliveryCreditDays"
+                    value={inputs.deliveryCreditDays}
+                    onChange={handleInputChange}
+                    className="p-2 border rounded text-sm font-semibold bg-blue-50/40 text-slate-800 outline-none"
+                  >
+                    <option value={0}>0 Days (Prior to Delivery)</option>
+                    <option value={30}>30 Days Credit (+4w)</option>
+                    <option value={60}>60 Days Credit (+9w)</option>
+                    <option value={90}>90 Days Credit (+13w)</option>
+                  </select>
+                </div>
+                <div className="flex flex-col">
+                  <label className="text-[10px] text-slate-400 mb-1">Handover % (Auto · Week {calculations.handoverWeek})</label>
+                  <input
+                    type="number"
+                    name="custHandover"
+                    value={inputs.custHandover}
+                    readOnly
+                    className="p-2 border rounded text-sm font-bold bg-slate-100 text-slate-700 outline-none cursor-not-allowed"
+                  />
+                </div>
+              </div>
+              {totals.cust !== 100 && (
+                <p className="text-[10px] text-red-500 font-bold mt-2 uppercase tracking-tight">
+                  ⚠️ Advance + Readiness + Delivery exceeds 100% ({totals.cust}%). Please reduce one of the milestones.
+                </p>
+              )}
+            </div>
+
+            {/* Weekly Chart & Ledger */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div className="lg:col-span-2 bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                  <h3 className="text-sm font-bold text-slate-800 uppercase tracking-tight">
+                    Weekly Liquidity Gap ({calculations.projectEndWeek} Weeks Total)
+                  </h3>
+                  <div className="flex flex-wrap gap-2 text-[10px] font-bold">
+                    <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded-full border border-emerald-200 uppercase tracking-tighter">
+                      <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white"></span> Inflow
+                    </div>
+                    <div className="flex items-center gap-1.5 text-rose-700 bg-rose-50 px-2.5 py-1.5 rounded-full border border-rose-200 uppercase tracking-tighter">
+                      <span className="w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white"></span> Outflow
+                    </div>
+                  </div>
+                </div>
+                <div className="h-[380px] w-full print-chart-box">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <ComposedChart data={calculations.weeklyData} margin={{ top: 40, right: 30, left: 0, bottom: 15 }}>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                      <XAxis dataKey="week" stroke="#94a3b8" fontSize={10} axisLine={false} tickLine={false} interval="preserveStartEnd" />
+                      <YAxis stroke="#94a3b8" fontSize={10} axisLine={false} tickLine={false} tickFormatter={(v) => `${v / 1000}k`} />
+                      <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 8px 16px rgba(0,0,0,0.1)', fontSize: '11px' }} formatter={(val) => formatAED(val)} />
+                      <ReferenceLine y={0} stroke="#cbd5e1" strokeWidth={2} />
+                      <Bar dataKey="inflow" fill="#10b981" barSize={12} opacity={0.2} />
+                      <Bar dataKey="outflow" fill="#ef4444" barSize={12} opacity={0.2} />
+                      <Area type="monotone" dataKey="cumulative" stroke="#2563eb" strokeWidth={4} fillOpacity={0.1} fill="#2563eb" />
+                      <Line type="monotone" dataKey="inflowPoint" stroke="none" dot={{ r: 8, fill: '#10b981', stroke: '#fff', strokeWidth: 3 }}>
+                        <LabelList dataKey="inflowLabel" content={(props) => <CustomMarkerLabel {...props} color="#059669" offset={28} />} />
+                      </Line>
+                      <Line type="monotone" dataKey="outflowPoint" stroke="none" dot={{ r: 8, fill: '#ef4444', stroke: '#fff', strokeWidth: 3 }}>
+                        <LabelList dataKey="outflowLabel" content={(props) => <CustomMarkerLabel {...props} color="#dc2626" offset={28} />} />
+                      </Line>
+                    </ComposedChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
+                <div className="p-3.5 bg-slate-50 border-b border-slate-100 flex justify-between items-center">
+                  <h3 className="text-xs font-bold text-slate-800 uppercase tracking-widest">Weekly Ledger</h3>
+                  <span className="text-[10px] text-blue-600 bg-blue-100 px-2 py-1 rounded font-bold uppercase tracking-tighter">Real-time</span>
+                </div>
+                <div className="flex-1 overflow-y-auto max-h-[420px] print-ledger-box">
+                  <table className="w-full text-left">
+                    <thead className="sticky top-0 bg-white z-10 border-b">
+                      <tr className="text-[9px] text-slate-400 uppercase tracking-widest font-bold">
+                        <th className="px-4 py-2">Week</th>
+                        <th className="px-4 py-2 text-right">Net</th>
+                        <th className="px-4 py-2 text-right">Balance</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-50">
+                      {calculations.weeklyData.map((row, i) => (
+                        <tr key={i} className="text-[11px] hover:bg-slate-50 transition-colors">
+                          <td className="px-4 py-2 text-slate-600 font-bold">{row.week}</td>
+                          <td className={`px-4 py-2 text-right font-bold ${row.net > 0 ? 'text-emerald-600' : row.net < 0 ? 'text-rose-500' : 'text-slate-300'}`}>
+                            {row.net !== 0 ? (row.net / 1000).toFixed(0) + 'k' : '—'}
+                          </td>
+                          <td className={`px-4 py-2 text-right font-bold ${row.cumulative >= 0 ? 'text-slate-800' : 'text-red-600'}`}>
+                            {(row.cumulative / 1000).toFixed(1)}k
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
